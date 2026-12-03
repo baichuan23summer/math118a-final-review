@@ -119,13 +119,14 @@ function button(ctl, label, on) { const b = el('button', 'btn', label); b.type =
 
 /* ---------- dragging (pointer + keyboard) ---------- */
 function drag(s, handle, getPos, on, kstep) {
+  const root = s.ownerSVGElement || s;
   handle.classList.add('hdl'); handle.setAttribute('tabindex', '0'); handle.setAttribute('role', 'slider');
-  const toSvg = ev => { const pt = s.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(s.getScreenCTM().inverse()); };
+  const toSvg = ev => { const pt = root.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(root.getScreenCTM().inverse()); };
   handle.addEventListener('pointerdown', e => {
-    e.preventDefault(); handle.setPointerCapture(e.pointerId);
+    e.preventDefault(); try { handle.setPointerCapture(e.pointerId); } catch (err) { /* capture is optional */ }
     const mv = ev => { const p = toSvg(ev); on(p.x, p.y); };
-    const up = () => { handle.removeEventListener('pointermove', mv); handle.removeEventListener('pointerup', up); handle.removeEventListener('pointercancel', up); };
-    handle.addEventListener('pointermove', mv); handle.addEventListener('pointerup', up); handle.addEventListener('pointercancel', up);
+    const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   });
   handle.addEventListener('keydown', e => {
     const k = kstep || 4, d = { ArrowLeft: [-k, 0], ArrowRight: [k, 0], ArrowUp: [0, -k], ArrowDown: [0, k] }[e.key];
