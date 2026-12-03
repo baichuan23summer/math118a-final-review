@@ -192,9 +192,9 @@ def({ ch: 4, id: 'preimg', n: 'Thm 4.8 · Cor 4.9', t: 'Continuity = preimages o
   } });
 
 /* ---------- R 4.18-4.19, HW9 #3-4: uniform continuity ---------- */
-def({ ch: 4, id: 'unif', n: 'R 4.18–4.19 · HW9 #3–4', t: 'Uniform continuity: one δ for every point',
+def({ ch: 4, id: 'unif', n: 'Def 4.17 · Thm 4.18–4.19 · HW9 #3–4', t: 'Uniform continuity: one δ for every point',
   s: R`Continuity lets \(\delta\) depend on the point. Uniform continuity asks for one \(\delta\) that works at every \(p\). Bottom panel: the largest workable \(\delta(p)\) for the chosen ε. Uniform ⇔ \(\inf_p\delta(p)>0\).`,
-  note: 'On a compact domain continuous ⇒ uniformly continuous (R 4.19): δ(p) stays above a positive floor. 1/x on (0, 2] and x² on [0, ∞) fail — δ(p) → 0 at the edge you cannot include. Uniformly continuous maps send Cauchy sequences to Cauchy sequences (HW9 #4).',
+  note: 'On a compact domain continuous ⇒ uniformly continuous (Thm 4.18): δ(p) stays above a positive floor. 1/x on (0, 2] and x² on [0, ∞) fail — δ(p) → 0 at the edge you cannot include. Uniformly continuous maps send Cauchy sequences to Cauchy sequences (HW9 #4).',
   f({ fig, ctl, out }) {
     const s = svg(fig, 400, 265, 'Graph and the delta function'); const g = G(s); let key = 'inv', e = 0.3;
     const F = {
@@ -230,7 +230,7 @@ def({ ch: 4, id: 'unif', n: 'R 4.18–4.19 · HW9 #3–4', t: 'Uniform continuit
   } });
 
 /* ---------- R 4.14-4.16: extreme value theorem ---------- */
-def({ ch: 4, id: 'evt', n: 'R 4.14–4.16', t: 'Compact image and the extreme value theorem',
+def({ ch: 4, id: 'evt', n: 'Thm 4.13–4.15', t: 'Compact image and the extreme value theorem',
   s: R`A continuous image of a compact set is compact, hence closed and bounded; a continuous real \(f\) on a compact set attains its max and min. Each failing example breaks one hypothesis.`,
   note: 'Purple bar = f(domain) on the y-axis. Not compact domain ((0,1), (0,1]) or not continuous: the image can be open or unbounded and the sup is never reached.',
   f({ fig, ctl, out }) {
@@ -262,7 +262,7 @@ def({ ch: 4, id: 'evt', n: 'R 4.14–4.16', t: 'Compact image and the extreme va
   } });
 
 /* ---------- R 4.22-4.23, HW9 #5: IVT and fixed points ---------- */
-def({ ch: 4, id: 'ivt', n: 'R 4.22–4.23 · HW9 #5', t: 'Intermediate value theorem and fixed points',
+def({ ch: 4, id: 'ivt', n: 'Thm 4.20–4.21 · HW9 #5', t: 'Intermediate value theorem and fixed points',
   s: R`If \(f\) is continuous on \([a,b]\) and \(c\) lies between \(f(a)\) and \(f(b)\), then \(f(x)=c\) for some \(x\in(a,b)\). Fixed points: for \(f:[0,1]\to[0,1]\) apply IVT to \(g(x)=f(x)-x\), which has \(g(0)\ge0\ge g(1)\).`,
   note: 'With a jump, values in the gap are skipped — continuity is essential. In fixed-point mode, every crossing of the diagonal y = x is a solution of f(x) = x.',
   f({ fig, ctl, out }) {
@@ -366,9 +366,9 @@ def({ ch: 4, id: 'extend', n: 'HW9 #1 · R 4.5', t: 'Extending a continuous func
   } });
 
 /* ---------- R 4.26-4.30: kinds of discontinuity ---------- */
-def({ ch: 4, id: 'disc', n: 'R 4.26–4.30', t: 'Kinds of discontinuity',
+def({ ch: 4, id: 'disc', n: 'Def 4.22–4.24 · Thm 4.28', t: 'Kinds of discontinuity',
   s: R`Look at the one-sided limits \(f(p-)\), \(f(p+)\). Removable: both exist and are equal but \(\ne f(p)\). Jump (first kind): both exist, unequal. Second kind: one of them does not exist. Monotone functions only have jumps.`,
-  note: 'A monotone function on (a, b) has one-sided limits everywhere (R 4.29), so all its discontinuities are jumps, and there are at most countably many (R 4.30) — each jump contains its own rational.',
+  note: 'A monotone function on (a, b) has one-sided limits everywhere (Rudin 4.29), so all its discontinuities are jumps, and there are at most countably many (Thm 4.28) — each jump contains its own rational.',
   f({ fig, ctl, out }) {
     const s = svg(fig, 400, 215, 'Function with a discontinuity'); const g = G(s); let key = 'rem';
     function draw() {
