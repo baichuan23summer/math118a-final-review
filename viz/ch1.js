@@ -76,7 +76,7 @@ def({ ch: 1, id: 'field', n: 'Def 1.8 · Thm 1.9–1.11', t: 'Field axioms: whic
         if (bad) square(g, 14, y - 4, 4.2, 'fb'); else dot(g, 14, y - 4, 4.5, 'fa');
         txt(g, 26, y, k, 'lbb', 'start'); txt(g, 52, y, d, 'lbs', 'start');
       });
-      txt(g, 14, 212, 'circle: holds   square: fails', 'tk', 'start');
+      txt(g, 14, 212, 'circle = holds, square = fails', 'tk', 'start');
       if (q.n) {
         const n = q.n, c = n === 5 ? 30 : 26, x0 = 205, y0 = 12;
         txt(g, x0 + c / 2, y0 + c / 2 + 4, '·', 'lbb');
