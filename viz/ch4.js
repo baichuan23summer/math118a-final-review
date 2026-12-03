@@ -191,6 +191,44 @@ def({ ch: 4, id: 'preimg', n: 'Thm 4.8 · Cor 4.9', t: 'Continuity = preimages o
     draw();
   } });
 
+/* ---------- Def 4.12, Thm 4.14, 4.19(a): bounded function ---------- */
+def({ ch: 4, id: 'bddfn', n: 'Def 4.12 · Thm 4.14 · 4.19(a)', t: 'Bounded function: one M for every x',
+  s: R`A map \(f\) of \(E\) into \(\mathbb R^k\) is bounded if there is one real \(M\) with \(|f(x)|\le M\) for <b>all</b> \(x\in E\). The whole graph has to fit in the band \(-M\le y\le M\).`,
+  note: 'Continuous on a compact set ⇒ bounded (4.14), so x² on [0, 2] must pass. 1/x on (0, 1) is continuous, but (0, 1) is not compact, and no M works (4.19a). The order of quantifiers matters: one M first, then every x.',
+  f({ fig, ctl, out }) {
+    const s = svg(fig, 400, 215, 'Graph of f with the band from minus M to M'); const g = G(s); const cp = V.clip(s, 34, 12, 356, 188);
+    let key = 'inv', M = 3;
+    const F = {
+      sin: { lab: 'sin x on ℝ', f: Math.sin, a: -6.5, b: 6.5, y: [-4, 4], sup: 1, wit: () => Math.PI / 2, best: '1' },
+      sq: { lab: 'x² on [0, 2]', f: x => x * x, a: 0, b: 2, x: [-0.5, 2.5], y: [-1, 6], sup: 4, wit: () => 2, best: '4' },
+      inv: { lab: '1/x on (0, 1)', f: x => 1 / x, a: 0.002, b: 0.999, x: [-0.1, 1.1], y: [-1, 12], sup: Infinity, wit: m => 1 / (m + 1) },
+      id: { lab: 'x on ℝ', f: x => x, a: -8, b: 8, y: [-8, 8], sup: Infinity, wit: m => m + 1 } };
+    function draw() {
+      clear(g); const q = F[key], xr = q.x || [q.a, q.b];
+      const { X, Y } = fframe(g, xr[0], xr[1], q.y[0], q.y[1]);
+      const top = Y(Math.min(M, q.y[1])), bot = Y(Math.max(-M, q.y[0]));
+      if (bot > top) rect(g, 34, top, 356, bot - top, 'fa o15');
+      [M, -M].forEach(v => { if (v > q.y[0] && v < q.y[1]) { seg(g, 34, Y(v), 390, Y(v), 'sa w1 dash'); txt(g, 388, Y(v) - 4, v > 0 ? 'y = M' : 'y = −M', 'lbs', 'end'); } });
+      const gg = S('g', { 'clip-path': cp }, g);
+      cpath(gg, grid(q.a, q.b, 900), q.f, X, Y, (x, y) => (Math.abs(y) <= M ? 'sa' : 'sb'), 'w2');
+      if (key === 'sq') { dot(g, X(0), Y(0), 3.4, 'fa'); dot(g, X(2), Y(4), 3.4, Math.abs(4) <= M ? 'fa' : 'fb'); }
+      if (key === 'inv') { seg(g, X(1), Y(0) - 4, X(1), Y(0) + 4, 'ax'); txt(g, X(0.02), 22, '↑ 1/x → ∞ as x → 0⁺', 'lbs', 'start'); }
+      if (M >= q.sup) {
+        out.innerHTML = `M = ${fmt(M, 1)}: |f(x)| ≤ M for every x in E (the whole graph is blue), so ${q.lab.split(' on ')[0]} is bounded on ${q.lab.split(' on ')[1]}. The smallest M that works is sup|f| = ${q.best}.`;
+      } else {
+        const w = q.wit(M), fw = q.f(w), vis = w >= xr[0] && w <= xr[1] && fw >= q.y[0] && fw <= q.y[1];
+        if (vis) square(g, X(w), Y(fw), 4.2, 'fb');
+        const why = isFinite(q.sup) ? `x = ${key === 'sin' ? 'π/2' : '2'} gives |f(x)| = ${q.best} > M. Any M ≥ ${q.best} works, so f is still bounded; this M is just too small.`
+          : (key === 'inv' ? `x = 1/(M+1) = ${fmt(w, 3)} is in (0, 1) and 1/x = M + 1 > M. That works for <b>every</b> M, so 1/x is unbounded on (0, 1).`
+            : `x = M + 1 = ${fmt(w, 1)} gives |f(x)| = M + 1 > M${vis ? '' : ' (off the window)'}. That works for every M, so f(x) = x is unbounded on ℝ.`);
+        out.innerHTML = `M = ${fmt(M, 1)}: the graph leaves the band (orange). ` + why;
+      }
+    }
+    choice(ctl, 'f =', Object.keys(F).map(k => [k, F[k].lab]), key, v => { key = v; draw(); });
+    slider(ctl, 'M', 0.2, 10, 0.1, M, v => { M = v; draw(); });
+    draw();
+  } });
+
 /* ---------- R 4.18-4.19, HW9 #3-4: uniform continuity ---------- */
 def({ ch: 4, id: 'unif', n: 'Def 4.17 · Thm 4.18–4.19 · HW9 #3–4', t: 'Uniform continuity: one δ for every point',
   s: R`Continuity lets \(\delta\) depend on the point. Uniform continuity asks for one \(\delta\) that works at every \(p\). Bottom panel: the largest workable \(\delta(p)\) for the chosen ε. Uniform ⇔ \(\inf_p\delta(p)>0\).`,

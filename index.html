@@ -190,60 +190,138 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 
 <!-- ============ DEFINITIONS ============ -->
 <h2 id="defs">Definitions to know word-for-word</h2>
-<p>These follow Mike's notes, which follow Rudin. Write each one out from memory until you get it exactly right.</p>
+<p>All 56 numbered definitions in Mike’s notes, each on its own line: Def 1.1–4.5 from the typed notes (compiled 11/24) and Def 4.12–4.24 from his handwritten notes for 11/30 and 12/2. Two terms he uses without a number are included and marked <i>unnumbered</i>. The wording follows his notes closely, because he grades definitions all-or-nothing. Numbers he skips (1.7, 1.9–1.11, …) are theorems, not missing definitions.</p>
+
+<h3 id="defs-1">Chapter 1 · The real and complex numbers</h3>
 <dl class="defs">
-<dt>Upper bound / supremum (Def 1.2, 1.4)</dt>
-<dd>\(E\subset S\) is bounded above if there is \(\beta\in S\) with \(x\le\beta\) for every \(x\in E\). If \(\alpha\in S\) satisfies (i) \(\alpha\) is an upper bound of \(E\), and (ii) if \(\gamma\lt\alpha\) then \(\gamma\) is not an upper bound of \(E\), then \(\alpha=\sup E\). Infimum: swap every inequality.</dd>
+<dt>Order, ordered set (Def 1.1)</dt>
+<dd>An <b>order</b> on a set \(S\) is a relation \(\lt \) with (i) if \(x,y\in S\), exactly one of \(x\lt y\), \(x=y\), \(y\lt x\) is true; (ii) if \(x,y,z\in S\), \(x\lt y\) and \(y\lt z\) imply \(x\lt z\). An <b>ordered set</b> is a set in which an order is defined. (\(x\le y\) means \(x\lt y\) or \(x=y\).)</dd>
+<dt>Bounded above, upper bound (Def 1.2)</dt>
+<dd>Let \(S\) be an ordered set and \(E\subset S\). If there is \(\beta\in S\) with \(x\le\beta\) for every \(x\in E\), then \(E\) is <b>bounded above</b> and \(\beta\) is an <b>upper bound</b> of \(E\).</dd>
+<dt>Bounded below, lower bound (Def 1.3)</dt>
+<dd>If there is \(\beta\in S\) with \(x\ge\beta\) for every \(x\in E\), then \(E\) is <b>bounded below</b> and \(\beta\) is a <b>lower bound</b> of \(E\).</dd>
+<dt>Supremum (Def 1.4)</dt>
+<dd>Let \(S\) be ordered, \(E\subset S\), \(E\) bounded above. If \(\alpha\in S\) satisfies (i) \(\alpha\) is an upper bound of \(E\), and (ii) if \(\gamma\lt \alpha\), then \(\gamma\) is not an upper bound of \(E\), then \(\alpha\) is the <b>least upper bound</b> (supremum) of \(E\): \(\alpha=\sup E\).</dd>
+<dt>Infimum (Def 1.5)</dt>
+<dd>Let \(E\subset S\) be bounded below. If \(\alpha\in S\) satisfies (a) \(\alpha\) is a lower bound of \(E\), and (b) if \(\gamma>\alpha\), then \(\gamma\) is not a lower bound of \(E\), then \(\alpha\) is the <b>greatest lower bound</b> (infimum) of \(E\): \(\alpha=\inf E\).</dd>
 <dt>Least-upper-bound property (Def 1.6)</dt>
-<dd>\(S\) has it if every nonempty \(E\subset S\) that is bounded above has \(\sup E\in S\).</dd>
+<dd>An ordered set \(S\) has the least-upper-bound property if: whenever \(E\subset S\), \(E\) is not empty, and \(E\) is bounded above, \(\sup E\) exists in \(S\).</dd>
+<dt>Field (Def 1.8)</dt>
+<dd>A set \(F\) with two operations, addition and multiplication, satisfying: (A1) \(x,y\in F\Rightarrow x+y\in F\); (A2) \(x+y=y+x\); (A3) \((x+y)+z=x+(y+z)\); (A4) \(F\) contains \(0\) with \(0+x=x\) for every \(x\in F\); (A5) to every \(x\in F\) corresponds \(-x\in F\) with \(x+(-x)=0\); (M1) \(x,y\in F\Rightarrow xy\in F\); (M2) \(xy=yx\); (M3) \((xy)z=x(yz)\); (M4) \(F\) contains \(1\ne0\) with \(1x=x\) for every \(x\in F\); (M5) if \(x\in F\), \(x\ne0\), there is \(1/x\in F\) with \(x\cdot(1/x)=1\); (D) \(x(y+z)=xy+xz\) for all \(x,y,z\in F\).</dd>
 <dt>Ordered field (Def 1.12)</dt>
-<dd>A field that is an ordered set with (i) \(y\lt z\Rightarrow x+y\lt x+z\), and (ii) \(x\)​\({}\gt0,\ y\)​\({}\gt0\)​\({}\Rightarrow xy\)​\({}\gt0\).</dd>
-<dt>One-to-one, onto, countable (Def 2.2–2.4)</dt>
-<dd>\(f\) is one-to-one if \(f(x_1)\)​\({}=f(x_2)\)​\({}\Rightarrow x_1\)​\({}=x_2\), onto if \(f(A)=B\). \(A\) is countable if \(A\sim\mathbb N\) (a bijection exists), at most countable if finite or countable, uncountable if neither finite nor countable.</dd>
+<dd>A field \(F\) which is also an ordered set, such that (a) if \(x,y,z\in F\) and \(y\lt z\), then \(x+y\lt x+z\); (b) if \(x,y\in F\), \(x>0\) and \(y>0\), then \(xy>0\).</dd>
+<dt>Extended real numbers (Def 1.17)</dt>
+<dd>\(\overline{\mathbb R}\) is \(\mathbb R\) together with two symbols \(+\infty\), \(-\infty\), keeping the order of \(\mathbb R\) and setting \(-\infty\lt x\lt +\infty\) for every \(x\in\mathbb R\). Every nonempty subset has a sup and an inf (\(\sup E=+\infty\) if \(E\subset\mathbb R\) is not bounded above). It is an ordered set with the LUB property, but not a field. Conventions: for real \(x\), \(x+\infty=+\infty\), \(x-\infty=-\infty\), \(\frac x{+\infty}\)​\({}=\frac x{-\infty}\)​\({}=0\); if \(x>0\), \(x\cdot(+\infty)=+\infty\) and \(x\cdot(-\infty)=-\infty\); if \(x\lt 0\), \(x\cdot(+\infty)=-\infty\) and \(x\cdot(-\infty)=+\infty\).</dd>
+<dt>Complex number (Def 1.19)</dt>
+<dd>An ordered pair \((a,b)\) of real numbers (so \((a,b)\ne(b,a)\) if \(a\ne b\)). For \(x=(a,b)\), \(y=(c,d)\): \(x=y\) iff \(a=c\) and \(b=d\); \(x+y=(a+c,\,b+d)\); \(xy=(ac-bd,\,ad+bc)\).</dd>
+<dt>The number i (Def 1.22)</dt>
+<dd>\(i=(0,1)\). (Then \(i^2=-1\) and \((a,b)=a+bi\).)</dd>
+<dt>Conjugate, real part, imaginary part (Def 1.25)</dt>
+<dd>If \(a,b\) are real and \(z=a+bi\), the complex number \(\bar z=a-bi\) is the <b>conjugate</b> of \(z\); \(a=\mathrm{Re}(z)\) and \(b=\mathrm{Im}(z)\) are the real and imaginary parts of \(z\).</dd>
+<dt>Modulus (Def 1.27)</dt>
+<dd>For complex \(z\), \(|z|\) is the nonnegative square root of \(z\bar z\): \(|z|\)​\({}=(z\bar z)^{1/2}\)​\({}=(a^2+b^2)^{1/2}\).</dd>
+<dt>Euclidean space ℝ<sup>k</sup> (Def 1.30)</dt>
+<dd>For each positive integer \(k\), \(\mathbb R^k\) is the set of ordered \(k\)-tuples \(\mathbf x=(x_1,\dots,x_k)\) of real numbers (the coordinates of \(\mathbf x\)), called points or vectors, with \(\mathbf x+\mathbf y\)​\({}=(x_1+y_1,\dots,x_k+y_k)\) and \(\alpha\mathbf x\)​\({}=(\alpha x_1,\dots,\alpha x_k)\) for real \(\alpha\). This makes \(\mathbb R^k\) a vector space over \(\mathbb R\), with zero element \(\mathbf 0\).</dd>
+<dt>Inner product and norm (Def 1.31)</dt>
+<dd>\(\mathbf x\cdot\mathbf y\)​\({}=\sum_{i=1}^kx_iy_i\) and \(\|\mathbf x\|\)​\({}=(\mathbf x\cdot\mathbf x)^{1/2}\)​\({}=\left(\sum_{i=1}^kx_i^2\right)^{1/2}\). \(\mathbb R^k\) with this inner product and norm is euclidean \(k\)-space.</dd>
+</dl>
+
+<h3 id="defs-2">Chapter 2 · Basic topology</h3>
+<dl class="defs">
+<dt>Image, range, inverse image (Def 2.1)</dt>
+<dd>Let \(f\) map \(A\) into \(B\). For \(E\subset A\), the <b>image</b> of \(E\) is \(f(E)=\{f(x):x\in E\}\); \(f(A)\) is the <b>range</b> of \(f\). For \(E\subset B\), the <b>inverse image</b> (preimage) of \(E\) is \(f^{-1}(E)\)​\({}=\{x\in A:f(x)\in E\}\); for \(y\in B\), \(f^{-1}(y)=\{x\in A:f(x)=y\}\).</dd>
+<dt>Onto, one-to-one (Def 2.2)</dt>
+<dd>\(f\) maps \(A\) <b>onto</b> \(B\) (is surjective) if \(f(A)=B\). \(f\) is <b>one-to-one</b> (1-1, injective) if \(f^{-1}(y)\) consists of at most one element of \(A\) for every \(y\in B\); equivalently, \(f(x_1)\ne f(x_2)\) whenever \(x_1\ne x_2\).</dd>
+<dt>Bijection, cardinal number, equivalent sets (Def 2.3)</dt>
+<dd>If there is a 1-1 mapping of \(A\) onto \(B\) (a <b>bijection</b>), then \(A\) and \(B\) can be put in 1-1 correspondence, have the same <b>cardinal number</b> (cardinality), and are <b>equivalent</b>: \(A\sim B\). (\(\sim\) is reflexive, symmetric and transitive.)</dd>
+<dt>Finite, infinite, countable, uncountable, at most countable (Def 2.4)</dt>
+<dd>Let \(J_n=\{1,2,\dots,n\}\) and \(J\) the set of all positive integers. (a) \(A\) is <b>finite</b> if \(A\sim J_n\) for some \(n\) (\(\varnothing\) is finite); (b) <b>infinite</b> if not finite; (c) <b>countable</b> if \(A\sim J\); (d) <b>uncountable</b> if neither finite nor countable; (e) <b>at most countable</b> if finite or countable.</dd>
 <dt>Metric space (Def 2.11)</dt>
-<dd>A set \(X\) with \(d:X\times X\to\mathbb R\) such that (a) \(d(p,q)\gt0\) if \(p\ne q\), \(d(p,p)=0\); (b) \(d(p,q)=d(q,p)\); (c) \(d(p,q)\le d(p,r)+d(r,q)\) for all \(r\in X\).</dd>
+<dd>A set \(X\), whose elements are called points, such that any two points \(p,q\in X\) have an associated real number \(d(p,q)\), the distance from \(p\) to \(q\), with (a) \(d(p,q)>0\) if \(p\ne q\), and \(d(p,p)=0\); (b) \(d(p,q)=d(q,p)\); (c) \(d(p,q)\le d(p,r)+d(r,q)\) for any \(r\in X\). A function with these three properties is a distance function, or <b>metric</b>.</dd>
+<dt>k-cell (Def 2.12)</dt>
+<dd>If \(a_i\lt b_i\) for \(i=1,\dots,k\), the set of all \(\mathbf x\)​\({}=(x_1,\dots,x_k)\in\mathbb R^k\) with \(a_i\le x_i\le b_i\) (\(1\le i\le k\)) is a \(k\)-cell. (A 1-cell is an interval, a 2-cell a rectangle.)</dd>
+<dt>Open and closed balls (Def 2.13)</dt>
+<dd>For \(\mathbf x\in\mathbb R^k\) and \(r>0\), the <b>open</b> (or <b>closed</b>) <b>ball</b> with center \(\mathbf x\) and radius \(r\) is the set of all \(\mathbf y\in\mathbb R^k\) with \(|\mathbf y-\mathbf x|\lt r\) (or \(|\mathbf y-\mathbf x|\le r\)).</dd>
+<dt>Convex set (Def 2.14)</dt>
+<dd>\(E\subset\mathbb R^k\) is convex if \(\lambda\mathbf x+(1-\lambda)\mathbf y\in E\) whenever \(\mathbf x\in E\), \(\mathbf y\in E\), and \(0\lt \lambda\lt 1\).</dd>
 <dt>Neighborhood (Def 2.15)</dt>
-<dd>\(N_r(p)\)​\({}=\{q\in X: d(p,q)\)​\({}\lt r\}\), for \(r\gt0\).</dd>
+<dd>Let \(X\) be a metric space. A neighborhood of \(p\in X\) is a set \(N_r(p)=\{q\in X:d(p,q)\lt r\}\) for some \(r>0\), the <b>radius</b> of \(N_r(p)\).</dd>
 <dt>Limit point (Def 2.16)</dt>
-<dd>\(p\) is a limit point of \(E\) if <b>every</b> neighborhood of \(p\) contains a point \(q\ne p\) with \(q\in E\).</dd>
+<dd>A point \(p\in X\) is a limit point of \(E\subseteq X\) if <b>every</b> neighborhood of \(p\) contains a point \(q\ne p\) such that \(q\in E\).</dd>
 <dt>Isolated point (Def 2.17)</dt>
-<dd>A point \(p\in E\) that is not a limit point of \(E\).</dd>
-<dt>Closed (Def 2.18)</dt>
-<dd>\(E\) is closed if every limit point of \(E\) is a point of \(E\).</dd>
-<dt>Interior point / open (Def 2.19–2.20)</dt>
-<dd>\(p\) is an interior point of \(E\) if some neighborhood \(N\) of \(p\) has \(N\subset E\). \(E\) is open if every point of \(E\) is an interior point.</dd>
-<dt>Perfect, bounded, dense (Def 2.22–2.24)</dt>
-<dd>Perfect: closed and every point of \(E\) is a limit point of \(E\). Bounded: there are \(M\) and \(q\) with \(d(p,q)\lt M\) for all \(p\in E\). Dense in \(X\): every point of \(X\) is a limit point of \(E\) or a point of \(E\).</dd>
+<dd>If \(p\in E\subseteq X\) and \(p\) is not a limit point of \(E\), then \(p\) is an isolated point of \(E\).</dd>
+<dt>Closed set (Def 2.18)</dt>
+<dd>\(E\subseteq X\) is closed if every limit point of \(E\) is a point of \(E\).</dd>
+<dt>Interior point (Def 2.19)</dt>
+<dd>A point \(p\in E\subseteq X\) is an interior point of \(E\) if there is a neighborhood \(N\) of \(p\) such that \(N\subset E\).</dd>
+<dt>Open set (Def 2.20)</dt>
+<dd>\(E\subseteq X\) is open if every point of \(E\) is an interior point of \(E\).</dd>
+<dt>Complement (Def 2.21)</dt>
+<dd>The complement of \(E\subseteq X\), written \(E^c\), is the set of all points \(p\in X\) such that \(p\notin E\).</dd>
+<dt>Perfect set (Def 2.22)</dt>
+<dd>\(E\) is perfect if \(E\) is closed and every point of \(E\) is a limit point of \(E\).</dd>
+<dt>Bounded set (Def 2.23)</dt>
+<dd>\(E\subseteq X\) is bounded if there are a real number \(M\) and a point \(q\in X\) such that \(d(p,q)\lt M\) for all \(p\in E\).</dd>
+<dt>Dense set (Def 2.24)</dt>
+<dd>\(E\subseteq X\) is dense in \(X\) if every point of \(X\) is a limit point of \(E\), or a point of \(E\) (or both).</dd>
 <dt>Closure (Def 2.32)</dt>
-<dd>\(\overline E=E\cup E'\), where \(E'\) is the set of limit points of \(E\).</dd>
-<dt>Open cover / compact (Def 2.36–2.37)</dt>
-<dd>An open cover of \(E\) is a collection \(\{G_\alpha\}\) of open sets with \(E\subset\bigcup_\alpha G_\alpha\). \(K\) is compact if <b>every open cover</b> of \(K\) contains a <b>finite subcover</b>.</dd>
-<dt>Separated / connected (Def 2.49)</dt>
-<dd>\(A,B\) are separated if \(A\cap\overline B=\varnothing\) and \(\overline A\cap B=\varnothing\). \(E\) is connected if it is not a union of two nonempty separated sets.</dd>
-<dt>Convergent sequence (Def 3.1)</dt>
-<dd>\(\{p_n\}\) converges to \(p\in X\) if for every \(\varepsilon\gt0\) there is an integer \(N\) such that \(n\ge N\) implies \(d(p_n,p)\lt\varepsilon\).</dd>
-<dt>Subsequence (Def 3.5)</dt>
-<dd>Given \(n_1\lt n_2\lt\cdots\), \(\{p_{n_k}\}\) is a subsequence; its limit (if any) is a subsequential limit.</dd>
+<dd>If \(E\subseteq X\) and \(E'\) denotes the set of all limit points of \(E\) in \(X\), the closure of \(E\) is \(\overline E=E\cup E'\).</dd>
+<dt>Open relative to Y (<i>unnumbered</i>, before Thm 2.35)</dt>
+<dd>For \(E\subset Y\subset X\): \(E\) is open relative to \(Y\) if every \(p\in E\) has some \(r>0\) with \(\{q\in Y:d(p,q)\)​\({}\lt r\}\subset E\), i.e. \(Y\)-neighborhoods stay in \(E\). Example: \([0,1)\) is open relative to \(Y=[0,\infty)\) but not open in \(\mathbb R\). Thm 2.35: this happens iff \(E=Y\cap G\) for some open \(G\subset X\).</dd>
+<dt>Open cover (Def 2.36)</dt>
+<dd>An open cover of a set \(E\) in a metric space \(X\) is a collection \(\{G_\alpha\}\) of <b>open subsets of \(X\)</b> such that \(E\subseteq\bigcup_\alpha G_\alpha\).</dd>
+<dt>Compact (Def 2.37)</dt>
+<dd>A subset \(K\) of a metric space \(X\) is compact if <b>every open cover</b> of \(K\) contains a <b>finite subcover</b>.</dd>
+<dt>Separated, connected (Def 2.49)</dt>
+<dd>Two subsets \(A,B\) of \(X\) are <b>separated</b> if both \(A\cap\overline B\) and \(\overline A\cap B\) are empty (no point of \(A\) lies in the closure of \(B\), and no point of \(B\) in the closure of \(A\)). \(E\subseteq X\) is <b>connected</b> if \(E\) is not a union of two nonempty separated sets.</dd>
+</dl>
+
+<h3 id="defs-3">Chapter 3 · Sequences and series</h3>
+<dl class="defs">
+<dt>Convergent sequence, limit, range, bounded, divergent (Def 3.1)</dt>
+<dd>A sequence \(\{p_n\}\) in a metric space \(X\) <b>converges</b> if there is a point \(p\in X\) such that for every \(\varepsilon>0\) there is an integer \(N\) such that \(n\ge N\) implies \(d(p_n,p)\lt \varepsilon\). Then \(\{p_n\}\) converges to \(p\), \(p\) is its limit: \(p_n\to p\), \(\lim_{n\to\infty}p_n=p\). The set of all points \(p_n\) is the <b>range</b> of \(\{p_n\}\); the sequence is <b>bounded</b> if its range is bounded. If \(\{p_n\}\) does not converge, it <b>diverges</b>. (The limit must be a point of \(X\).)</dd>
+<dt>Subsequence, subsequential limit (Def 3.5)</dt>
+<dd>Given \(\{p_n\}\), let \(\{n_k\}\) be positive integers with \(n_1\lt n_2\lt n_3\lt \cdots\). Then \(\{p_{n_k}\}\) is a <b>subsequence</b> of \(\{p_n\}\). If \(\{p_{n_k}\}\) converges, its limit is a <b>subsequential limit</b> of \(\{p_n\}\).</dd>
 <dt>Cauchy sequence (Def 3.8)</dt>
-<dd>For every \(\varepsilon\gt0\) there is an integer \(N\) such that \(d(p_n,p_m)\lt\varepsilon\) whenever \(n\ge N\) and \(m\ge N\).</dd>
+<dd>A sequence \(\{p_n\}\) in a metric space \(X\) is a Cauchy sequence if for every \(\varepsilon>0\) there is an integer \(N\) such that \(d(p_n,p_m)\lt \varepsilon\) if \(n\ge N\) and \(m\ge N\).</dd>
+<dt>Diameter (Def 3.9)</dt>
+<dd>Let \(E\) be a nonempty subset of \(X\) and \(S\) the set of all real numbers \(d(p,q)\) with \(p,q\in E\). The supremum of \(S\) is the diameter of \(E\): \(\operatorname{diam}E\)​\({}=\sup\{d(p,q):p,q\in E\}\).</dd>
 <dt>Complete (Def 3.12)</dt>
-<dd>A metric space in which every Cauchy sequence converges.</dd>
-<dt>Monotonic (Def 3.14)</dt>
-<dd>Increasing: \(s_n\le s_{n+1}\) for all \(n\). Decreasing: \(s_n\ge s_{n+1}\).</dd>
-<dt>Limsup / liminf (Def 3.17)</dt>
-<dd>Let \(E\) be the set of all \(x\in[-\infty,\infty]\) with \(s_{n_k}\to x\) for some subsequence. Then \(\limsup s_n=\sup E\) and \(\liminf s_n=\inf E\).</dd>
-<dt>Series converges / absolutely (Def 3.22, 3.38)</dt>
-<dd>\(\sum a_n\) converges if the partial sums \(s_n=\sum_{k=1}^n a_k\) converge. It converges absolutely if \(\sum|a_n|\) converges.</dd>
+<dd>A metric space in which every Cauchy sequence converges is complete.</dd>
+<dt>Monotonic sequence (Def 3.14)</dt>
+<dd>A sequence \(\{s_n\}\) of real numbers is (a) <b>monotonically increasing</b> if \(s_n\le s_{n+1}\) (\(n=1,2,3,\dots\)); (b) <b>monotonically decreasing</b> if \(s_n\ge s_{n+1}\) (\(n=1,2,3,\dots\)).</dd>
+<dt>Diverges to +∞ or −∞ (Def 3.16)</dt>
+<dd>Let \(\{s_n\}\) be real. If for every real \(M\) there is an integer \(N\) such that \(n\ge N\) implies \(s_n\ge M\), we write \(s_n\to+\infty\). If for every real \(M\) there is an integer \(N\) such that \(n\ge N\) implies \(s_n\le M\), we write \(s_n\to-\infty\).</dd>
+<dt>Limsup and liminf (Def 3.17)</dt>
+<dd>Let \(\{s_n\}\) be real, and let \(E\) be the set of numbers \(x\) in the extended reals such that \(s_{n_k}\to x\) for some subsequence \(\{s_{n_k}\}\) (all subsequential limits, plus possibly \(\pm\infty\)). Put \(s^*=\sup E\) and \(s_*=\inf E\), the upper and lower limits: \(\limsup_{n\to\infty}s_n=s^*\), \(\liminf_{n\to\infty}s_n=s_*\).</dd>
+<dt>Series, partial sums, sum (Def 3.22)</dt>
+<dd>\(\sum_{n=p}^qa_n\) (\(p\le q\)) denotes \(a_p+a_{p+1}+\cdots+a_q\). With \(\{a_n\}\) associate \(s_n=\sum_{k=1}^na_k\), the <b>partial sums</b> of the series \(\sum_{n=1}^\infty a_n\). If \(\{s_n\}\) converges to \(s\), the series <b>converges</b> and \(\sum_{n=1}^\infty a_n=s\), the <b>sum</b> of the series: a limit of a sequence of sums, not obtained by addition. If \(\{s_n\}\) diverges, the series <b>diverges</b>.</dd>
+<dt>The number e (Def 3.33)</dt>
+<dd>\(e=\sum_{n=0}^\infty\frac1{n!}\), where \(n!=1\cdot2\cdots n\) for \(n\ge1\) and \(0!=1\). (It converges: \(s_n\)​\({}\lt 1+1+\frac12+\dots+\frac1{2^{n-1}}\)​\({}\lt 3\).)</dd>
+<dt>Absolutely and conditionally convergent (Def 3.38)</dt>
+<dd>\(\sum a_n\) <b>converges absolutely</b> if \(\sum|a_n|\) converges. If \(\sum a_n\) converges but \(\sum|a_n|\) diverges, \(\sum a_n\) <b>converges non-absolutely</b> (conditionally).</dd>
+<dt>Rearrangement (Def 3.41)</dt>
+<dd>Let \(\{k_n\}\), \(n=1,2,3,\dots\), be a sequence in which every positive integer appears once and only once (a 1-1 function from \(\mathbb N\) onto \(\mathbb N\)). Putting \(a_n'=a_{k_n}\) (\(n=1,2,3,\dots\)), \(\sum a_n'\) is a <b>rearrangement</b> of \(\sum a_n\).</dd>
+</dl>
+
+<h3 id="defs-4">Chapter 4 · Continuity</h3>
+<dl class="defs">
 <dt>Limit of a function (Def 4.1)</dt>
-<dd>For \(p\) a limit point of \(E\): \(\lim_{x\to p}f(x)=q\) if for every \(\varepsilon\gt0\) there is \(\delta\gt0\) such that \(d_Y(f(x),q)\lt\varepsilon\) for all \(x\in E\) with \(0\lt d_X(x,p)\lt\delta\).</dd>
-<dt>Continuous (Def 4.5)</dt>
-<dd>\(f\) is continuous at \(p\in E\) if for every \(\varepsilon\gt0\) there is \(\delta\gt0\) such that \(d_Y(f(x),f(p))\lt\varepsilon\) for all \(x\in E\) with \(d_X(x,p)\lt\delta\). Note there is no "\(0\lt\)" here, and \(p\) must be in \(E\).</dd>
+<dd>Let \(X,Y\) be metric spaces, \(E\subset X\), \(f\) map \(E\) into \(Y\), and \(p\) a <b>limit point</b> of \(E\). We write \(\lim_{x\to p}f(x)=q\) (or \(f(x)\to q\) as \(x\to p\)) if there is a point \(q\in Y\) such that for every \(\varepsilon>0\) there exists \(\delta>0\) such that \(d_Y(f(x),q)\lt \varepsilon\) for all points \(x\in E\) for which \(0\lt d_X(x,p)\lt \delta\). (\(p\) need not be in \(E\); even if it is, \(f(p)\) may differ from the limit.)</dd>
+<dt>Continuous at a point, continuous on E (Def 4.5)</dt>
+<dd>Let \(X,Y\) be metric spaces, \(E\subset X\), \(p\in E\), and \(f\) map \(E\) into \(Y\). \(f\) is <b>continuous at \(p\)</b> if for every \(\varepsilon>0\) there exists \(\delta>0\) such that \(d_Y(f(x),f(p))\lt \varepsilon\) for all points \(x\in E\) for which \(d_X(x,p)\lt \delta\). If \(f\) is continuous at every point of \(E\), it is <b>continuous on \(E\)</b>. (Unlike 4.1: \(p\) must be in \(E\), need not be a limit point, and there is no “\(0\lt \)”.)</dd>
+<dt>Bounded function (Def 4.12, 11/30)</dt>
+<dd>A mapping \(f\) of a set \(E\) into \(\mathbb R^k\) is bounded if there is a real number \(M\) (\(>0\)) such that \(|f(x)|\le M\) for all \(x\in E\).</dd>
 <dt>Uniformly continuous (Def 4.17, 11/30)</dt>
-<dd>For every \(\varepsilon\gt0\) there is \(\delta\gt0\) such that \(d_Y(f(p),f(q))\lt\varepsilon\) for <b>all</b> \(p,q\in X\) with \(d_X(p,q)\lt\delta\). Here δ can't depend on the point.</dd>
-<dt>Bounded function (Def 4.12)</dt>
-<dd>\(f:E\to\mathbb R^k\) is bounded if there is a real \(M\) with \(|f(x)|\le M\) for all \(x\in E\).</dd>
-<dt>One-sided limits; kinds of discontinuity (Def 4.22–4.24, 12/2)</dt>
-<dd>\(f\) is discontinuous at \(x\) if it is not continuous there. \(f(x+)=q\) if \(f(t_n)\to q\) for every sequence \(t_n\to x\) in \((x,b)\); \(f(x-)\) likewise with \((a,x)\). If \(f\) is discontinuous at \(x\) and \(f(x+)\), \(f(x-)\) both exist, the discontinuity is of the <b>first kind</b> (simple); otherwise of the <b>second kind</b>.</dd>
+<dd>Let \(f\) map a metric space \(X\) into a metric space \(Y\). \(f\) is uniformly continuous on \(X\) if for every \(\varepsilon>0\) there exists \(\delta>0\) such that \(d_Y(f(p),f(q))\lt \varepsilon\) for <b>all</b> \(p,q\in X\) for which \(d_X(p,q)\lt \delta\). (δ depends only on ε, not on the point.)</dd>
+<dt>Discontinuous (Def 4.22, 12/2)</dt>
+<dd>If \(x\) is a point in the domain of \(f\) at which \(f\) is not continuous, \(f\) is <b>discontinuous</b> at \(x\), or has a <b>discontinuity</b> at \(x\).</dd>
+<dt>Right- and left-hand limits (Def 4.23, 12/2)</dt>
+<dd>Let \(f\) be defined on \((a,b)\). For \(a\le x\lt b\), \(f(x+)=q\) (i.e. \(\lim_{t\to x^+}f(t)=q\)) if \(f(t_n)\to q\) as \(n\to\infty\) for all sequences \(\{t_n\}\) in \((x,b)\) with \(t_n\to x\). For \(a\lt x\le b\), \(f(x-)\) is defined the same way with sequences in \((a,x)\). Equivalently, \(f(x+)=q\) iff for every \(\varepsilon>0\) there is \(\delta>0\) with \(|f(t)-q|\lt \varepsilon\) whenever \(x\lt t\lt x+\delta\). For \(x\in(a,b)\), \(\lim_{t\to x}f(t)\) exists iff \(f(x+)=f(x-)=\lim_{t\to x}f(t)\).</dd>
+<dt>Discontinuity of the first and second kind (Def 4.24, 12/2)</dt>
+<dd>Let \(f\) be defined on \((a,b)\). If \(f\) is discontinuous at a point \(x\), and \(f(x+)\) and \(f(x-)\) exist, then \(f\) has a discontinuity of the <b>first kind</b> (a simple discontinuity) at \(x\). Otherwise the discontinuity is of the <b>second kind</b>. A simple discontinuity has either \(f(x+)\ne f(x-)\), or \(f(x+)=f(x-)\ne f(x)\).</dd>
+<dt>Monotonic function (<i>unnumbered</i>; used in Thm 4.28, from Rudin Def 4.28)</dt>
+<dd>Let \(f\) be real on \((a,b)\). \(f\) is <b>monotonically increasing</b> on \((a,b)\) if \(a\lt x\lt y\lt b\) implies \(f(x)\le f(y)\), and <b>monotonically decreasing</b> if \(a\lt x\lt y\lt b\) implies \(f(x)\ge f(y)\). It is <b>monotonic</b> if it is either. Mike states Thm 4.28 for monotonic \(f\) without writing this definition out.</dd>
 </dl>
 
 <!-- ============ THEOREMS ============ -->

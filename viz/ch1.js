@@ -58,6 +58,68 @@ def({ ch: 1, id: 'gap', n: 'Ex 1 · Def 1.6 · Ex 3', t: 'The gap in ℚ and the
     reset(); draw();
   } });
 
+/* ---------- Def 1.8, Thm 1.9-1.11: field axioms ---------- */
+def({ ch: 1, id: 'field', n: 'Def 1.8 · Thm 1.9–1.11', t: 'Field axioms: which number systems pass?',
+  s: R`A field needs all 11 axioms: closure, commutativity, associativity, an identity and inverses for \(+\) (A1–A5) and for \(\cdot\) (M1–M5), plus the distributive law (D). The usual failure is M5: some \(x\ne0\) has no \(1/x\) in the set.`,
+  note: 'ℤ₅ passes because 5 is prime: every nonzero row of its multiplication table contains a 1. In ℤ₆, 2·3 = 0, which a field never allows (Thm 1.11b: x ≠ 0 and y ≠ 0 ⇒ xy ≠ 0).',
+  f({ fig, ctl, out }) {
+    const s = svg(fig, 400, 215, 'Checklist of field axioms beside a multiplication table or number line'); const g = G(s);
+    let key = 'Z6', x = 2;
+    const AX = [['A1', 'x+y ∈ F'], ['A2', 'x+y = y+x'], ['A3', '(x+y)+z = x+(y+z)'], ['A4', 'has 0'], ['A5', 'has −x'],
+      ['M1', 'xy ∈ F'], ['M2', 'xy = yx'], ['M3', '(xy)z = x(yz)'], ['M4', 'has 1 ≠ 0'], ['M5', 'has 1/x (x ≠ 0)'], ['D', 'x(y+z) = xy+xz']];
+    const SYS = { Q: { lab: 'ℚ', fail: {} }, Z: { lab: 'ℤ', fail: { M5: 1 } }, N: { lab: 'ℕ', fail: { A4: 1, A5: 1, M5: 1 } },
+      Z5: { lab: 'ℤ₅', n: 5, fail: {} }, Z6: { lab: 'ℤ₆', n: 6, fail: { M5: 1 } } };
+    function draw() {
+      clear(g); const q = SYS[key];
+      AX.forEach(([k, d], i) => {
+        const y = 20 + i * 17.6, bad = !!q.fail[k];
+        if (bad) square(g, 14, y - 4, 4.2, 'fb'); else dot(g, 14, y - 4, 4.5, 'fa');
+        txt(g, 26, y, k, 'lbb', 'start'); txt(g, 52, y, d, 'lbs', 'start');
+      });
+      txt(g, 14, 212, 'circle: holds   square: fails', 'tk', 'start');
+      if (q.n) {
+        const n = q.n, c = n === 5 ? 30 : 26, x0 = 205, y0 = 12;
+        txt(g, x0 + c / 2, y0 + c / 2 + 4, '·', 'lbb');
+        for (let b = 0; b < n; b++) { rect(g, x0 + (b + 1) * c, y0, c, c, 'fh o3'); txt(g, x0 + (b + 1.5) * c, y0 + c / 2 + 4, String(b), 'lbb'); }
+        for (let a = 0; a < n; a++) {
+          const yy = y0 + (a + 1) * c, hasInv = a > 0 && [...Array(n).keys()].some(b => (a * b) % n === 1);
+          rect(g, x0, yy, c, c, 'fh o3'); txt(g, x0 + c / 2, yy + c / 2 + 4, String(a), 'lbb');
+          for (let b = 0; b < n; b++) {
+            const v = (a * b) % n, cx = x0 + (b + 1) * c;
+            if (v === 1) rect(g, cx + 1, yy + 1, c - 2, c - 2, 'fa o3');
+            else if (v === 0 && a && b) rect(g, cx + 1, yy + 1, c - 2, c - 2, 'fb o3');
+            rect(g, cx, yy, c, c, 'f0 ss w1');
+            txt(g, cx + c / 2, yy + c / 2 + 4, String(v), v === 1 ? 'lbb' : 'lb');
+          }
+          if (a > 0 && !hasInv) square(g, x0 + (n + 1) * c + 7, yy + c / 2, 3.6, 'fb');
+          if (a === x % n && a > 0) rect(g, x0, yy, (n + 1) * c, c, 'f0 sc w2');
+        }
+        const inv = [...Array(n).keys()].find(b => (x * b) % n === 1);
+        const bad = [...Array(n).keys()].filter(a => a > 0 && ![...Array(n).keys()].some(b => (a * b) % n === 1));
+        out.innerHTML = n === 5
+          ? `ℤ₅ (arithmetic mod 5): every nonzero row has a 1 (blue), e.g. row ${x}: ${x}·${inv} ≡ 1. All 11 axioms hold, so ℤ₅ is a field. It is not an ordered field: 1+1+1+1+1 = 0.`
+          : `ℤ₆ (arithmetic mod 6): rows ${bad.join(', ')} have no 1 (square at the right), so M5 fails. ` + (inv === undefined ? `Row ${x}: no y gives ${x}·y ≡ 1.` : `Row ${x} is fine: ${x}·${inv} ≡ 1.`) + ' Orange cells are zero divisors: 2·3 ≡ 3·4 ≡ 0.';
+      } else {
+        const X = lin(-4.5, 4.5, 210, 392), yl = 120, inS = v => key === 'Q' || (Number.isInteger(v) && (key === 'Z' || v >= 1));
+        nline(g, X, yl, -4.5, 4.5, [-4, -2, 0, 2, 4]);
+        if (key === 'Q') { for (let d = 1; d <= 8; d++) for (let m = -4 * d; m <= 4 * d; m++) dot(g, X(m / d), yl, 1.1, 'fs'); }
+        else for (let k = key === 'Z' ? -4 : 1; k <= 4; k++) dot(g, X(k), yl, 2.6, 'fi');
+        txt(g, 300, 30, q.lab + (key === 'N' ? ' = {1, 2, 3, …}' : ''), 'lbb');
+        const mark = (v, lab, yy, below) => { const ok = inS(v), ym = below ? yl + 16 : yl - 14; if (ok) dot(g, X(v), ym, 4.5, 'fa'); else square(g, X(v), ym, 4, 'fb'); txt(g, X(v), below ? ym + yy : ym - yy, lab + (ok ? '' : ' ∉'), 'lbs'); return ok; };
+        const okNeg = mark(-x, '−x', 10), okRec = mark(1 / x, x === 1 ? '1/x = x' : '1/x', 22), okZero = mark(0, '0', 16, true);
+        dot(g, X(x), yl + 16, 4.5, 'fc'); txt(g, X(x), yl + 46, 'x = ' + x, 'lbs');
+        const fails = Object.keys(q.fail);
+        out.innerHTML = !fails.length
+          ? `ℚ passes all 11: x = ${x} has −x = −${x} and 1/x = 1/${x} in ℚ. ℚ is even an ordered field, but it lacks the LUB property (Ex 1).`
+          : `${q.lab} fails ${fails.join(', ')}. ` + (key === 'N' ? `0 ∉ ℕ (A4), −${x} ∉ ℕ (A5)` : '') + (okRec ? (key === 'N' ? `; x = 1 has 1/x = 1, but x = 2 has 1/2 ∉ ℕ (M5).` : `x = 1 has 1/x = 1 ∈ ℤ, but x = 2 has 1/2 ∉ ℤ, and one bad x is enough to break M5.`) : (key === 'N' ? `, 1/${x} ∉ ℕ (M5).` : `1/${x} ∉ ℤ, so M5 fails.`));
+        void okNeg; void okZero;
+      }
+    }
+    choice(ctl, 'F =', Object.keys(SYS).map(k => [k, SYS[k].lab]), key, v => { key = v; draw(); });
+    slider(ctl, 'x', 1, 4, 1, x, v => { x = v; draw(); });
+    draw();
+  } });
+
 /* ---------- Def 1.1, 1.12, Thm 1.13: order and ordered field ---------- */
 def({ ch: 1, id: 'order', n: 'Def 1.1 · Def 1.12 · Thm 1.13', t: 'Order and ordered fields',
   s: R`Trichotomy: exactly one of \(x<y,\ x=y,\ y<x\). Ordered field: \(y<z\Rightarrow x+y<x+z\), and \(x,y>0\Rightarrow xy>0\). Consequence (1.13): multiplying by \(c>0\) keeps the order, by \(c<0\) reverses it.`,
