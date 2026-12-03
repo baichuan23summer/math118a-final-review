@@ -1,0 +1,515 @@
+<title>Math 118A Proof Practice</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cheat sheet. Dense multi-column flow like the 6B one-page sheet: navy run-in headings, small serif type, every solution shown. */
+:root{
+  --bg:#ffffff; --fg:#000000; --muted:#3a3a3a; --line:#000000; --hair:#c8c8c8;
+  --navy:#163650; --navy-soft:#3d5a78;
+  --c-num:#163650; --c-note:#0f766e; --c-soft:#5f6368;
+  --p-hot:#b91c1c; --p-info:#1d4ed8; --p-warn:#b45309; --p-ok:#15803d;
+  --serif:"STIX Two Text","Latin Modern Roman","Computer Modern Serif","Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111315; --fg:#f2f2f2; --muted:#cfcfcf; --line:#e6e6e6; --hair:#3e4246;
+  --navy:#9cc3ea; --navy-soft:#b9d4ef;
+  --c-num:#9cc3ea; --c-note:#5eead4; --c-soft:#a9adb2;
+  --p-hot:#fca5a5; --p-info:#93b4ff; --p-warn:#fcc58a; --p-ok:#86efac; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111315; --fg:#f2f2f2; --muted:#cfcfcf; --line:#e6e6e6; --hair:#3e4246;
+  --navy:#9cc3ea; --navy-soft:#b9d4ef;
+  --c-num:#9cc3ea; --c-note:#5eead4; --c-soft:#a9adb2;
+  --p-hot:#fca5a5; --p-info:#93b4ff; --p-warn:#fcc58a; --p-ok:#86efac; color-scheme:dark }
+
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:15.5px;line-height:1.38;font-kerning:normal;counter-reset:sec}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+b,strong{font-weight:600}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+p{margin:.22rem 0}
+p,li,dd{text-align:left;hyphens:auto}
+
+/* the sheet: one multicol flow, headings and wide tables span every column */
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 2.5rem max(14px,env(safe-area-inset-left,0px));
+  columns:3 22rem;column-gap:1.6rem;column-rule:1px solid var(--hair)}
+.wrap>header,.wrap>footer,.wrap>h2,.wrap>h3,.wrap>.tablebox,.wrap>.tools,.wrap>h2+p,.wrap>.tablebox+.callout{column-span:all}
+
+/* section bar */
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
+nav.bar .in{max-width:1560px;margin:0 auto;padding:.3rem max(14px,env(safe-area-inset-right,0px)) .3rem max(14px,env(safe-area-inset-left,0px));display:flex;gap:.15rem 1rem;flex-wrap:wrap;font-size:.82rem}
+nav.bar a{color:var(--navy);text-decoration:none}
+nav.bar a:hover{text-decoration:underline}
+
+/* compact title block, like the 6B sheet's first line */
+header.top{padding-top:.9rem}
+.rule{height:5px;background:var(--navy);margin-bottom:.6rem}
+.titleline{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1{color:var(--navy);font-weight:700;font-size:1.65rem;line-height:1.15;margin:0}
+h1 .sp{display:inline-block;width:.9em}
+.term{color:var(--fg);font-size:.95rem}
+.sub{color:var(--navy-soft);font-style:italic;margin:.1rem 0 .3rem;text-align:left}
+.lede,.src{font-size:.86rem}
+.src{color:var(--c-soft)}
+.facts{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;margin:.35rem 0;padding:.25rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.92rem}
+.fact b{font-weight:600}
+.fact b::after{content:":\00a0"}
+.fact span{font-variant-numeric:tabular-nums}
+
+/* headings: navy run-in style of \subsection*, numbered */
+h2{color:var(--navy);font-weight:700;font-size:1.12rem;margin:1.1rem 0 .3rem;padding-bottom:.12rem;border-bottom:1.5px solid var(--navy);scroll-margin-top:2.6rem;counter-increment:sec}
+h2::before{content:counter(sec) ".\00a0\00a0"}
+h3{color:var(--navy);font-weight:700;font-size:.98rem;margin:.7rem 0 .25rem;padding-bottom:.08rem;border-bottom:1px solid var(--hair);scroll-margin-top:2.6rem}
+.wrap>h2+p{font-size:.9rem;color:var(--muted);margin:.1rem 0 .4rem}
+
+/* booktabs tables */
+.tablebox{overflow-x:auto;margin:.3rem 0 .5rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.3}
+thead tr{border-top:1.5px solid var(--line);border-bottom:1px solid var(--line)}
+tbody tr:last-child{border-bottom:1.5px solid var(--line)}
+th,td{border:0;padding:.2rem .45rem;text-align:left;vertical-align:top}
+th{font-weight:400;color:var(--c-soft)}
+td{hyphens:manual}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan td:first-child{white-space:nowrap}
+.plan input{width:.95rem;height:.95rem;accent-color:var(--navy);vertical-align:middle;margin:0}
+
+/* blocks */
+.callout{break-inside:avoid;margin:.35rem 0;padding-left:.6rem;border-left:2px solid var(--navy);font-size:.94rem}
+.callout p{margin:.15rem 0}
+.prob{break-inside:avoid;margin:.15rem 0 .45rem;padding-bottom:.35rem;border-bottom:1px dotted var(--hair)}
+.prob .q{margin:.1rem 0}
+.prob .tag{font-weight:600;color:var(--c-num);margin-right:.25rem}
+.prob .tag::after{content:":"}
+details{margin-top:.1rem}
+summary{cursor:pointer;color:var(--c-note);font-size:.8rem;font-style:italic;user-select:none;list-style-position:inside}
+details[open]>summary{font-size:.72rem;line-height:1.1}
+details .sol{border-left:1px solid var(--hair);margin:.1rem 0 0 .1rem;padding-left:.55rem}
+details .sol p{margin:.18rem 0}
+
+/* labels: colored small caps */
+.pill{font-variant:small-caps;letter-spacing:.02em;font-size:.92em;margin-left:.25rem;white-space:nowrap}
+.pill::before{content:"["}.pill::after{content:"]"}
+.pill.hot{color:var(--p-hot)}.pill.info{color:var(--p-info)}.pill.warn{color:var(--p-warn)}.pill.ok{color:var(--p-ok)}
+
+/* definitions and theorems */
+.defs{margin:.2rem 0}
+.defs dt{font-weight:600;margin-top:.35rem;break-after:avoid}
+.defs dd{margin:.02rem 0 0 .6rem;break-inside:avoid}
+.thm{display:grid;grid-template-columns:3.9rem 1fr;gap:0 .5rem;padding:.14rem 0;break-inside:avoid}
+.thm .n{color:var(--c-num);font-weight:600;font-variant-numeric:tabular-nums;font-size:.92em;padding-top:.05em}
+.thm .b{min-width:0}
+
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+button{font-family:var(--serif);font-size:.82rem;background:var(--bg);color:var(--navy);border:1px solid var(--navy);border-radius:2px;padding:.15rem .6rem;cursor:pointer}
+button:hover{background:var(--navy);color:var(--bg)}
+mjx-container{font-size:100%!important}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3em 0!important}
+footer{margin-top:1rem;color:var(--c-soft);font-size:.82rem;border-top:1px solid var(--hair);padding-top:.4rem}
+
+@media (max-width:620px){ body{font-size:16px} .wrap{columns:1} }
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* print: letter, tight margins, three columns, no controls */
+@media print{
+  @page{size:letter;margin:.36in}
+  :root{--bg:#fff;--fg:#000;--hair:#bbb}
+  html{font-size:8.6pt} body{font-size:1rem;line-height:1.3}
+  nav.bar,.tools,summary,.plan input{display:none}
+  .wrap{max-width:none;padding:0;columns:3;column-gap:.22in}
+  h2{break-after:avoid;margin-top:.5rem}
+  h3{break-after:avoid}
+  a{text-decoration:none}
+}
+
+/* click-to-reveal proofs on [prove] tags */
+button.ptag{font:inherit;font-variant:small-caps;letter-spacing:.02em;font-size:.92em;background:none;border:0;padding:0;margin-left:.25rem;color:var(--p-hot);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+button.ptag:hover{background:none;color:var(--p-hot);text-decoration-style:solid}
+button.ptag[aria-expanded="true"]::after{content:"] \25B4"}
+.pf{border-left:2px solid var(--p-hot);margin:.25rem 0 .1rem;padding-left:.55rem;font-size:.96em}
+.pf p{margin:.18rem 0}
+@media print{ .pf[hidden]{display:block!important} button.ptag{text-decoration:none} }
+
+/* notes page */
+h2::before{content:none}
+.k{font-variant:small-caps;letter-spacing:.03em;font-size:.88em;margin-right:.3rem;font-weight:600}
+.k.d{color:var(--c-note)} .k.t{color:var(--navy)} .k.x{color:var(--p-warn)}
+.wrap>.tablebox th:first-child,.wrap>.tablebox td:first-child{white-space:nowrap;color:var(--c-soft)}
+
+.wrap h4{column-span:none;margin:.6rem 0 .15rem;font-size:.86rem;color:var(--navy);font-variant:small-caps;letter-spacing:.05em;break-after:avoid}
+ol.diag{margin:.2rem 0 .3rem;padding-left:1.5rem}
+ol.diag li{margin:.25rem 0;break-inside:avoid}
+ol.diag input{accent-color:var(--navy);margin-right:.35rem;vertical-align:-.1em}
+ol.diag a{color:var(--navy);text-decoration:none;font-size:.85em;margin-left:.3rem}
+.diagscore{font-weight:600;color:var(--navy)}
+a.k{text-decoration:none;margin-left:.15rem}
+.bridge td:first-child,.rescue td:first-child{font-weight:600;white-space:nowrap}
+.lbs{color:var(--c-soft);font-weight:400;font-size:.85em}
+
+.wrap>.prog{column-span:all;font-weight:600;color:var(--navy);margin:.1rem 0 .3rem}
+.mv{font-size:.8rem;color:var(--c-soft);font-style:italic;margin:.05rem 0 .1rem}
+.bl{display:inline-block;max-width:100%;min-width:2.4em;text-align:center;border-bottom:1.5px solid var(--navy);border-radius:2px;padding:0 .15em;margin:0 .08em;cursor:pointer;background:rgba(127,127,127,.13)}
+.bl:not(.on){color:transparent}
+.bl:not(.on) mjx-container{visibility:hidden}
+.bl.on{background:none;color:var(--c-note);cursor:default}
+.bl.on mjx-container{color:var(--c-note)}
+.rungs,.solved{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .8rem;font-size:.8rem;color:var(--c-soft);margin-top:.25rem}
+.solved{display:inline-flex}
+.rungs input,.solved input{accent-color:var(--navy);margin-right:.25rem;vertical-align:-.1em}
+.rungs label,.solved label{cursor:pointer}
+.pts{margin-top:.3rem!important}
+ol.steps{margin:.2rem 0 .45rem;padding-left:1.35rem}
+ol.steps li{margin:.22rem 0;break-inside:avoid}
+.wrap>.tablebox .moves td:first-child,.wrap>.tablebox .negs td:first-child{font-weight:600;white-space:nowrap;color:var(--fg)}
+.wrap>h3+p.lead{column-span:all}
+@media print{.rungs,.solved,.prog{display:none} .bl{color:inherit!important;background:none} .bl mjx-container{visibility:visible!important}}
+
+/* page tabs */
+nav.bar .tabs{padding-bottom:0;gap:0 .2rem;font-size:.92rem;border-bottom:1px solid var(--hair)}
+nav.bar a.tab{padding:.25rem .7rem .3rem;color:var(--c-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.bar a.tab:hover{color:var(--navy);text-decoration:none}
+nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy)}
+</style>
+
+<nav class="bar" aria-label="Sections"><div class="in tabs"><a class="tab" href="index.html">Review guide</a><a class="tab" href="catchup.html">Catch-up</a><a class="tab on" href="practice.html">Proof practice</a><a class="tab" href="notes.html">Lecture notes</a><a class="tab" href="viz.html">Visualizations</a></div><div class="in"><a href="#how">How to use</a><a href="#routine">The routine</a><a href="#moves">Nine moves</a><a href="#neg">Negations</a><a href="#drills3">Ch 3 drills</a><a href="#drills4">Ch 4 drills</a><a href="#transfer">New problems</a><a href="#check">Checklist</a></div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="titleline"><h1>MATH 118A<span class="sp"></span>Proof practice</h1><span class="term">Real Analysis · Fall 2026</span></div>
+  <p class="sub">You know the ideas. This tab trains the writing.</p>
+  <p class="src">Each core proof (①–⑪, the same ones as the <a href="catchup.html#rescue">rescue track</a>) is a three-rung ladder: <b>1</b> fill the blanks in a model proof, <b>2</b> write the whole proof from a short plan, <b>3</b> write it cold from the statement alone. After the ladder come 18 problems you have not seen, which use the same moves; open one hint at a time. Tick each rung when you clear it; ticks are saved in this browser. Numbering is Mike’s.</p>
+</header>
+<div class="tools"><button type="button" id="openAll">Show all answers</button><button type="button" id="closeAll">Hide all answers</button></div>
+<p class="prog" aria-live="polite"></p>
+
+<!-- ================= HOW ================= -->
+<h2 id="how">How to use this tab</h2>
+<p>Paper and pen, notes closed. The first time through, a proof takes about 25 minutes; once it is cold, about 5.</p>
+<div class="callout"><p><b>New proof (rung 1, then rung 2).</b> Open <i>1 · Fill the blanks</i>. Say or write each blank <i>before</i> you click it; a click shows the answer. Close it, open <i>2 · Plan only</i>, and write the entire proof on paper from the plan. Then open <i>Model proof</i> and circle every line you missed or wrote differently.</p></div>
+<div class="callout"><p><b>Next day (rung 3).</b> Statement only. Write it cold, then compare with the model. Tick <i>cold</i> only if nothing was missing. If something was, do rung 2 again and retry tomorrow.</p></div>
+<div class="callout"><p><b>Then transfer.</b> The <a href="#transfer">new problems</a> are the real test: the exam will not only ask the ten proofs you drilled. Spend 5 minutes before opening Hint 1. Grade yourself with the <a href="#check">checklist</a>.</p></div>
+
+<!-- ================= ROUTINE ================= -->
+<h2 id="routine">The routine: how to start any proof</h2>
+<p>Almost every 118A proof is “unpack the definitions, then match quantifiers”. When you are stuck, the next line is almost always given by a definition.</p>
+<ol class="steps">
+<li><b>Goal, at the bottom of the page.</b> Write what you must show as its definition, quantifiers included. “\(p_n\to p\)” becomes “for every \(\varepsilon>0\) there is \(N\) with \(d(p_n,p)\lt \varepsilon\) for all \(n\ge N\).”</li>
+<li><b>Hypotheses, at the top.</b> Unpack each one the same way. These are the facts you are allowed to feed numbers into.</li>
+<li><b>Read the goal’s quantifiers in order.</b> “For every \(\varepsilon\)” becomes your first line: <i>Let \(\varepsilon>0\).</i> “There is \(N\) (or \(\delta\))” means <i>you</i> choose it; leave a blank and fill it in after the scratch work.</li>
+<li><b>Scratch work, backwards.</b> Start from the inequality you need and split it (triangle inequality, factor, add and subtract) until each piece is something a hypothesis controls. That tells you which \(\varepsilon\) to feed the hypotheses, such as \(\frac\varepsilon2\) or \(\frac\varepsilon{|c|}\).</li>
+<li><b>Write it forwards.</b> Let, choose (and say why it exists), then one chain of inequalities ending in \(\lt \varepsilon\). Finish by restating the goal: <i>Hence \(p_n\to p\).</i></li>
+</ol>
+<div class="prob"><p class="q"><span class="tag">Example</span>The routine on ② (convergent ⇒ Cauchy).</p><details><summary>See the scratch and the write-up side by side</summary><div class="sol">
+<p><b>Goal:</b> for every \(\varepsilon>0\) there is \(N\) with \(d(p_n,p_m)\lt \varepsilon\) for all \(n,m\ge N\). <b>Hypothesis:</b> for every \(\eta>0\) there is \(N\) with \(d(p_n,p)\lt \eta\) for \(n\ge N\).</p>
+<p><b>Scratch:</b> I need \(d(p_n,p_m)\) small, but I only control distances to \(p\). Go through \(p\): \(d(p_n,p_m)\)​\({}\le d(p_n,p)+d(p,p_m)\). Two pieces, so ask the hypothesis for \(\eta=\frac\varepsilon2\).</p>
+<p><b>Write-up:</b> Let \(\varepsilon>0\). Since \(p_n\to p\), there is \(N\) with \(d(p_n,p)\lt \frac\varepsilon2\) for \(n\ge N\). If \(n,m\ge N\), then \(d(p_n,p_m)\)​\({}\le d(p_n,p)+d(p,p_m)\)​\({}\lt \frac\varepsilon2+\frac\varepsilon2\)​\({}=\varepsilon\). Hence \(\{p_n\}\) is Cauchy.</p></div></details></div>
+
+<!-- ================= MOVES ================= -->
+<h2 id="moves">Nine moves that do most of the work</h2>
+<p>When the routine leaves you with a gap, one of these usually fills it. Each drill below names the moves it uses.</p>
+<div class="tablebox"><table class="moves">
+<thead><tr><th>Move</th><th>Use it when</th><th>The line you write</th></tr></thead>
+<tbody>
+<tr><td>M1 · ε/2 split</td><td>You need \(d(a,c)\) small and you control \(d(a,b)\) and \(d(b,c)\).</td><td>“\(d(a,c)\)​\({}\le d(a,b)+d(b,c)\)​\({}\lt \frac\varepsilon2+\frac\varepsilon2\)​\({}=\varepsilon\).”</td></tr>
+<tr><td>M2 · Custom ε</td><td>A constant multiplies the piece you control.</td><td>“Since \(s_n\to s\), choose \(N\) with \(|s_n-s|\)​\({}\lt \frac{\varepsilon}{|c|}\) for \(n\ge N\).” Any positive expression is a legal ε.</td></tr>
+<tr><td>M3 · Max of the N’s</td><td>Two hypotheses each give their own \(N\).</td><td>“Let \(N=\max(N_1,N_2)\). For \(n\ge N\) both inequalities hold.”</td></tr>
+<tr><td>M4 · Tail plus finitely many</td><td>Showing a sequence is bounded.</td><td>“With \(\varepsilon=1\) the terms with \(n\ge N\) are within 1 of …; the first \(N-1\) terms are finitely many, so take a max.”</td></tr>
+<tr><td>M5 · Not an upper bound</td><td>You need an element of a set close to its sup.</td><td>“\(s-\varepsilon\lt s\), so \(s-\varepsilon\) is not an upper bound of \(E\); hence some \(x\in E\) has \(x>s-\varepsilon\).”</td></tr>
+<tr><td>M6 · Cauchy criterion for series</td><td>A series proof where the sum is unknown.</td><td>“\(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\sum_{k=n}^m|a_k|\)​\({}\le\dots\)​\({}\le\varepsilon\) for \(m\ge n\ge N\); by 3.23 the series converges.”</td></tr>
+<tr><td>M7 · Pull back through f</td><td>Continuity meets open sets, closed sets or covers.</td><td>“\(f^{-1}(V)\) is open by 4.8.” For covers: “the sets \(f^{-1}(V_\alpha)\) are open and cover \(X\).”</td></tr>
+<tr><td>M8 · Negate, then pick witnesses</td><td>Showing something is <i>not</i> convergent / Cauchy / (uniformly) continuous.</td><td>Write the <a href="#neg">negation</a>, fix one \(\varepsilon_0\), then for each \(\delta\) (or \(N\)) exhibit points that fail.</td></tr>
+<tr><td>M9 · Helper function</td><td>You must show some equation has a solution.</td><td>“Let \(g(x)=f(x)-x\). Then \(g\) is continuous, \(g(0)\ge0\ge g(1)\); apply the IVT.”</td></tr>
+</tbody></table></div>
+
+<h3 id="neg">Negations to have ready</h3>
+<p class="lead">For true/false and contradiction proofs. Swap every “for every” and “there is”, and negate the last inequality.</p>
+<div class="tablebox"><table class="negs">
+<thead><tr><th>Statement</th><th>Its negation</th></tr></thead>
+<tbody>
+<tr><td>\(p_n\to p\)</td><td>there is \(\varepsilon>0\) such that for every \(N\) some \(n\ge N\) has \(d(p_n,p)\ge\varepsilon\)</td></tr>
+<tr><td>\(\{p_n\}\) Cauchy</td><td>there is \(\varepsilon>0\) such that for every \(N\) some \(n,m\ge N\) have \(d(p_n,p_m)\ge\varepsilon\)</td></tr>
+<tr><td>\(f\) continuous at \(p\)</td><td>there is \(\varepsilon>0\) such that for every \(\delta>0\) some \(x\) has \(d(x,p)\lt \delta\) but \(d(f(x),f(p))\ge\varepsilon\)</td></tr>
+<tr><td>\(f\) uniformly continuous</td><td>there is \(\varepsilon>0\) such that for every \(\delta>0\) some \(x,y\) have \(d(x,y)\lt \delta\) but \(d(f(x),f(y))\ge\varepsilon\)</td></tr>
+<tr><td>\(G\) open</td><td>some \(p\in G\) has \(N_r(p)\not\subset G\) for every \(r>0\)</td></tr>
+<tr><td>\(K\) compact</td><td>some open cover of \(K\) has no finite subcover</td></tr>
+<tr><td>\(\sum a_n\) converges</td><td>there is \(\varepsilon>0\) such that for every \(N\) some \(m\ge n\ge N\) have \(\left|\sum_{k=n}^ma_k\right|>\varepsilon\)</td></tr>
+</tbody></table></div>
+
+<!-- ================= DRILLS: CH 3 ================= -->
+<h2 id="drills3">Ladder drills · Chapter 3 (three proofs on the final)</h2>
+<p>Sequences first, then series. The blanks are the lines students most often skip or get wrong.</p>
+
+<div class="prob drill" id="d1"><p class="q"><span class="tag">①</span><b>Limit laws (3.3, midterm Q8).</b> Real \(s_n\to s\), \(t_n\to t\). Prove from the definition: (a) \(cs_n\to cs\); (b) \(s_n+t_n\to s+t\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M2, M1, M3.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol">
+<p>(a) If \(c=0\), then \(cs_n=0\) for all \(n\), which converges to \(0=cs\). Suppose \(c\ne0\) and let \(\varepsilon>0\). Since \(s_n\to s\), there is \(N\) with \(|s_n-s|\lt \)<span class="bl">\(\frac{\varepsilon}{|c|}\)</span> for all \(n\ge N\). Then for \(n\ge N\), \(|cs_n-cs|=\)<span class="bl">\(|c|\,|s_n-s|\)</span>\(\lt |c|\cdot\frac{\varepsilon}{|c|}\)​\({}=\varepsilon\). Hence \(cs_n\to cs\).</p>
+<p>(b) Let \(\varepsilon>0\). Choose \(N_1\) with \(|s_n-s|\lt \)<span class="bl">\(\frac\varepsilon2\)</span> for \(n\ge N_1\), and \(N_2\) with \(|t_n-t|\lt \frac\varepsilon2\) for \(n\ge N_2\). Let \(N=\)<span class="bl">\(\max(N_1,N_2)\)</span>. For \(n\ge N\): \(|(s_n+t_n)-(s+t)|\le\)<span class="bl">\(|s_n-s|+|t_n-t|\)</span>\(\lt \varepsilon\). Hence \(s_n+t_n\to s+t\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Goal is ε–N. You may <b>not</b> cite the limit laws: they are what you are proving. (a) \(|cs_n-cs|=|c||s_n-s|\), so ask the hypothesis for \(\varepsilon/|c|\); treat \(c=0\) separately. (b) Ask each hypothesis for \(\varepsilon/2\), take the larger \(N\), triangle inequality.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in text of rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> citing “the limit of a product” (that is the theorem); dividing by \(|c|\) without handling \(c=0\); using one \(N\) for two hypotheses without saying \(N=\max\).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d1a">blanks</label><label><input type="checkbox" id="d1b">from plan</label><label><input type="checkbox" id="d1c">cold</label></div></div>
+
+<div class="prob drill" id="d2"><p class="q"><span class="tag">②</span><b>Convergent ⇒ Cauchy (3.13a).</b> If \(p_n\to p\) in a metric space \(X\), then \(\{p_n\}\) is Cauchy.<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M1.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let <span class="bl">\(\varepsilon>0\)</span>. Since \(p_n\to p\), there is \(N\) such that <span class="bl">\(d(p_n,p)\lt \frac\varepsilon2\)</span> for all \(n\ge N\). Let \(n,m\ge N\). By the <span class="bl">triangle inequality</span>, \(d(p_n,p_m)\le\)<span class="bl">\(d(p_n,p)+d(p,p_m)\)</span>\(\lt \frac\varepsilon2+\frac\varepsilon2\)​\({}=\varepsilon\). Hence \(\{p_n\}\) is Cauchy.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Goal: for every ε there is \(N\) with \(d(p_n,p_m)\lt \varepsilon\) for \(n,m\ge N\). Go through \(p\) with the triangle inequality; ask the hypothesis for \(\frac\varepsilon2\).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> writing \(|p_n-p_m|\) in a general metric space; choosing two different \(N\)’s for \(n\) and \(m\) (one is enough: both indices use the same hypothesis).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d2a">blanks</label><label><input type="checkbox" id="d2b">from plan</label><label><input type="checkbox" id="d2c">cold</label></div></div>
+
+<div class="prob drill" id="d3"><p class="q"><span class="tag">③</span><b>Cauchy ⇒ bounded.</b> Every Cauchy sequence in a metric space is bounded.</p>
+<p class="mv">Moves: M4.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Apply the Cauchy condition with \(\varepsilon=\)<span class="bl">\(1\)</span>: there is \(N\) with \(d(p_n,p_m)\lt 1\) for all \(n,m\ge N\). In particular \(d(p_n,\)<span class="bl">\(p_N\)</span>\()\lt 1\) for every \(n\ge N\). Let \(R=\)<span class="bl">\(\max\{1,\ d(p_1,p_N),\dots,d(p_{N-1},p_N)\}\)</span>. This is a maximum of <span class="bl">finitely many</span> real numbers, so \(R\) is a real number, and \(d(p_n,p_N)\le R\) for <b>every</b> \(n\). So \(\{p_n\}\) is bounded (Def 2.23 with \(q=p_N\) and \(M=R+1\)).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Fix \(\varepsilon=1\) to trap the tail near \(p_N\). The first \(N-1\) terms are finitely many, so their distances to \(p_N\) have a max. The bound is the larger of the two.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. The same argument with \(p\) in place of \(p_N\) proves convergent ⇒ bounded (3.2c).</p><p class="pts"><b>Points lost for:</b> taking a max or sup over infinitely many terms (that sup existing is what you are proving); forgetting the first \(N-1\) terms.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d3a">blanks</label><label><input type="checkbox" id="d3b">from plan</label><label><input type="checkbox" id="d3c">cold</label></div></div>
+
+<div class="prob drill" id="d4"><p class="q"><span class="tag">④</span><b>Cauchy + convergent subsequence ⇒ convergent (HW7 #1).</b> If \(\{p_n\}\) is Cauchy and \(p_{n_k}\to p\), then \(p_n\to p\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M1, M3.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\varepsilon>0\). Since \(\{p_n\}\) is Cauchy, there is \(N\) with \(d(p_n,p_m)\lt \)<span class="bl">\(\frac\varepsilon2\)</span> for all \(n,m\ge N\). Since \(p_{n_k}\to p\), there is \(K\) with \(d(p_{n_k},p)\)​\({}\lt \frac\varepsilon2\) for all \(k\ge K\). Fix one index \(k\ge\)<span class="bl">\(\max(K,N)\)</span>. Because \(n_1\lt n_2\lt \cdots\) are integers, \(n_k\ge\)<span class="bl">\(k\)</span>\(\ge N\). Now let \(n\ge N\). Then \(d(p_n,p)\le\)<span class="bl">\(d(p_n,p_{n_k})+d(p_{n_k},p)\)</span>\(\lt \frac\varepsilon2+\frac\varepsilon2\)​\({}=\varepsilon\), using the Cauchy condition for the first term (both \(n\) and \(n_k\) are \(\ge N\)) and \(k\ge K\) for the second. Hence \(p_n\to p\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Go from \(p_n\) to \(p\) through one well-chosen term \(p_{n_k}\) of the subsequence: Cauchy makes \(p_n\) close to \(p_{n_k}\), the subsequence makes \(p_{n_k}\) close to \(p\). The index \(k\) must be big enough for both, and \(n_k\ge k\) gets you past \(N\).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> not justifying \(n_k\ge N\); arguing “Cauchy, so it converges” (false in a general metric space, which is why this exercise exists).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d4a">blanks</label><label><input type="checkbox" id="d4b">from plan</label><label><input type="checkbox" id="d4c">cold</label></div></div>
+
+<div class="prob drill" id="d5"><p class="q"><span class="tag">⑤</span><b>Monotone convergence (3.15).</b> If \(\{s_n\}\) is monotonically increasing and bounded, it converges.<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M5.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(E=\{s_n:n\in\mathbb N\}\). \(E\) is nonempty and bounded above, so \(s=\)<span class="bl">\(\sup E\)</span> exists by the <span class="bl">least-upper-bound property</span>. Let \(\varepsilon>0\). Since \(s-\varepsilon\lt s\), the number \(s-\varepsilon\) is <span class="bl">not an upper bound of \(E\)</span>, so there is \(N\) with <span class="bl">\(s_N>s-\varepsilon\)</span>. For \(n\ge N\), monotonicity gives <span class="bl">\(s_N\le s_n\)</span>, and \(s_n\le s\) because \(s\) is an upper bound. So \(s-\varepsilon\)​\({}\lt s_N\)​\({}\le s_n\)​\({}\le s\), hence \(|s_n-s|\lt \varepsilon\). So \(s_n\to s\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>The limit is the sup, which exists by the LUB property. One term \(s_N\) is above \(s-\varepsilon\) (sup approximation); every later term is at least \(s_N\) (increasing) and at most \(s\) (upper bound). Decreasing case: use \(\inf\).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. For the converse (convergent ⇒ bounded), cite 3.2(c) or use ③’s argument.</p><p class="pts"><b>Points lost for:</b> not saying why the sup exists; “choose \(N\) with \(s_N\) close to \(s\)” with no reason (the reason is that \(s-\varepsilon\) is not an upper bound).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d5a">blanks</label><label><input type="checkbox" id="d5b">from plan</label><label><input type="checkbox" id="d5c">cold</label></div></div>
+
+<div class="prob drill" id="d6"><p class="q"><span class="tag">⑥a</span><b>nth-term test (3.24).</b> If \(\sum a_n\) converges, then \(a_n\to0\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M6.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\varepsilon>0\). Since \(\sum a_n\) converges, the <span class="bl">Cauchy criterion (3.23)</span> gives \(N\) with \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\varepsilon\) for all \(m\ge n\ge N\). Take \(m=\)<span class="bl">\(n\)</span>: the sum is the single term \(a_n\), so \(|a_n|\le\varepsilon\) for all \(n\ge N\). Hence \(a_n\to0\).</p>
+<p>Second proof: with partial sums \(s_n\to s\), \(a_n=\)<span class="bl">\(s_n-s_{n-1}\)</span> for \(n\ge2\), and \(s_{n-1}\to s\) as well, so \(a_n\to s-s=0\) by 3.3.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Cauchy criterion with \(m=n\). (Or: \(a_n\) is a difference of two partial sums that both tend to \(s\).) Note the criterion gives \(\le\varepsilon\), which is still enough for convergence to 0.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> proving or using the converse, which is false (\(\sum\frac1n\)). True/false favourite.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d6a">blanks</label><label><input type="checkbox" id="d6b">from plan</label><label><input type="checkbox" id="d6c">cold</label></div></div>
+
+<div class="prob drill" id="d7"><p class="q"><span class="tag">⑥b</span><b>Comparison test (3.26).</b> (a) If \(|a_n|\le c_n\) for \(n\ge N_0\) and \(\sum c_n\) converges, then \(\sum a_n\) converges. (b) If \(a_n\ge d_n\ge0\) for \(n\ge N_0\) and \(\sum d_n\) diverges, then \(\sum a_n\) diverges.<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M6.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>(a) Let \(\varepsilon>0\). By <span class="bl">3.23</span> applied to \(\sum c_n\), there is \(N\ge N_0\) with <span class="bl">\(\sum_{k=n}^mc_k\le\varepsilon\)</span> for all \(m\ge n\ge N\). Then for \(m\ge n\ge N\), \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\)<span class="bl">\(\sum_{k=n}^m|a_k|\)</span>\(\le\sum_{k=n}^mc_k\)​\({}\le\varepsilon\), by the triangle inequality and \(|a_k|\le c_k\) (valid since \(k\ge N_0\)). So \(\sum a_n\) satisfies <span class="bl">the Cauchy criterion</span>, and converges by 3.23.</p>
+<p>(b) Suppose \(\sum a_n\) converged. Since \(|d_n|=d_n\le\)<span class="bl">\(a_n\)</span> for \(n\ge N_0\), part (a) would make \(\sum d_n\) converge, a contradiction.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>(a) The sum is unknown, so use the Cauchy criterion: the block sums of \(\sum a_n\) are at most the block sums of \(\sum c_n\), which are small. Make \(N\ge N_0\). (b) Contrapositive of (a).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> comparing partial sums directly when \(a_n\) can be negative (the partial sums are not monotone, so “bounded ⇒ convergent” does not apply); forgetting \(N\ge N_0\).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d7a">blanks</label><label><input type="checkbox" id="d7b">from plan</label><label><input type="checkbox" id="d7c">cold</label></div></div>
+
+<div class="prob drill" id="d8"><p class="q"><span class="tag">⑦</span><b>Absolute ⇒ convergent (3.39).</b> If \(\sum|a_n|\) converges, then \(\sum a_n\) converges.<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M6.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\varepsilon>0\). Since \(\sum|a_n|\) converges, <span class="bl">3.23</span> gives \(N\) with <span class="bl">\(\sum_{k=n}^m|a_k|\)​\({}\le\varepsilon\)</span> for all \(m\ge n\ge N\). By the triangle inequality, \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\)<span class="bl">\(\sum_{k=n}^m|a_k|\)</span>\(\le\varepsilon\) for \(m\ge n\ge N\). So \(\sum a_n\) satisfies the Cauchy criterion and converges by 3.23.</p><p>Shorter: this is the comparison test 3.26(a) with \(c_n=\)<span class="bl">\(|a_n|\)</span>.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Block sums of \(\sum a_n\) are bounded by block sums of \(\sum|a_n|\) (triangle inequality), and those are small by the Cauchy criterion.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> “\(\sum a_n\)​\({}\le\sum|a_n|\)​\({}\lt \infty\), so it converges”: this bounds a sum before you know it exists. The criterion works only because ℝ (or ℂ, ℝ<sup>k</sup>) is complete.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d8a">blanks</label><label><input type="checkbox" id="d8b">from plan</label><label><input type="checkbox" id="d8c">cold</label></div></div>
+
+<!-- ================= DRILLS: CH 4 ================= -->
+<h2 id="drills4">Ladder drills · Chapter 4 (two proofs on the final)</h2>
+<p>\(f:X\to Y\) is a map between metric spaces unless the drill says otherwise. Write \(d_X\) and \(d_Y\); that alone shows the grader you know which space you are in.</p>
+
+<div class="prob drill" id="d9"><p class="q"><span class="tag">⑧a</span><b>Preimage of open is open (4.8, ⇒).</b> If \(f\) is continuous on \(X\) and \(V\subset Y\) is open, then \(f^{-1}(V)\) is open in \(X\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M7.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(p\in\)<span class="bl">\(f^{-1}(V)\)</span>. Then \(f(p)\in V\), and \(V\) is open, so there is \(\varepsilon>0\) with <span class="bl">\(N_\varepsilon(f(p))\subset V\)</span>. Since \(f\) is continuous at \(p\), there is \(\delta>0\) such that \(d_X(x,p)\lt \delta\) implies <span class="bl">\(d_Y(f(x),f(p))\lt \varepsilon\)</span>, that is, \(f(x)\in N_\varepsilon(f(p))\subset V\). So every \(x\in N_\delta(p)\) has \(x\in f^{-1}(V)\): \(N_\delta(p)\subset f^{-1}(V)\). Hence \(p\) is an <span class="bl">interior point</span> of \(f^{-1}(V)\). Since \(p\) was arbitrary, \(f^{-1}(V)\) is open.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Goal: every point of \(f^{-1}(V)\) is interior. Openness of \(V\) supplies an ε around \(f(p)\); continuity turns that ε into a δ around \(p\).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. <b>Converse (⇐), in case it is asked:</b> given \(p\) and \(\varepsilon\), \(V=N_\varepsilon(f(p))\) is open (2.25), so \(f^{-1}(V)\) is open and contains \(p\); hence some \(N_\delta(p)\subset f^{-1}(V)\), which says \(d_X(x,p)\)​\({}\lt \delta\)​\({}\Rightarrow d_Y(f(x),f(p))\)​\({}\lt \varepsilon\).</p><p class="pts"><b>Points lost for:</b> writing \(f(N_\delta(p))\subset V\) with no reason; stopping before “so \(p\) is interior, so the set is open”; treating \(f^{-1}\) as an inverse function (it is a preimage).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d9a">blanks</label><label><input type="checkbox" id="d9b">from plan</label><label><input type="checkbox" id="d9c">cold</label></div></div>
+
+<div class="prob drill" id="d10"><p class="q"><span class="tag">⑧b</span><b>Composition (4.7).</b> If \(f:X\to Y\) is continuous at \(p\) and \(g:Y\to Z\) is continuous at \(f(p)\), then \(h=g\circ f\) is continuous at \(p\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: chain ε → η → δ.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\varepsilon>0\). Since <span class="bl">\(g\) is continuous at \(f(p)\)</span>, there is \(\eta>0\) such that \(d_Y(y,f(p))\lt \eta\) implies <span class="bl">\(d_Z(g(y),g(f(p)))\)​\({}\lt \varepsilon\)</span>. Since \(f\) is continuous at \(p\), applied with <span class="bl">\(\eta\)</span> in place of ε, there is \(\delta>0\) such that \(d_X(x,p)\lt \delta\) implies <span class="bl">\(d_Y(f(x),f(p))\lt \eta\)</span>. So if \(d_X(x,p)\lt \delta\), then taking \(y=f(x)\): \(d_Z(h(x),h(p))\lt \varepsilon\). Hence \(h\) is continuous at \(p\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Start from the <b>outside</b> function: \(g\) turns ε into η; then \(f\) turns η into δ. Then chain the two implications.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. If continuity is on all of \(X\): \(h^{-1}(W)=f^{-1}(g^{-1}(W))\) is open for every open \(W\) by 4.8 twice.</p><p class="pts"><b>Points lost for:</b> starting with \(f\)’s δ before you know the target η (the order is backwards).</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d10a">blanks</label><label><input type="checkbox" id="d10b">from plan</label><label><input type="checkbox" id="d10c">cold</label></div></div>
+
+<div class="prob drill" id="d11"><p class="q"><span class="tag">⑨a</span><b>f(compact) is compact (4.13).</b> If \(f\) is continuous and \(X\) is compact, then \(f(X)\) is compact.<span class="pill hot">very likely</span></p>
+<p class="mv">Moves: M7.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\{V_\alpha\}\) be <span class="bl">an arbitrary open cover of \(f(X)\)</span>. Since \(f\) is continuous, each \(f^{-1}(V_\alpha)\) is <span class="bl">open, by 4.8</span>. They cover \(X\): if \(x\in X\), then \(f(x)\in V_\alpha\) for some α, so <span class="bl">\(x\in f^{-1}(V_\alpha)\)</span>. Since \(X\) is compact, there are finitely many indices with \(X\subset\)<span class="bl">\(f^{-1}(V_{\alpha_1})\cup\dots\cup f^{-1}(V_{\alpha_n})\)</span>. Applying \(f\) and using <span class="bl">\(f(f^{-1}(E))\subset E\)</span>, \(f(X)\subset V_{\alpha_1}\cup\dots\cup V_{\alpha_n}\). So every open cover of \(f(X)\) has a finite subcover: \(f(X)\) is compact.</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Start with a cover of the <b>image</b>. Pull it back (open by 4.8, covers \(X\)), use compactness of \(X\), push the finite subcover forward.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> starting with an open cover of \(X\); not saying why the preimages are open or why they cover \(X\); not ending with the definition of compact.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d11a">blanks</label><label><input type="checkbox" id="d11b">from plan</label><label><input type="checkbox" id="d11c">cold</label></div></div>
+
+<div class="prob drill" id="d12"><p class="q"><span class="tag">⑨b</span><b>Extreme value theorem (4.15).</b> If \(f:X\to\mathbb R\) is continuous and \(X\) is nonempty and compact, then \(f(p)=\sup f(X)\) and \(f(q)=\inf f(X)\) for some \(p,q\in X\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: cite the right theorems in order.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>By <span class="bl">4.13</span>, \(f(X)\) is a compact subset of ℝ, so by <span class="bl">Heine–Borel (2.47)</span> it is <span class="bl">closed and bounded</span>. It is nonempty and bounded above, so \(M=\sup f(X)\) exists by the LUB property. Since \(f(X)\) is closed, <span class="bl">\(M\in f(X)\)</span> by 2.34. So \(M=f(p)\) for some \(p\in X\). The same argument with \(\inf\) gives \(q\) with \(f(q)=\inf f(X)\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Image is compact (4.13) → closed and bounded (Heine–Borel) → the sup exists and a closed set contains its sup (2.34) → the sup is a value of \(f\).</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> “bounded, so it attains a max” (bounded is not enough: \(f(x)=x\) on \((0,1)\)); not saying why the sup lies in the set.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d12a">blanks</label><label><input type="checkbox" id="d12b">from plan</label><label><input type="checkbox" id="d12c">cold</label></div></div>
+
+<div class="prob drill" id="d13"><p class="q"><span class="tag">⑩a</span><b>IVT (4.21), Mike’s proof.</b> If \(f\) is continuous on \([a,b]\) and \(f(a)\lt c\lt f(b)\), then \(f(x)=c\) for some \(x\in(a,b)\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: cite 2.50 and 4.20.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>\([a,b]\) is <span class="bl">connected</span> by 2.50. By <span class="bl">4.20</span>, \(f([a,b])\) is connected. By 2.50 again, a connected subset \(E\) of ℝ has the property <span class="bl">\(x,y\in E,\ x\)​\({}\lt z\)​\({}\lt y\)​\({}\Rightarrow z\in E\)</span>. Since \(f(a),f(b)\in f([a,b])\) and \(f(a)\lt c\lt f(b)\), we get <span class="bl">\(c\in f([a,b])\)</span>, so \(c=f(x)\) for some \(x\in[a,b]\). Also \(x\ne a\) and \(x\ne b\), because <span class="bl">\(f(a)\ne c\ne f(b)\)</span>. So \(x\in(a,b)\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Interval is connected → image is connected → connected subsets of ℝ are intervals → \(c\) lies between two values, so it is a value. Then rule out the endpoints.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. If he asks for 4.20 itself, see the proof in <a href="catchup.html#L8">L8</a>.</p><p class="pts"><b>Points lost for:</b> forgetting why \(x\) is not an endpoint; citing “IVT” inside the proof of the IVT.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d13a">blanks</label><label><input type="checkbox" id="d13b">from plan</label><label><input type="checkbox" id="d13c">cold</label></div></div>
+
+<div class="prob drill" id="d14"><p class="q"><span class="tag">⑩b</span><b>Fixed point (HW9 #5).</b> Every continuous \(f:[0,1]\to[0,1]\) has a point \(x\) with \(f(x)=x\).<span class="pill hot">exam-likely</span></p>
+<p class="mv">Moves: M9.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(g(x)=\)<span class="bl">\(f(x)-x\)</span>. Then \(g\) is continuous on \([0,1]\), as a <span class="bl">difference of continuous functions (4.10)</span>. Since \(f(0)\in[0,1]\), \(g(0)=f(0)\)<span class="bl">\(\ge0\)</span>; since \(f(1)\le1\), \(g(1)=f(1)-1\le0\). If \(g(0)=0\) or \(g(1)=0\), then <span class="bl">0 or 1 is a fixed point</span>. Otherwise \(g(1)\lt 0\lt g(0)\), so \(-g\) is continuous with \(-g(0)\lt 0\lt -g(1)\), and the IVT gives \(x\in(0,1)\) with <span class="bl">\(g(x)=0\)</span>, i.e. \(f(x)=x\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Turn “\(f(x)=x\)” into “\(g(x)=0\)”. The hypothesis \(f\) maps into \([0,1]\) gives the signs at the endpoints. Handle the equality cases, then IVT.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof.</p><p class="pts"><b>Points lost for:</b> applying the IVT when \(g(0)\) or \(g(1)\) may be 0 (the IVT needs strict inequalities); applying it with the inequality in the wrong direction without comment.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d14a">blanks</label><label><input type="checkbox" id="d14b">from plan</label><label><input type="checkbox" id="d14c">cold</label></div></div>
+
+<div class="prob drill" id="d15"><p class="q"><span class="tag">⑪</span><b>ε–δ by hand.</b> Prove from Def 4.5 that \(f(x)=x^2\) is continuous at every \(p\in\mathbb R\).<span class="pill info">computation or proof</span></p>
+<p class="mv">Moves: factor, restrict δ ≤ 1, then M2.</p>
+<details><summary>1 · Fill the blanks</summary><div class="sol"><p>Let \(\varepsilon>0\). Scratch: \(|x^2-p^2|=|x-p|\cdot\)<span class="bl">\(|x+p|\)</span>. If \(|x-p|\lt 1\), then \(|x|\lt \)<span class="bl">\(|p|+1\)</span>, so \(|x+p|\le|x|+|p|\lt \)<span class="bl">\(2|p|+1\)</span>. Choose \(\delta=\)<span class="bl">\(\min\left\{1,\frac{\varepsilon}{2|p|+1}\right\}\)</span>. If \(|x-p|\lt \delta\), then \(|x^2-p^2|\)​\({}\le(2|p|+1)\,|x-p|\)​\({}\lt (2|p|+1)\,\delta\)​\({}\le\)<span class="bl">\(\varepsilon\)</span>. Hence \(f\) is continuous at \(p\).</p></div></details>
+<details><summary>2 · Plan only</summary><div class="sol"><p>Factor; the bad factor \(|x+p|\) is bounded once \(\delta\le1\); then divide ε by that bound. δ is a min of the two requirements.</p></div></details>
+<details><summary>Model proof · where points go</summary><div class="sol"><p>The filled-in rung 1 is the model proof. Same recipe for \(\frac1x\) at \(p>0\): restrict \(\delta\le\frac p2\) so that \(x>\frac p2\), then \(\left|\frac1x-\frac1p\right|\)​\({}=\frac{|x-p|}{xp}\)​\({}\le\frac{2|x-p|}{p^2}\); take \(\delta\)​\({}=\min\{\frac p2,\frac{p^2\varepsilon}2\}\).</p><p class="pts"><b>Points lost for:</b> a δ that depends on \(x\) (it may depend only on ε and \(p\)); skipping the \(\delta\le1\) step, which leaves \(|x+p|\) unbounded.</p></div></details>
+<div class="rungs"><span>Done:</span><label><input type="checkbox" id="d15a">blanks</label><label><input type="checkbox" id="d15b">from plan</label><label><input type="checkbox" id="d15c">cold</label></div></div>
+
+<!-- ================= TRANSFER ================= -->
+<h2 id="transfer">New problems, same moves</h2>
+<p>None of these are in the lessons. Each uses moves from the drills. Try 5 minutes, then Hint 1; another 5 minutes, then Hint 2. Tick <i>solved</i> only for a complete write-up without opening the solution. The final has one Ch 1 and one Ch 2 proof, so T1–T4 are here too.</p>
+
+<h3 id="t-ch12">Chapters 1–2</h3>
+<div class="prob tr"><p class="q"><span class="tag">T1</span>\(A,B\subset\mathbb R\) nonempty and bounded above, \(A+B=\{a+b:a\in A,b\in B\}\). Prove \(\sup(A+B)=\sup A+\sup B\).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Template B: show “upper bound”, then “least” in its ε form (HW1 #8).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>For “least”: given ε, choose \(a>\sup A-\frac\varepsilon2\) and \(b>\sup B-\frac\varepsilon2\) (M5 twice).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\alpha=\sup A\), \(\beta=\sup B\) (they exist by the LUB property). <b>Upper bound:</b> for \(a\in A\), \(b\in B\), \(a\le\alpha\) and \(b\le\beta\), so \(a+b\le\alpha+\beta\). <b>Least:</b> let \(\varepsilon>0\). \(\alpha-\frac\varepsilon2\) is not an upper bound of \(A\), so some \(a\in A\) has \(a>\alpha-\frac\varepsilon2\); likewise some \(b\in B\) has \(b>\beta-\frac\varepsilon2\). Then \(a+b\in A+B\) and \(a+b>\alpha+\beta-\varepsilon\). By HW1 #8, \(\alpha+\beta=\sup(A+B)\).</p></div></details>
+<label class="solved"><input type="checkbox" id="t1">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T2</span>\(A\subset\mathbb R\) nonempty and bounded below, \(c>0\), \(cA=\{ca:a\in A\}\). Prove \(\inf(cA)=c\inf A\). (Midterm Q3 style.)</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Template B for inf: lower bound, then greatest.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Given ε, \(\inf A+\frac\varepsilon c\) is not a lower bound of \(A\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\alpha=\inf A\). <b>Lower bound:</b> for \(a\in A\), \(a\ge\alpha\), and \(c>0\) gives \(ca\ge c\alpha\). <b>Greatest:</b> let \(\varepsilon>0\). Since \(\alpha+\frac\varepsilon c>\alpha\), it is not a lower bound of \(A\), so some \(a\in A\) has \(a\)​\({}\lt \alpha+\frac\varepsilon c\). Then \(ca\in cA\) and \(ca\lt c\alpha+\varepsilon\). So no number above \(c\alpha\) is a lower bound of \(cA\), and \(\inf(cA)=c\alpha\). Do not cite \(\inf A=-\sup(-A)\) plus an unproved scaling step: prove it directly like this.</p></div></details>
+<label class="solved"><input type="checkbox" id="t2">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T3</span>If \(G_1,G_2\) are open in a metric space \(X\), then \(G_1\cap G_2\) is open. Why does this fail for infinitely many?</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Template C: let \(p\in G_1\cap G_2\) and find one radius.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Each \(G_i\) gives its own \(r_i\); take \(r=\min(r_1,r_2)\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(p\in G_1\cap G_2\). Since \(G_i\) is open, some \(r_i>0\) has \(N_{r_i}(p)\subset G_i\) (\(i=1,2\)). Let \(r=\min(r_1,r_2)>0\). Then \(N_r(p)\subset N_{r_i}(p)\subset G_i\) for both \(i\), so \(N_r(p)\subset G_1\cap G_2\), and \(p\) is interior. Infinitely many: \(\bigcap_n\left(-\frac1n,\frac1n\right)\)​\({}=\{0\}\) is not open, because the min of infinitely many radii can be 0.</p></div></details>
+<label class="solved"><input type="checkbox" id="t3">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T4</span>A closed subset \(F\) of a compact set \(K\) is compact (2.40).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Start: “Let \(\{V_\alpha\}\) be an open cover of \(F\).” You need an open cover of \(K\) to use compactness.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Add the open set \(F^c\) to the cover.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\{V_\alpha\}\) be an open cover of \(F\). \(F^c\) is open since \(F\) is closed (2.29–2.30). Then \(\{V_\alpha\}\cup\{F^c\}\) covers \(K\): points of \(F\) lie in some \(V_\alpha\), the others in \(F^c\). \(K\) is compact, so \(K\subset F^c\cup V_{\alpha_1}\cup\dots\cup V_{\alpha_n}\) for finitely many indices (include \(F^c\) whether or not it is needed). Since \(F\subset K\) and \(F\cap F^c=\varnothing\), \(F\subset V_{\alpha_1}\cup\dots\cup V_{\alpha_n}\): a finite subcover of the original cover.</p></div></details>
+<label class="solved"><input type="checkbox" id="t4">solved</label></div>
+
+<h3 id="t-ch3">Chapter 3</h3>
+<div class="prob tr"><p class="q"><span class="tag">T5</span>If \(s_n\to s\), then \(|s_n|\to|s|\). Is the converse true?</p>
+<details><summary>Hint 1</summary><div class="sol"><p>ε–N, using the reverse triangle inequality.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\big||s_n|-|s|\big|\le|s_n-s|\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\varepsilon>0\) and choose \(N\) with \(|s_n-s|\lt \varepsilon\) for \(n\ge N\). Then \(\big||s_n|-|s|\big|\)​\({}\le|s_n-s|\)​\({}\lt \varepsilon\) for \(n\ge N\). Converse false: \(s_n=(-1)^n\) has \(|s_n|\to1\) but diverges. (It is true when \(s=0\).)</p></div></details>
+<label class="solved"><input type="checkbox" id="t5">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T6</span>If \(s_n\to s\) and \(t_n\to t\), then \(s_nt_n\to st\). (3.3c; prove it.)</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Add and subtract: \(s_nt_n-st=s_n(t_n-t)+t(s_n-s)\).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Convergent ⇒ bounded (③’s argument): \(|s_n|\le M\) for all \(n\), with \(M>0\). Then M2 and M3.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>By 3.2(c) there is \(M>0\) with \(|s_n|\le M\) for all \(n\). Let \(\varepsilon>0\). Choose \(N_1\) with \(|t_n-t|\)​\({}\lt \frac{\varepsilon}{2M}\) for \(n\ge N_1\) and \(N_2\) with \(|s_n-s|\)​\({}\lt \frac{\varepsilon}{2(|t|+1)}\) for \(n\ge N_2\). For \(n\ge\max(N_1,N_2)\): \(|s_nt_n-st|\)​\({}\le|s_n||t_n-t|+|t||s_n-s|\)​\({}\lt M\cdot\frac{\varepsilon}{2M}+|t|\cdot\frac{\varepsilon}{2(|t|+1)}\)​\({}\lt \varepsilon\). (The \(+1\) avoids dividing by 0 when \(t=0\).)</p></div></details>
+<label class="solved"><input type="checkbox" id="t6">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T7</span>If \(\{p_n\}\) and \(\{q_n\}\) are Cauchy in a metric space \(X\), then the real sequence \(d(p_n,q_n)\) converges.</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Show \(a_n=d(p_n,q_n)\) is Cauchy in ℝ; ℝ is complete.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(|d(p_n,q_n)-d(p_m,q_m)|\)​\({}\le d(p_n,p_m)+d(q_n,q_m)\). Prove this with the triangle inequality twice.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>\(d(p_n,q_n)\)​\({}\le d(p_n,p_m)+d(p_m,q_m)+d(q_m,q_n)\), so \(d(p_n,q_n)-d(p_m,q_m)\)​\({}\le d(p_n,p_m)+d(q_n,q_m)\). Swapping \(n\) and \(m\) gives the same bound for the negative, so \(|a_n-a_m|\)​\({}\le d(p_n,p_m)+d(q_n,q_m)\). Let \(\varepsilon>0\). Take \(N\) (the max of the two Cauchy \(N\)’s) with \(d(p_n,p_m)\)​\({}\lt \frac\varepsilon2\) and \(d(q_n,q_m)\)​\({}\lt \frac\varepsilon2\) for \(n,m\ge N\). Then \(|a_n-a_m|\lt \varepsilon\): \(\{a_n\}\) is Cauchy in ℝ, which is complete (3.13), so it converges.</p></div></details>
+<label class="solved"><input type="checkbox" id="t7">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T8</span>If \(a_n\ge0\) and \(\sum a_n\) converges, then \(\sum a_n^2\) converges. Is \(a_n\ge0\) needed?</p>
+<details><summary>Hint 1</summary><div class="sol"><p>nth-term test, then comparison.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Eventually \(a_n\le1\), so \(a_n^2\le a_n\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>By 3.24, \(a_n\to0\), so there is \(N_0\) with \(0\le a_n\lt 1\) for \(n\ge N_0\). Then \(|a_n^2|=a_n\cdot a_n\le a_n\) for \(n\ge N_0\), and \(\sum a_n^2\) converges by comparison (3.26a). Without \(a_n\ge0\) it fails: \(a_n=\frac{(-1)^n}{\sqrt n}\) gives a convergent \(\sum a_n\) (alternating series test) but \(\sum a_n^2=\sum\frac1n\) diverges.</p></div></details>
+<label class="solved"><input type="checkbox" id="t8">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T9</span>If \(\sum a_n\) converges absolutely and \(|b_n|\le M\) for all \(n\), then \(\sum a_nb_n\) converges absolutely.</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Comparison with \(c_n=M|a_n|\).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\sum M|a_n|\) converges: its partial sums are \(M\) times those of \(\sum|a_n|\) (3.40, or 3.3).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>\(|a_nb_n|\le M|a_n|\) for all \(n\). \(\sum M|a_n|\) converges, since its partial sums are \(M\) times the partial sums of the convergent \(\sum|a_n|\) (3.40). By comparison (3.26a), \(\sum|a_nb_n|\) converges, so \(\sum a_nb_n\) converges absolutely.</p></div></details>
+<label class="solved"><input type="checkbox" id="t9">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T10</span>If \(s_n\le t_n\) for all \(n\), \(s_n\to s\) and \(t_n\to t\), then \(s\le t\). Does \(s_n\lt t_n\) give \(s\lt t\)?</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Contradiction: suppose \(s>t\) and pick a specific ε.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\varepsilon=\frac{s-t}2\): the midpoint \(\frac{s+t}2\) separates the two tails.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Suppose \(s>t\) and let \(\varepsilon=\frac{s-t}2>0\). There is \(N_1\) with \(s_n>s-\varepsilon=\frac{s+t}2\) for \(n\ge N_1\), and \(N_2\) with \(t_n\)​\({}\lt t+\varepsilon\)​\({}=\frac{s+t}2\) for \(n\ge N_2\). For \(n=\max(N_1,N_2)\): \(t_n\lt \frac{s+t}2\lt s_n\), contradicting \(s_n\le t_n\). Strict inequality is not preserved: \(0\lt \frac1n\) for all \(n\), but both limits are 0.</p></div></details>
+<label class="solved"><input type="checkbox" id="t10">solved</label></div>
+
+<h3 id="t-ch4">Chapter 4</h3>
+<div class="prob tr"><p class="q"><span class="tag">T11</span>\(f:X\to\mathbb R\) continuous at \(p\) with \(f(p)>0\). Prove there is \(\delta>0\) with \(f(x)>0\) whenever \(d(x,p)\lt \delta\).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Use the definition of continuity with one specific ε.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\varepsilon=\frac{f(p)}2\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Take \(\varepsilon=\frac{f(p)}2>0\). Continuity gives \(\delta>0\) with \(|f(x)-f(p)|\lt \frac{f(p)}2\) whenever \(d(x,p)\lt \delta\). For such \(x\), \(f(x)>f(p)-\frac{f(p)}2\)​\({}=\frac{f(p)}2>0\).</p></div></details>
+<label class="solved"><input type="checkbox" id="t11">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T12</span>\(f,g:X\to\mathbb R\) continuous. Prove \(\{x\in X:f(x)\lt g(x)\}\) is open.</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Write the set as a preimage (M7).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>It is \(h^{-1}((0,\infty))\) with \(h=g-f\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>\(h=g-f\) is continuous (4.10). \((0,\infty)\) is open in ℝ, and \(\{x:f(x)\)​\({}\lt g(x)\}\)​\({}=\{x:h(x)>0\}\)​\({}=h^{-1}((0,\infty))\), which is open by 4.8. Same idea: \(\{x:f(x)=g(x)\}=h^{-1}(\{0\})\) is closed (4.9).</p></div></details>
+<label class="solved"><input type="checkbox" id="t12">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T13</span>If \(d_Y(f(x),f(y))\le L\,d_X(x,y)\) for all \(x,y\) (some \(L>0\)), then \(f\) is uniformly continuous. (HW9 #7)</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Def 4.17 directly. δ may depend on ε only.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\delta=\frac\varepsilon L\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\varepsilon>0\) and \(\delta=\frac\varepsilon L\). For any \(x,y\in X\) with \(d_X(x,y)\lt \delta\): \(d_Y(f(x),f(y))\)​\({}\le L\,d_X(x,y)\)​\({}\lt L\delta\)​\({}=\varepsilon\). Since δ does not depend on \(x\) or \(y\), \(f\) is uniformly continuous.</p></div></details>
+<label class="solved"><input type="checkbox" id="t13">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T14</span>A uniformly continuous \(f\) maps Cauchy sequences to Cauchy sequences (HW9 #4). Show this fails for a merely continuous \(f\).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Chain ε → δ (uniform continuity) → \(N\) (Cauchy, used with δ in place of ε).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Counterexample: \(\frac1x\) on \((0,1)\) with \(x_n=\frac1{n+1}\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\{x_n\}\) be Cauchy and \(\varepsilon>0\). Uniform continuity gives \(\delta\) with \(d(x,y)\)​\({}\lt \delta\)​\({}\Rightarrow d(f(x),f(y))\)​\({}\lt \varepsilon\). The Cauchy condition with δ gives \(N\) with \(d(x_n,x_m)\lt \delta\) for \(n,m\ge N\). So \(d(f(x_n),f(x_m))\)​\({}\lt \varepsilon\) for \(n,m\ge N\). Counterexample: \(x_n=\frac1{n+1}\) is Cauchy in \((0,1)\), but \(f(x_n)=n+1\) is unbounded, so not Cauchy.</p></div></details>
+<label class="solved"><input type="checkbox" id="t14">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T15</span>Prove \(f(x)=x^2\) is not uniformly continuous on ℝ.</p>
+<details><summary>Hint 1</summary><div class="sol"><p>M8: there is \(\varepsilon>0\) such that for every δ there are \(x,y\) with \(|x-y|\lt \delta\) but \(|x^2-y^2|\ge\varepsilon\).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(\varepsilon=1\); \(x=n\), \(y=n+\frac1n\) with \(\frac1n\lt \delta\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Take \(\varepsilon=1\) and let \(\delta>0\) be arbitrary. Choose \(n\) with \(\frac1n\lt \delta\) (Archimedean), \(x=n\), \(y=n+\frac1n\). Then \(|x-y|=\frac1n\lt \delta\) but \(|y^2-x^2|\)​\({}=2+\frac1{n^2}\)​\({}\ge1\)​\({}=\varepsilon\). So no δ works for this ε.</p></div></details>
+<label class="solved"><input type="checkbox" id="t15">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T16</span>\(f:[0,1]\to\mathbb R\) continuous with \(f(0)=f(1)\). Prove \(f(x)=f(x+\frac12)\) for some \(x\in[0,\frac12]\).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>M9: a helper function on \([0,\frac12]\), then IVT.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(g(x)=f(x+\frac12)-f(x)\). Compare \(g(0)\) and \(g(\frac12)\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>\(g(x)=f(x+\frac12)-f(x)\) is continuous on \([0,\frac12]\) (composition with \(x\mapsto x+\frac12\), and a difference). \(g(0)=f(\frac12)-f(0)\) and \(g(\frac12)\)​\({}=f(1)-f(\frac12)\)​\({}=f(0)-f(\frac12)\)​\({}=-g(0)\). If \(g(0)=0\), take \(x=0\). Otherwise \(g(0)\) and \(g(\frac12)\) have opposite signs, and the IVT (applied to \(g\) or \(-g\)) gives \(x\in(0,\frac12)\) with \(g(x)=0\).</p></div></details>
+<label class="solved"><input type="checkbox" id="t16">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T17</span>\(X\) nonempty compact, \(f:X\to\mathbb R\) continuous with \(f(x)>0\) for all \(x\). Prove there is \(c>0\) with \(f(x)\ge c\) for all \(x\). False on \((0,1)\)?</p>
+<details><summary>Hint 1</summary><div class="sol"><p>The EVT gives a point where \(f\) is smallest.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>\(c=f(q)\) where \(f(q)=\inf f(X)\).</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>By 4.15 there is \(q\in X\) with \(f(q)=\inf f(X)\). Let \(c=f(q)\); then \(c>0\) by hypothesis and \(f(x)\ge\inf f(X)=c\) for all \(x\). On \((0,1)\), \(f(x)=x\) is positive with \(\inf=0\), so no such \(c\) exists: compactness is essential (4.19).</p></div></details>
+<label class="solved"><input type="checkbox" id="t17">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T18</span>If \(f\) is continuous at \(p\) and \(p_n\to p\), then \(f(p_n)\to f(p)\).</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Chain ε → δ (continuity) → \(N\) (convergence, used with δ in place of ε).</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Same shape as ⑧b and T14.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>Let \(\varepsilon>0\). Continuity at \(p\) gives \(\delta>0\) with \(d_X(x,p)\)​\({}\lt \delta\)​\({}\Rightarrow d_Y(f(x),f(p))\)​\({}\lt \varepsilon\). Since \(p_n\to p\), there is \(N\) with \(d_X(p_n,p)\lt \delta\) for \(n\ge N\). So \(d_Y(f(p_n),f(p))\)​\({}\lt \varepsilon\) for \(n\ge N\): \(f(p_n)\to f(p)\).</p></div></details>
+<label class="solved"><input type="checkbox" id="t18">solved</label></div>
+
+<!-- ================= CHECKLIST ================= -->
+<h2 id="check">Self-grading checklist</h2>
+<p>Grade each written proof against these seven lines before you compare with the model. They are where most proof points go.</p>
+<ol class="steps">
+<li><b>The first line fixes the arbitrary object:</b> “Let \(\varepsilon>0\)”, “Let \(\{V_\alpha\}\) be an open cover of …”, “Let \(p\in\dots\)”.</li>
+<li><b>Every “choose” has a reason:</b> “by hypothesis”, “by 3.23”, “by continuity at \(p\)”, “by the LUB property”.</li>
+<li><b>\(N\) (or δ) depends only on ε</b> and fixed data such as \(p\) or \(c\), never on \(n\) or \(x\).</li>
+<li><b>You did not cite what you were asked to prove.</b> Other results are fine; cite them with their numbers.</li>
+<li><b>Each step of the inequality chain has a reason</b>, and the chain ends exactly at “\(\lt \varepsilon\)” (or “\(\le\varepsilon\)” with 3.23).</li>
+<li><b>The last line restates the goal:</b> “Hence \(p_n\to p\)”, “So \(f(X)\) is compact.”</li>
+<li><b>In a metric space, write \(d(\cdot,\cdot)\)</b>, not \(|\cdot|\), unless the space is ℝ or ℝ<sup>k</sup>.</li>
+</ol>
+
+</div>
+
+<script>
+(function(){
+  var blanks=document.querySelectorAll('.bl');
+  function setBlank(b,on){ b.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false');
+    if(on){ b.removeAttribute('aria-label'); b.removeAttribute('tabindex'); b.removeAttribute('role'); }
+    else { b.setAttribute('role','button'); b.setAttribute('tabindex','0'); b.setAttribute('aria-label','hidden blank, press to reveal'); } }
+  blanks.forEach(function(b){ setBlank(b,false);
+    b.addEventListener('click',function(){ if(!b.classList.contains('on')) setBlank(b,true); });
+    b.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&!b.classList.contains('on')){ e.preventDefault(); setBlank(b,true); } }); });
+  var all=function(o){ document.querySelectorAll('details').forEach(function(d){ d.open=o; }); blanks.forEach(function(b){ setBlank(b,o); }); };
+  document.getElementById('openAll').addEventListener('click',function(){all(true);});
+  document.getElementById('closeAll').addEventListener('click',function(){all(false);});
+  window.addEventListener('beforeprint',function(){all(true);});
+  var boxes=document.querySelectorAll('.rungs input[type=checkbox], .solved input[type=checkbox]'), out=document.querySelector('.prog');
+  function cnt(sel){ var n=0; document.querySelectorAll(sel).forEach(function(b){ if(b.checked) n++; }); return n; }
+  function score(){ var D=document.querySelectorAll('.drill').length, T=document.querySelectorAll('.tr').length;
+    var a=cnt('.rungs input[id$=a]'), b=cnt('.rungs input[id$=b]'), c=cnt('.rungs input[id$=c]'), t=cnt('.solved input');
+    out.textContent='Progress · blanks ' + a + '/' + D + ' · from plan ' + b + '/' + D + ' · cold ' + c + '/' + D + ' · new problems solved ' + t + '/' + T +
+      (c===D ? '. All drills cold: now the predicted final, closed-book.' : '.'); }
+  boxes.forEach(function(b){ try{ if(localStorage.getItem('m118p-'+b.id)==='1') b.checked=true; }catch(e){}
+    b.addEventListener('change',function(){ try{ localStorage.setItem('m118p-'+b.id, b.checked?'1':'0'); }catch(e){} score(); }); });
+  score();
+})();
+</script>
