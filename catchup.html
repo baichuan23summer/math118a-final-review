@@ -97,6 +97,8 @@ details .sol p{margin:.18rem 0}
 .pill{font-variant:small-caps;letter-spacing:.02em;font-size:.92em;margin-left:.25rem;white-space:nowrap}
 .pill::before{content:"["}.pill::after{content:"]"}
 .pill.hot{color:var(--p-hot)}.pill.info{color:var(--p-info)}.pill.warn{color:var(--p-warn)}.pill.ok{color:var(--p-ok)}
+.pill.mk{color:var(--p-hot)}.pill.no{color:var(--p-warn)}
+ul.tight{margin:.2rem 0 .4rem;padding-left:1.1rem} ul.tight li{margin:.12rem 0;break-inside:avoid}
 
 /* definitions and theorems */
 .defs{margin:.2rem 0}
@@ -166,25 +168,25 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
   <div class="rule" aria-hidden="true"></div>
   <div class="titleline"><h1>MATH 118A<span class="sp"></span>Catch-up: everything after the midterm</h1><span class="term">Real Analysis · Fall 2026</span></div>
   <p class="sub">You already know sequences, series and continuity on ℝ. This tab shows what 118A adds, lecture by lecture.</p>
-  <p class="src">Built from the lecture notes on Canvas (typed notes through 11/24, plus Mike's handwritten notes for 11/30 and 12/2, whose cover pages list what each lecture covered). Numbering is Mike's. Each lesson has: what to know cold, what is new compared with a first analysis course, the proofs to own, and quick problems with hidden answers. <span class="k t">see it</span> links open the matching picture on the Visualizations tab.</p>
+  <p class="src">Built from the lecture notes on Canvas: the typed notes (compiled 12/3, now through §4.3), Mike's handwritten notes for each lecture, and his annotated review copy of 12/3 (<span class="pill mk">★ Mike</span> = he starred it). Numbering is Mike's. Each lesson has: what to know cold, what is new compared with a first analysis course, the proofs to own, and quick problems with hidden answers. <span class="k t">see it</span> links open the matching picture on the Visualizations tab.</p>
 </header>
 <div class="tools"><button type="button" id="openAll">Show all answers</button><button type="button" id="closeAll">Hide all answers</button></div>
 
 
 <!-- ================= RESCUE ================= -->
 <h2 id="rescue">Rescue track: if most of the diagnostic was unticked</h2>
-<p>Most diagnostic items ask you to <b>write a proof</b>, so a low score usually means proof-writing practice is missing, not understanding. If the ideas are clear, go straight to the <a href="practice.html">Proof practice</a> tab: it drills ①–⑪ below in three rungs (blanks → plan → cold) and adds 18 problems you have not seen. Open a lesson only when a proof’s <i>idea</i> is unclear. With four days left, master this core and skip the rest.</p>
+<p>Most diagnostic items ask you to <b>write a proof</b>, so a low score usually means proof-writing practice is missing, not understanding. If the ideas are clear, go straight to the <a href="practice.html">Proof practice</a> tab: it drills ①–⑪ below in three rungs (blanks → plan → cold) and adds 19 problems you have not seen. Open a lesson only when a proof’s <i>idea</i> is unclear. With four days left, master this core and skip the rest.</p>
 <div class="tablebox"><table class="rescue">
 <thead><tr><th>Part of the exam</th><th>Master these (and only these, first)</th><th>Time</th></tr></thead>
 <tbody>
-<tr><td>Definitions<br><span class="lbs">all-or-nothing</span></td><td>Exact wording of every Ch 3–4 definition: convergent 3.1 · subsequence 3.5 · Cauchy 3.8 · diameter 3.9 · complete 3.12 · monotonic 3.14 · \(s_n\to\pm\infty\) 3.16 · limsup/liminf 3.17 · series 3.22 · \(e\) 3.33 · absolutely / conditionally convergent 3.38 · rearrangement 3.41 · limit of a function 4.1 · continuous 4.5 · bounded function 4.12 · uniformly continuous 4.17 · discontinuous 4.22 · one-sided limits 4.23 · first/second kind 4.24. All 56 of Mike’s definitions (Ch 1–4) are in <a href="index.html#defs">Definitions</a>. Knowing the idea is not enough here: Mike grades the wording.</td><td>10 min a day</td></tr>
+<tr><td>Definitions<br><span class="lbs">all-or-nothing</span></td><td>Exact wording of every Ch 3–4 definition: convergent 3.1 · subsequence 3.5 · Cauchy 3.8 · diameter 3.9 · complete 3.12 · monotonic 3.14 · \(s_n\to\pm\infty\) 3.16 · limsup/liminf 3.17 · series 3.22 · \(e\) 3.33 · absolutely / conditionally convergent 3.38 · rearrangement 3.41 · limit of a function 4.1 · continuous 4.5 · bounded function 4.12 · uniformly continuous 4.17 · and, lowest priority because Mike marked §4.3 “not explicitly on the Final”: discontinuous 4.22 · one-sided limits 4.23 · first/second kind 4.24 · monotonic function 4.25. All 59 of Mike’s definitions (Ch 1–4) are in <a href="index.html#defs">Definitions</a>. Knowing the idea is not enough here: Mike grades the wording.</td><td>10 min a day</td></tr>
 <tr><td>Ch 3 proofs<br><span class="lbs">3 on the final</span></td><td><a href="practice.html#drills3">Drill them</a>: ① <a href="index.html#mt">limit laws</a> \(cs_n\), \(c+s_n\), \(s_n+t_n\) (midterm Q8) · ② <a href="#p-cauchy">convergent ⇒ Cauchy</a> · ③ <a href="#p-bdd">Cauchy (or convergent) ⇒ bounded</a> · ④ <a href="#p-hw71">Cauchy + convergent subsequence ⇒ convergent</a> · ⑤ <a href="#p-mono">monotone + bounded ⇒ convergent</a> · ⑥ <a href="#p-nth">nth-term test</a> + <a href="#p-comp">comparison test</a> · ⑦ <a href="#p-abs">absolute ⇒ convergent</a></td><td>2 days</td></tr>
-<tr><td>Ch 4 proofs<br><span class="lbs">2 on the final</span></td><td><a href="practice.html#drills4">Drill them</a>: ⑧ <a href="#p-48">continuous ⇒ preimage of open is open</a> + <a href="#p-47">composition</a> · ⑨ <a href="#p-413">f(compact) is compact</a> + <a href="#p-415">EVT</a> · ⑩ <a href="#p-421">IVT from 4.20</a> + <a href="#p-fix">fixed point</a> · ⑪ ε–δ for \(x^2\) (<a href="#c-delta">recipe</a>)</td><td>1½ days</td></tr>
+<tr><td>Ch 4 proofs<br><span class="lbs">2 on the final</span></td><td><a href="practice.html#drills4">Drill them</a>: ⑧ <a href="#p-48">continuous ⇒ preimage of open is open</a> + <a href="#p-47">composition</a> · ⑨ <a href="#p-413">f(compact) is compact</a> + <a href="#p-415">EVT</a> · ⑩ <a href="#p-421">IVT from 4.20</a> + <a href="#p-fix">fixed point</a> · <span class="pill mk">★ Mike</span> <a href="#p-416">4.16 inverse is continuous</a> · ⑪ ε–δ for \(x^2\) (<a href="#c-delta">recipe</a>)</td><td>1½ days</td></tr>
 <tr><td>3 computations</td><td>(i) <a href="#c-limsup">limsup/liminf</a> of an explicit sequence (list the subsequential limits); (ii) <a href="#c-series">converge or diverge</a>: nth-term → comparison → ratio/root → alternating; (iii) <a href="#c-delta">find δ</a> for a given ε, or show no limit with two sequences.</td><td>with the proofs</td></tr>
 <tr><td>True/false</td><td>The <a href="index.html#predict">predicted final P2</a> and the counterexample bank: \((-1)^n\) (bounded, not convergent) · \(\frac1n\) in \((0,1)\) (Cauchy, no limit) · \(\sum\frac1n\) (terms → 0, diverges) · \(\sum\frac{(-1)^n}n\) (conditional) · \(x\) on \((0,1)\) (no max) · \(\frac1x\) on \((0,1)\) (not uniformly continuous) · sign function (jump).</td><td>1 hour</td></tr>
 <tr><td>Ch 1–2 proofs<br><span class="lbs">1 each</span></td><td>You did these before the midterm: redo the midterm proof questions (Q3–Q7) and the <a href="index.html#templates">templates</a> once on Sunday.</td><td>1½ hours</td></tr>
 </tbody></table></div>
-<div class="callout"><p><b>How to practise a proof.</b> Use the three rungs on the <a href="practice.html">Proof practice</a> tab: fill the blanks, write the whole proof from a short plan, then write it cold the next day and compare. Each of ①–⑪ is 3–6 lines. Then try the new problems for that chapter, which use the same moves. <b>Skip for now</b> (know the statement for true/false at most): summation by parts and Dirichlet’s test, rearrangement theorems, the condensation proof, 3.7, 3.11, 4.16, the proof of 4.18, the proofs of 4.19 and 4.20, and 4.28.</p></div>
+<div class="callout"><p><b>How to practise a proof.</b> Use the three rungs on the <a href="practice.html">Proof practice</a> tab: fill the blanks, write the whole proof from a short plan, then write it cold the next day and compare. Each of ①–⑪ is 3–6 lines. Then try the new problems for that chapter, which use the same moves. <b>Skip for now</b> (know the statement for true/false at most): summation by parts and Dirichlet’s test, rearrangement theorems, the condensation proof, 3.7, 3.11, the proof of 4.18, the proofs of 4.19 and 4.20, and all of §4.3 (Mike, 12/3: “not explicitly on Final”).</p></div>
 
 <!-- ================= TIMELINE ================= -->
 <h2 id="missed">What you missed, lecture by lecture</h2>
@@ -220,7 +222,7 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 <li><label><input type="checkbox" id="q11"> Prove: a continuous image of a compact set is compact.</label> <a href="#L7">L7</a></li>
 <li><label><input type="checkbox" id="q12"> Define uniform continuity and show \(\frac1x\) on \((0,1)\) is not uniformly continuous.</label> <a href="#L7">L7</a></li>
 <li><label><input type="checkbox" id="q13"> Prove the IVT from “f(connected) is connected”.</label> <a href="#L8">L8</a></li>
-<li><label><input type="checkbox" id="q14"> Classify the discontinuity at 0 of \(\sin\frac1x\) and of the sign function.</label> <a href="#L8">L8</a></li>
+<li><label><input type="checkbox" id="q14"> Classify the discontinuity at 0 of \(\sin\frac1x\) and of the sign function. <span class="pill no">§4.3, not explicitly on final</span></label> <a href="#L8">L8</a></li>
 </ol>
 <p class="diagscore" aria-live="polite"></p>
 
@@ -361,12 +363,12 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 
 <!-- ================= L7 ================= -->
 <h2 id="L7">L7 · Continuity and compactness, uniform continuity (11/30)</h2>
-<p>Not in the typed notes. Mike’s numbering from the 11/30 handwritten notes; these match Rudin 4.13–4.20.</p>
+<p>Now in the typed notes (12/3), with the same numbers as Mike’s 11/30 handwritten notes; these are Rudin 4.13–4.20. Mike starred 4.13 and 4.16.</p>
 <h4>Know cold</h4>
 <div class="thm"><div class="n">4.12</div><div class="b"><span class="k d">def</span>\(f:E\to\mathbb R^k\) is <b>bounded</b> if there is \(M\) with \(|f(x)|\le M\) for all \(x\in E\).</div></div>
-<div class="thm"><div class="n">4.13</div><div class="b"><span class="k t">thm</span>\(f\) continuous, \(X\) compact ⇒ \(f(X)\) compact. (“f(compact) = compact”)</div></div>
+<div class="thm"><div class="n">4.13</div><div class="b"><span class="k t">thm</span><span class="pill mk">★ Mike</span> \(f\) continuous, \(X\) compact ⇒ \(f(X)\) compact. (“f(compact) = compact”)</div></div>
 <div class="thm"><div class="n">4.14–4.15</div><div class="b"><span class="k t">thm</span>\(f:X\to\mathbb R^k\) continuous, \(X\) compact ⇒ \(f(X)\) closed and bounded, so \(f\) is bounded. <b>EVT (4.15)</b>: real \(f\) continuous on compact \(X\), \(M=\sup f\), \(m=\inf f\) ⇒ there are \(p,q\in X\) with \(f(p)=M\), \(f(q)=m\).</div></div>
-<div class="thm"><div class="n">4.16</div><div class="b"><span class="k t">thm</span>A continuous bijection \(f\) of a compact metric space \(X\) onto \(Y\) has a continuous inverse.</div></div>
+<div class="thm"><div class="n">4.16</div><div class="b"><span class="k t">thm</span><span class="pill mk">★ Mike</span> A continuous bijection \(f\) of a compact metric space \(X\) onto \(Y\) has a continuous inverse.</div></div>
 <div class="thm"><div class="n">4.17</div><div class="b"><span class="k d">def</span>\(f\) is <b>uniformly continuous</b> on \(X\) if for every \(\varepsilon>0\) there is \(\delta>0\) with \(d_Y(f(p),f(q))\lt \varepsilon\) for <b>all</b> \(p,q\in X\) with \(d_X(p,q)\lt \delta\).</div></div>
 <div class="thm"><div class="n">4.18</div><div class="b"><span class="k t">thm</span>Continuous on a compact metric space ⇒ uniformly continuous.</div></div>
 <div class="thm"><div class="n">4.19</div><div class="b"><span class="k t">thm</span><b>Compactness is essential.</b> If \(E\subset\mathbb R\) is not compact: (a) some continuous \(f\) on \(E\) is unbounded; (b) some continuous bounded \(f\) has no maximum; (c) if \(E\) is bounded, some continuous \(f\) is not uniformly continuous.</div></div>
@@ -376,6 +378,7 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 <div class="prob" id="p-413"><p class="q"><span class="tag">4.13</span>Continuous image of compact is compact.<span class="pill hot">very likely</span></p><details open><summary>Proof</summary><div class="sol"><p>Let \(\{V_\alpha\}\) be an open cover of \(f(X)\). Each \(f^{-1}(V_\alpha)\) is open (4.8) and they cover \(X\). \(X\) compact ⇒ \(X\subset f^{-1}(V_{\alpha_1})\cup\dots\cup f^{-1}(V_{\alpha_n})\). Since \(f(f^{-1}(E))\subset E\): \(f(X)\subset V_{\alpha_1}\cup\dots\cup V_{\alpha_n}\).</p></div></details></div>
 <div class="prob" id="p-415"><p class="q"><span class="tag">4.15</span>EVT.<span class="pill hot">exam-likely</span></p><details open><summary>Proof</summary><div class="sol"><p>By 4.14 \(f(X)\) is a closed and bounded set of reals, so it contains \(M=\sup f(X)\) and \(m=\inf f(X)\) (Thm 2.34). So \(M=f(p)\), \(m=f(q)\) for some \(p,q\).</p></div></details></div>
 <div class="prob" id="p-hw94"><p class="q"><span class="tag">HW9 #4</span>Uniformly continuous \(f\) maps Cauchy sequences to Cauchy sequences.<span class="pill hot">exam-likely</span></p><details open><summary>Proof</summary><div class="sol"><p>Given \(\varepsilon\), take \(\delta\) from 4.17, then \(N\) with \(d(x_n,x_m)\lt \delta\) for \(n,m\ge N\). So \(d(f(x_n),f(x_m))\)​\({}\lt \varepsilon\).</p></div></details></div>
+<div class="prob" id="p-416"><p class="q"><span class="tag">4.16</span>Inverse is continuous: a continuous one-to-one \(f\) from a compact \(X\) onto \(Y\) has a continuous inverse.<span class="pill mk">★ Mike</span></p><details open><summary>Proof</summary><div class="sol"><p>By 4.8 for \(f^{-1}\), show \(f(V)\) is open for every open \(V\subset X\). \(V^c\) is closed in compact \(X\), so compact (2.40); \(f(V^c)\) is compact (4.13), so closed (2.39). As \(f\) is a bijection, \(f(V)=Y\setminus f(V^c)\) is open. Compactness matters: \(t\mapsto(\cos t,\sin t)\) on \([0,2\pi)\) is a continuous bijection onto the circle with a discontinuous inverse.</p></div></details></div>
 <div class="prob"><p class="q"><span class="tag">4.18 idea</span>Continuous on compact ⇒ uniformly continuous.</p><details open><summary>Proof sketch</summary><div class="sol"><p>For each \(p\) pick \(\phi(p)>0\) with \(d(p,q)\)​\({}\lt \phi(p)\)​\({}\Rightarrow d(f(p),f(q))\)​\({}\lt \frac\varepsilon2\). The sets \(J(p)=N_{\phi(p)/2}(p)\) cover \(X\); take a finite subcover \(J(p_1),\dots,J(p_n)\) and \(\delta=\frac12\min\phi(p_i)\). If \(d(p,q)\lt \delta\): \(p\in J(p_m)\) for some \(m\), so \(d(p,p_m)\lt \frac12\phi(p_m)\) and \(d(q,p_m)\)​\({}\lt \delta+\frac12\phi(p_m)\)​\({}\le\phi(p_m)\). Then \(d(f(p),f(q))\)​\({}\le d(f(p),f(p_m))+d(f(p_m),f(q))\)​\({}\lt \varepsilon\).</p></div></details></div>
 <h4>Try it</h4>
 <div class="prob"><p class="q"><span class="tag">a</span>Show \(\frac1x\) is not uniformly continuous on \((0,1)\).</p><details><summary>Answer</summary><div class="sol"><p>Take \(\varepsilon=1\). For any \(\delta\), pick \(n\) with \(\frac1n\lt \delta\); \(x=\frac1n\), \(y=\frac1{n+1}\) have \(|x-y|\lt \delta\) but \(|f(x)-f(y)|=1\not\lt 1\).</p></div></details></div>
@@ -383,14 +386,15 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 
 <!-- ================= L8 ================= -->
 <h2 id="L8">L8 · Connectedness, IVT, discontinuities (12/2)</h2>
-<p>Also handwritten-only. Mike spent most of 12/2 on 4.20–4.21, then sketched §4.3 and said Thm 4.28 is mostly for next quarter.</p>
+<p>Now in the typed notes (12/3). Mike spent most of 12/2 on 4.20–4.21, then sketched §4.3.</p>
+<div class="callout"><p><b>Mike, 12/3:</b> §4.3 (4.22–4.31) is “not explicitly on the Final”, and the proofs of 4.26 and 4.28 are “Not on Final”. Spend L8 time on 4.20–4.21 (he drew an arrow at the IVT) and the fixed-point problem.</p></div>
 <h4>Know cold</h4>
 <div class="thm"><div class="n">2.49 (recall)</div><div class="b"><span class="k d">def</span>\(A,B\) separated: \(A\cap\overline B=\varnothing\) and \(\overline A\cap B=\varnothing\). \(E\) connected: not a union of two nonempty separated sets.</div></div>
 <div class="thm"><div class="n">4.20</div><div class="b"><span class="k t">thm</span>\(f:X\to Y\) continuous, \(E\subset X\) connected ⇒ \(f(E)\) connected. (“f(connected) = connected”)</div></div>
 <div class="thm"><div class="n">4.21</div><div class="b"><span class="k t">thm</span><b>IVT.</b> \(f\) continuous real on \([a,b]\), \(f(a)\lt c\lt f(b)\) ⇒ some \(x\in(a,b)\) has \(f(x)=c\).</div></div>
 <div class="thm"><div class="n">4.22–4.24</div><div class="b"><span class="k d">def</span>\(f\) is <b>discontinuous</b> at \(x\) if not continuous there. \(f(x+)=q\) if \(f(t_n)\to q\) for all \(t_n\to x\) in \((x,b)\) (similarly \(f(x-)\)); \(\lim_{t\to x}f(t)\) exists iff \(f(x+)=f(x-)\). <b>First kind (simple)</b>: \(f(x+)\), \(f(x-)\) both exist; otherwise <b>second kind</b>.</div></div>
-<div class="thm"><div class="n">unnum.</div><div class="b"><span class="k d">def</span><b>Monotonic function</b> (Mike uses it in 4.28 without a number; Rudin Def 4.28): \(f\) real on \((a,b)\) is monotonically increasing if \(a\)​\({}\lt x\)​\({}\lt y\)​\({}\lt b\)​\({}\Rightarrow f(x)\)​\({}\le f(y)\), decreasing if \(a\)​\({}\lt x\)​\({}\lt y\)​\({}\lt b\)​\({}\Rightarrow f(x)\)​\({}\ge f(y)\).</div></div>
-<div class="thm"><div class="n">4.28</div><div class="b"><span class="k t">thm</span>A monotone \(f\) on \((a,b)\) has at most countably many discontinuities. (Mike: “most likely need for next quarter”.)</div></div>
+<div class="thm"><div class="n">4.25–4.27</div><div class="b"><span class="k d">def</span><b>Monotonic</b> (4.25): \(f\) real on \((a,b)\) is increasing if \(a\)​\({}\lt x\)​\({}\lt y\)​\({}\lt b\)​\({}\Rightarrow f(x)\)​\({}\le f(y)\), decreasing if \(f(x)\ge f(y)\). <span class="k t">thm</span> 4.26: an increasing \(f\) has \(f(x-)\)​\({}=\sup_{t\lt x}f(t)\)​\({}\le f(x)\)​\({}\le f(x+)\)​\({}=\inf_{t>x}f(t)\). 4.27: monotonic functions only have jumps (first kind). <span class="pill no">not explicitly on final</span></div></div>
+<div class="thm"><div class="n">4.28</div><div class="b"><span class="k t">thm</span>A monotone \(f\) on \((a,b)\) has at most countably many discontinuities. (Mike: “most likely need for next quarter”.) <span class="pill no">proof not on final</span></div></div>
 <h4>New for you</h4>
 <p>Your earlier IVT proof probably used sup or bisection. Mike proves it with connectedness: \([a,b]\) is connected (2.50), so \(f([a,b])\) is a connected subset of ℝ (4.20), i.e. an interval, so it contains everything between \(f(a)\) and \(f(b)\). <a class="k t" href="viz.html#v-ivt">see it</a> <a class="k t" href="viz.html#v-disc">see it</a></p>
 <h4>Proofs to own</h4>
@@ -403,13 +407,13 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 
 <!-- ================= PROOF PRIORITY ================= -->
 <h2 id="priority">Post-midterm proofs to own, by priority</h2>
-<p>Mike promised three Ch 3 proofs and two Ch 4 proofs. These are short, standard, and close to what he assigned. Full write-ups are in the lessons above and in the <a href="index.html#hw">review guide</a>.</p>
+<p><span class="pill mk">★ Mike</span> = starred in Mike’s 12/3 annotations. Mike promised three Ch 3 proofs and two Ch 4 proofs. These are short, standard, and close to what he assigned. Full write-ups are in the lessons above and in the <a href="index.html#hw">review guide</a>.</p>
 <div class="tablebox"><table>
 <thead><tr><th>Priority</th><th>Ch 3</th><th>Ch 4</th></tr></thead>
 <tbody>
-<tr><td>1 · must</td><td>Limit laws 3.3 (midterm Q8!), convergent ⇒ Cauchy / bounded, monotone convergence 3.15, Cauchy + convergent subsequence (HW7 #1)</td><td>f(compact) compact 4.13, EVT 4.15, preimage of open 4.8, composition 4.7, ε–δ for \(x^2\), \(\sqrt x\), \(\frac1x\)</td></tr>
-<tr><td>2 · should</td><td>nth-term test, comparison, absolute ⇒ convergent, root test (a), subsequence criterion (HW6 #1)</td><td>IVT via 4.20, fixed point (HW9 #5), uniform continuity ⇒ Cauchy to Cauchy (HW9 #4), Lipschitz ⇒ uniformly continuous (HW9 #7), \(Z(f)\) closed</td></tr>
-<tr><td>3 · if time</td><td>\(\{d(p_n,q_n)\}\) converges (Rudin 3.23), limsup subadditive (Rudin 3.5), \(d(x_n,y_n)\to d(x,y)\) (HW5 #5)</td><td>f(connected) connected 4.20, uniformly continuous on bounded ⇒ bounded (HW9 #3), graph compact (HW9 #2), sequential criterion 4.2</td></tr>
+<tr><td>1 · must</td><td>★ Limit laws 3.3 (midterm Q8!), ★ convergent ⇒ Cauchy 3.13 / bounded 3.2, ★ monotone convergence 3.15, Cauchy + convergent subsequence (HW7 #1)</td><td>★ f(compact) compact 4.13, EVT 4.15, ★ preimage of open 4.8, ★ inverse is continuous 4.16, composition 4.7, ε–δ for \(x^2\), \(\sqrt x\), \(\frac1x\)</td></tr>
+<tr><td>2 · should</td><td>★ nth-term test, ★ comparison, ★ geometric series 3.27, absolute ⇒ convergent, root test (a), ★ limsup properties 3.18(b), subsequence criterion (HW6 #1)</td><td>IVT via 4.20 (Mike’s arrow), fixed point (HW9 #5), ★ sequential criterion 4.2, uniform continuity ⇒ Cauchy to Cauchy (HW9 #4), Lipschitz ⇒ uniformly continuous (HW9 #7), \(Z(f)\) closed</td></tr>
+<tr><td>3 · if time</td><td>\(\{d(p_n,q_n)\}\) converges (Rudin 3.23), limsup subadditive (Rudin 3.5), \(d(x_n,y_n)\to d(x,y)\) (HW5 #5)</td><td>f(connected) connected 4.20, uniformly continuous on bounded ⇒ bounded (HW9 #3), graph compact (HW9 #2)</td></tr>
 </tbody></table></div>
 
 </div>

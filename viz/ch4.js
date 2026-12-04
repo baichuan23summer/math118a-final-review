@@ -404,9 +404,9 @@ def({ ch: 4, id: 'extend', n: 'HW9 #1 · R 4.5', t: 'Extending a continuous func
   } });
 
 /* ---------- R 4.26-4.30: kinds of discontinuity ---------- */
-def({ ch: 4, id: 'disc', n: 'Def 4.22–4.24 · Thm 4.28', t: 'Kinds of discontinuity',
+def({ ch: 4, id: 'disc', n: 'Def 4.22–4.25 · Thm 4.26–4.28', t: 'Kinds of discontinuity',
   s: R`Look at the one-sided limits \(f(p-)\), \(f(p+)\). Removable: both exist and are equal but \(\ne f(p)\). Jump (first kind): both exist, unequal. Second kind: one of them does not exist. Monotone functions only have jumps.`,
-  note: 'A monotone function on (a, b) has one-sided limits everywhere (Rudin 4.29), so all its discontinuities are jumps, and there are at most countably many (Thm 4.28) — each jump contains its own rational.',
+  note: 'A monotone function on (a, b) has one-sided limits everywhere (Thm 4.26), so all its discontinuities are jumps (Cor 4.27), and there are at most countably many (Thm 4.28) — each jump contains its own rational. Mike (12/3): §4.3 is not explicitly on the final.',
   f({ fig, ctl, out }) {
     const s = svg(fig, 400, 215, 'Function with a discontinuity'); const g = G(s); let key = 'rem';
     function draw() {

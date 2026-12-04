@@ -97,6 +97,8 @@ details .sol p{margin:.18rem 0}
 .pill{font-variant:small-caps;letter-spacing:.02em;font-size:.92em;margin-left:.25rem;white-space:nowrap}
 .pill::before{content:"["}.pill::after{content:"]"}
 .pill.hot{color:var(--p-hot)}.pill.info{color:var(--p-info)}.pill.warn{color:var(--p-warn)}.pill.ok{color:var(--p-ok)}
+.pill.mk{color:var(--p-hot)}.pill.no{color:var(--p-warn)}
+ul.tight{margin:.2rem 0 .4rem;padding-left:1.1rem} ul.tight li{margin:.12rem 0;break-inside:avoid}
 
 /* definitions and theorems */
 .defs{margin:.2rem 0}
@@ -184,7 +186,7 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
   <div class="rule" aria-hidden="true"></div>
   <div class="titleline"><h1>MATH 118A<span class="sp"></span>Proof practice</h1><span class="term">Real Analysis · Fall 2026</span></div>
   <p class="sub">You know the ideas. This tab trains the writing.</p>
-  <p class="src">Each core proof (①–⑪, the same ones as the <a href="catchup.html#rescue">rescue track</a>) is a three-rung ladder: <b>1</b> fill the blanks in a model proof, <b>2</b> write the whole proof from a short plan, <b>3</b> write it cold from the statement alone. After the ladder come 18 problems you have not seen, which use the same moves; open one hint at a time. Tick each rung when you clear it; ticks are saved in this browser. Numbering is Mike’s.</p>
+  <p class="src">Each core proof (①–⑪, the same ones as the <a href="catchup.html#rescue">rescue track</a>) is a three-rung ladder: <b>1</b> fill the blanks in a model proof, <b>2</b> write the whole proof from a short plan, <b>3</b> write it cold from the statement alone. After the ladder come 19 problems you have not seen, which use the same moves; open one hint at a time. Tick each rung when you clear it; ticks are saved in this browser. Numbering is Mike’s.</p>
 </header>
 <div class="tools"><button type="button" id="openAll">Show all answers</button><button type="button" id="closeAll">Hide all answers</button></div>
 <p class="prog" aria-live="polite"></p>
@@ -473,6 +475,12 @@ nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--nav
 <details><summary>Hint 2</summary><div class="sol"><p>Same shape as ⑧b and T14.</p></div></details>
 <details><summary>Solution</summary><div class="sol"><p>Let \(\varepsilon>0\). Continuity at \(p\) gives \(\delta>0\) with \(d_X(x,p)\)​\({}\lt \delta\)​\({}\Rightarrow d_Y(f(x),f(p))\)​\({}\lt \varepsilon\). Since \(p_n\to p\), there is \(N\) with \(d_X(p_n,p)\lt \delta\) for \(n\ge N\). So \(d_Y(f(p_n),f(p))\)​\({}\lt \varepsilon\) for \(n\ge N\): \(f(p_n)\to f(p)\).</p></div></details>
 <label class="solved"><input type="checkbox" id="t18">solved</label></div>
+
+<div class="prob tr"><p class="q"><span class="tag">T19</span>Thm 4.16, starred by Mike: if \(f\) is a continuous one-to-one map of a compact metric space \(X\) onto \(Y\), then \(f^{-1}:Y\to X\) is continuous.</p>
+<details><summary>Hint 1</summary><div class="sol"><p>Use 4.8 for \(f^{-1}\): the preimage under \(f^{-1}\) of an open \(V\subset X\) is \(f(V)\). Show that is open.</p></div></details>
+<details><summary>Hint 2</summary><div class="sol"><p>Work with the complement: \(V^c\) is a closed subset of a compact space.</p></div></details>
+<details><summary>Solution</summary><div class="sol"><p>By 4.8 applied to \(f^{-1}\), it suffices to show \(f(V)\) is open in \(Y\) for every open \(V\subset X\). \(V^c\) is closed in \(X\), hence compact (2.40), so \(f(V^c)\) is compact (4.13), hence closed in \(Y\) (2.39). Since \(f\) is one-to-one and onto, \(f(V)=Y\setminus f(V^c)\), which is open. Compactness is needed: \(t\mapsto(\cos t,\sin t)\) maps \([0,2\pi)\) one-to-one onto the circle, but the inverse jumps at \((1,0)\).</p></div></details>
+<label class="solved"><input type="checkbox" id="t19">solved</label></div>
 
 <!-- ================= CHECKLIST ================= -->
 <h2 id="check">Self-grading checklist</h2>
