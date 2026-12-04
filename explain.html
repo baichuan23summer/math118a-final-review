@@ -1,0 +1,720 @@
+<meta charset="utf-8">
+<title>Math 118A Proof Explainers</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+<style>
+/* Layout: cheat sheet. Dense multi-column flow like the 6B one-page sheet: navy run-in headings, small serif type, every solution shown. */
+:root{
+  --bg:#ffffff; --fg:#000000; --muted:#3a3a3a; --line:#000000; --hair:#c8c8c8;
+  --navy:#163650; --navy-soft:#3d5a78;
+  --c-num:#163650; --c-note:#0f766e; --c-soft:#5f6368;
+  --p-hot:#b91c1c; --p-info:#1d4ed8; --p-warn:#b45309; --p-ok:#15803d;
+  --serif:"STIX Two Text","Latin Modern Roman","Computer Modern Serif","Times New Roman",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111315; --fg:#f2f2f2; --muted:#cfcfcf; --line:#e6e6e6; --hair:#3e4246;
+  --navy:#9cc3ea; --navy-soft:#b9d4ef;
+  --c-num:#9cc3ea; --c-note:#5eead4; --c-soft:#a9adb2;
+  --p-hot:#fca5a5; --p-info:#93b4ff; --p-warn:#fcc58a; --p-ok:#86efac; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#111315; --fg:#f2f2f2; --muted:#cfcfcf; --line:#e6e6e6; --hair:#3e4246;
+  --navy:#9cc3ea; --navy-soft:#b9d4ef;
+  --c-num:#9cc3ea; --c-note:#5eead4; --c-soft:#a9adb2;
+  --p-hot:#fca5a5; --p-info:#93b4ff; --p-warn:#fcc58a; --p-ok:#86efac; color-scheme:dark }
+
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--serif);font-size:15.5px;line-height:1.38;font-kerning:normal;counter-reset:sec}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+b,strong{font-weight:600}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:2px}
+a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+p{margin:.22rem 0}
+p,li,dd{text-align:left;hyphens:auto}
+
+/* the sheet: one multicol flow, headings and wide tables span every column */
+.wrap{max-width:1560px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 2.5rem max(14px,env(safe-area-inset-left,0px));
+  columns:3 22rem;column-gap:1.6rem;column-rule:1px solid var(--hair)}
+.wrap>header,.wrap>footer,.wrap>h2,.wrap>h3,.wrap>.tablebox,.wrap>.tools,.wrap>h2+p,.wrap>.tablebox+.callout{column-span:all}
+
+/* section bar */
+nav.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--hair)}
+nav.bar .in{max-width:1560px;margin:0 auto;padding:.3rem max(14px,env(safe-area-inset-right,0px)) .3rem max(14px,env(safe-area-inset-left,0px));display:flex;gap:.15rem 1rem;flex-wrap:wrap;font-size:.82rem}
+nav.bar a{color:var(--navy);text-decoration:none}
+nav.bar a:hover{text-decoration:underline}
+
+/* compact title block, like the 6B sheet's first line */
+header.top{padding-top:.9rem}
+.rule{height:5px;background:var(--navy);margin-bottom:.6rem}
+.titleline{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+h1{color:var(--navy);font-weight:700;font-size:1.65rem;line-height:1.15;margin:0}
+h1 .sp{display:inline-block;width:.9em}
+.term{color:var(--fg);font-size:.95rem}
+.sub{color:var(--navy-soft);font-style:italic;margin:.1rem 0 .3rem;text-align:left}
+.lede,.src{font-size:.86rem}
+.src{color:var(--c-soft)}
+.facts{display:flex;flex-wrap:wrap;gap:.1rem 1.4rem;margin:.35rem 0;padding:.25rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:.92rem}
+.fact b{font-weight:600}
+.fact b::after{content:":\00a0"}
+.fact span{font-variant-numeric:tabular-nums}
+
+/* headings: navy run-in style of \subsection*, numbered */
+h2{color:var(--navy);font-weight:700;font-size:1.12rem;margin:1.1rem 0 .3rem;padding-bottom:.12rem;border-bottom:1.5px solid var(--navy);scroll-margin-top:2.6rem;counter-increment:sec}
+h2::before{content:counter(sec) ".\00a0\00a0"}
+h3{color:var(--navy);font-weight:700;font-size:.98rem;margin:.7rem 0 .25rem;padding-bottom:.08rem;border-bottom:1px solid var(--hair);scroll-margin-top:2.6rem}
+.wrap>h2+p{font-size:.9rem;color:var(--muted);margin:.1rem 0 .4rem}
+
+/* booktabs tables */
+.tablebox{overflow-x:auto;margin:.3rem 0 .5rem}
+table{border-collapse:collapse;width:100%;font-size:.88rem;line-height:1.3}
+thead tr{border-top:1.5px solid var(--line);border-bottom:1px solid var(--line)}
+tbody tr:last-child{border-bottom:1.5px solid var(--line)}
+th,td{border:0;padding:.2rem .45rem;text-align:left;vertical-align:top}
+th{font-weight:400;color:var(--c-soft)}
+td{hyphens:manual}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan td:first-child{white-space:nowrap}
+.plan input{width:.95rem;height:.95rem;accent-color:var(--navy);vertical-align:middle;margin:0}
+
+/* blocks */
+.callout{break-inside:avoid;margin:.35rem 0;padding-left:.6rem;border-left:2px solid var(--navy);font-size:.94rem}
+.callout p{margin:.15rem 0}
+.prob{break-inside:avoid;margin:.15rem 0 .45rem;padding-bottom:.35rem;border-bottom:1px dotted var(--hair)}
+.prob .q{margin:.1rem 0}
+.prob .tag{font-weight:600;color:var(--c-num);margin-right:.25rem}
+.prob .tag::after{content:":"}
+details{margin-top:.1rem}
+summary{cursor:pointer;color:var(--c-note);font-size:.8rem;font-style:italic;user-select:none;list-style-position:inside}
+details[open]>summary{font-size:.72rem;line-height:1.1}
+details .sol{border-left:1px solid var(--hair);margin:.1rem 0 0 .1rem;padding-left:.55rem}
+details .sol p{margin:.18rem 0}
+
+/* labels: colored small caps */
+.pill{font-variant:small-caps;letter-spacing:.02em;font-size:.92em;margin-left:.25rem;white-space:nowrap}
+.pill::before{content:"["}.pill::after{content:"]"}
+.pill.hot{color:var(--p-hot)}.pill.info{color:var(--p-info)}.pill.warn{color:var(--p-warn)}.pill.ok{color:var(--p-ok)}
+.pill.mk{color:var(--p-hot)}.pill.no{color:var(--p-warn)}
+a.xl{font-variant:small-caps;letter-spacing:.02em;font-size:.86em;margin-left:.35rem;white-space:nowrap;color:var(--c-note)}
+ul.tight{margin:.2rem 0 .4rem;padding-left:1.1rem} ul.tight li{margin:.12rem 0;break-inside:avoid}
+
+/* definitions and theorems */
+.defs{margin:.2rem 0}
+.defs dt{font-weight:600;margin-top:.35rem;break-after:avoid}
+.defs dd{margin:.02rem 0 0 .6rem;break-inside:avoid}
+.thm{display:grid;grid-template-columns:3.9rem 1fr;gap:0 .5rem;padding:.14rem 0;break-inside:avoid}
+.thm .n{color:var(--c-num);font-weight:600;font-variant-numeric:tabular-nums;font-size:.92em;padding-top:.05em}
+.thm .b{min-width:0}
+
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;margin:.2rem 0 .4rem}
+button{font-family:var(--serif);font-size:.82rem;background:var(--bg);color:var(--navy);border:1px solid var(--navy);border-radius:2px;padding:.15rem .6rem;cursor:pointer}
+button:hover{background:var(--navy);color:var(--bg)}
+mjx-container{font-size:100%!important}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:.3em 0!important}
+footer{margin-top:1rem;color:var(--c-soft);font-size:.82rem;border-top:1px solid var(--hair);padding-top:.4rem}
+
+@media (max-width:620px){ body{font-size:16px} .wrap{columns:1} }
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+/* print: letter, tight margins, three columns, no controls */
+@media print{
+  @page{size:letter;margin:.36in}
+  :root{--bg:#fff;--fg:#000;--hair:#bbb}
+  html{font-size:8.6pt} body{font-size:1rem;line-height:1.3}
+  nav.bar,.tools,summary,.plan input,a.xl{display:none}
+  .wrap{max-width:none;padding:0;columns:3;column-gap:.22in}
+  h2{break-after:avoid;margin-top:.5rem}
+  h3{break-after:avoid}
+  a{text-decoration:none}
+}
+
+/* click-to-reveal proofs on [prove] tags */
+button.ptag{font:inherit;font-variant:small-caps;letter-spacing:.02em;font-size:.92em;background:none;border:0;padding:0;margin-left:.25rem;color:var(--p-hot);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px}
+button.ptag:hover{background:none;color:var(--p-hot);text-decoration-style:solid}
+button.ptag[aria-expanded="true"]::after{content:"] \25B4"}
+.pf{border-left:2px solid var(--p-hot);margin:.25rem 0 .1rem;padding-left:.55rem;font-size:.96em}
+.pf p{margin:.18rem 0}
+@media print{ .pf[hidden]{display:block!important} button.ptag{text-decoration:none} }
+
+/* notes page */
+h2::before{content:none}
+.k{font-variant:small-caps;letter-spacing:.03em;font-size:.88em;margin-right:.3rem;font-weight:600}
+.k.d{color:var(--c-note)} .k.t{color:var(--navy)} .k.x{color:var(--p-warn)}
+.wrap>.tablebox th:first-child,.wrap>.tablebox td:first-child{white-space:nowrap;color:var(--c-soft)}
+
+/* proof explainers */
+.ex,.wrap>h2,.wrap>h3{scroll-margin-top:4.8rem}
+.ex .idea,.ex .watch,.ex .res{margin:.22rem 0}
+.ex .idea b{color:var(--navy)}
+.ex .watch b{color:var(--p-warn)}
+ol.why{margin:.15rem 0 .3rem;padding-left:1.3rem}
+ol.why li{margin:.32rem 0}
+ol.why .r{display:block;color:var(--c-note);font-style:italic;font-size:.94em;margin-top:.06rem}
+.quiz ol.why .r:not(.show){color:transparent;background:rgba(127,127,127,.13);border-radius:2px;cursor:pointer}
+.quiz ol.why .r:not(.show) mjx-container{visibility:hidden}
+.ex .res{color:var(--c-soft);font-size:.84em;line-height:1.45}
+.ex .res b{color:var(--fg)}
+.ex .res a{white-space:nowrap}
+.xtoc{font-size:.88em}
+.xtoc h4{margin:.4rem 0 .1rem;font-size:.86rem;color:var(--navy);font-variant:small-caps;letter-spacing:.05em;break-after:avoid}
+.xtoc ul{list-style:none;margin:0 0 .3rem;padding:0}
+.xtoc li{margin:.14rem 0;break-inside:avoid}
+.xtoc a{color:var(--fg)}
+.xtoc .tg{color:var(--c-num);font-weight:600}
+.xtoc .st{color:var(--p-hot)}
+.wrap>.tablebox .res-t td:first-child{white-space:normal;color:var(--fg)}
+.wrap>p.foot{column-span:all;margin-top:.8rem}
+@media print{.quiz ol.why .r{color:var(--c-note)!important;background:none} .quiz ol.why .r mjx-container{visibility:visible!important}}
+
+/* page tabs */
+nav.bar .tabs{padding-bottom:0;gap:0 .2rem;font-size:.92rem;border-bottom:1px solid var(--hair)}
+nav.bar a.tab{padding:.25rem .7rem .3rem;color:var(--c-soft);border-bottom:2px solid transparent;margin-bottom:-1px}
+nav.bar a.tab:hover{color:var(--navy);text-decoration:none}
+nav.bar a.tab.on{color:var(--navy);font-weight:600;border-bottom-color:var(--navy)}
+</style>
+
+<nav class="bar" aria-label="Sections"><div class="in tabs"><a class="tab" href="index.html">Review guide</a><a class="tab" href="catchup.html">Catch-up</a><a class="tab" href="practice.html">Proof practice</a><a class="tab on" href="explain.html">Proof explainers</a><a class="tab" href="notes.html">Lecture notes</a><a class="tab" href="viz.html">Visualizations</a></div><div class="in"><a href="#how">How to use</a><a href="#all">All 39</a><a href="#xc1">Ch 1</a><a href="#xc2">Ch 2</a><a href="#xc3a">Ch 3 sequences</a><a href="#xc3b">Ch 3 series</a><a href="#xc4">Ch 4</a></div></nav>
+
+<div class="wrap">
+<header class="top">
+  <div class="rule" aria-hidden="true"></div>
+  <div class="titleline"><h1>MATH 118A<span class="sp"></span>Proof explainers</h1><span class="term">Real Analysis · Fall 2026</span></div>
+  <p class="sub">The important proofs, slowed down: the idea, every step with its reason, and where to read or watch more.</p>
+  <p class="src">Included: every proof Mike starred in his 12/3 review copy, every homework proof marked exam-likely, and the Proof-practice drills (39 cards). Each card has <b>Idea</b> (why it works, in words), <b>Step by step</b> (each line, then <i>why</i> it is allowed), <b>Watch out</b> (where points go), and <b>Read · watch</b> (the picture on this site, then the books and lectures below). Numbering is Mike’s; Rudin’s numbers differ, so each card gives Rudin’s number and page.</p>
+</header>
+<div class="tools"><button type="button" id="quiz" aria-pressed="false">Quiz me: hide the reasons</button><button type="button" id="openAll">Show all steps</button><button type="button" id="closeAll">Hide all steps</button></div>
+
+<!-- ================= HOW + RESOURCES ================= -->
+<h2 id="how">How to use the explainers</h2>
+<p>Read the <b>Idea</b> first. Then press <b>Quiz me</b> at the top: it hides every teal “Why” line, so you say each reason yourself and click the line to check. If a step still feels like magic, open the picture (▸) or the matching lecture.</p>
+<div class="tablebox"><table class="res-t">
+<thead><tr><th>Resource</th><th>What it is good for</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Rudin, <i>Principles of Mathematical Analysis</i> (3rd ed.)</td><td>The course textbook; Mike’s notes follow it. Cards give Rudin’s theorem number and page.</td><td>your copy</td></tr>
+<tr><td>Ross, <i>Elementary Analysis</i> (2nd ed.)</td><td>The gentlest book: every ε–N and ε–δ proof is written out with its scratch work. Mostly on ℝ; metric spaces in §13 and §21–22.</td><td>your copy</td></tr>
+<tr><td>Lebl, <i>Basic Analysis I</i></td><td>Free, clear, many examples. Ch 1–3 on ℝ; Ch 7 metric spaces, open/closed sets, compactness.</td><td><a href="https://www.jirka.org/ra/">jirka.org/ra</a> (free PDF and HTML)</td></tr>
+<tr><td>MIT 18.100A, Fall 2020 (Casey Rodriguez)</td><td>Lecture notes and videos for sequences, series and continuity on ℝ. Cards link the matching lecture notes (“MIT L9”).</td><td><a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/pages/lecture-notes-and-readings/">notes</a> · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/lecture-videos/">videos</a></td></tr>
+<tr><td>Francis Su, Real Analysis (Harvey Mudd, 2010)</td><td>26 recorded lectures that follow Rudin, including metric spaces and compactness. Cards link the lecture (“Su L11”).</td><td><a href="https://math.hmc.edu/su/real-analysis-youtube/">lecture list</a></td></tr>
+</tbody></table></div>
+
+<h2 id="all">All 39 explainers</h2>
+<p>★ = Mike starred it or drew an arrow to it in his 12/3 review copy. Tags are Mike’s numbers, homework numbers, or midterm questions.</p>
+<div class="xtoc"><h4>Chapter 1</h4><ul><li><a href="#x-sup"><span class="tg">HW1 #8</span> The ε-test for a supremum</a></li><li><a href="#x-infneg"><span class="tg">HW1 #6</span> \(\inf A=-\sup(-A)\)</a></li><li><a href="#x-arch"><span class="tg">1.15</span> <span class="st">★</span> Archimedean property</a></li><li><a href="#x-dense"><span class="tg">1.16 · HW2 #1</span> ℚ and the irrationals are dense</a></li><li><a href="#x-irr"><span class="tg">HW1 #2</span> \(r+x\) and \(rx\) are irrational</a></li><li><a href="#x-revtri"><span class="tg">HW2 #5 · MT Q6</span> Reverse triangle inequality</a></li></ul><h4>Chapter 2</h4><ul><li><a href="#x-nbopen"><span class="tg">2.25</span> Every neighborhood is open</a></li><li><a href="#x-limpt"><span class="tg">2.26</span> <span class="st">★</span> A limit point has infinitely many nearby points</a></li><li><a href="#x-openclosed"><span class="tg">2.29–2.30</span> <span class="st">★</span> Open ⇔ complement closed</a></li><li><a href="#x-closure"><span class="tg">2.33 · MT Q5 · HW4 #3</span> <span class="st">★</span> The closure is closed</a></li><li><a href="#x-interior"><span class="tg">HW4 #6</span> Interior</a></li><li><a href="#x-supclosure"><span class="tg">2.34</span> <span class="st">★</span> The sup is in the closure</a></li><li><a href="#x-uncount"><span class="tg">HW3 #5 · MT Q7</span> Removing a countable set leaves an uncountable set</a></li><li><a href="#x-compactdef"><span class="tg">HW4 #12 · MT Q4 · 2.40</span> Proving compactness from the definition</a></li><li><a href="#x-fip"><span class="tg">2.42</span> <span class="st">★</span> Finite intersection property</a></li></ul><h4>Chapter 3</h4><ul><li><a href="#x-conv"><span class="tg">3.2</span> <span class="st">★</span> Basic facts about convergent sequences</a></li><li><a href="#x-limlaws"><span class="tg">3.3 · MT Q8</span> <span class="st">★</span> Limit laws</a></li><li><a href="#x-limdef"><span class="tg">HW5 #3</span> A limit from the definition</a></li><li><a href="#x-vec"><span class="tg">3.4</span> <span class="st">★</span> Vector sequences converge coordinate by coordinate</a></li><li><a href="#x-subseq"><span class="tg">HW6 #1</span> Subsequences of a convergent sequence</a></li><li><a href="#x-bw"><span class="tg">3.6</span> <span class="st">★</span> Bolzano–Weierstrass</a></li><li><a href="#x-cauchy"><span class="tg">3.13</span> <span class="st">★</span> Cauchy sequences</a></li><li><a href="#x-hw71"><span class="tg">HW7 #1</span> Cauchy plus a convergent subsequence</a></li><li><a href="#x-mono"><span class="tg">3.15 · HW6 #2</span> <span class="st">★</span> Monotone convergence, and a recursive sequence</a></li><li><a href="#x-limsup"><span class="tg">3.18</span> <span class="st">★</span> What limsup really means</a></li><li><a href="#x-cauchycrit"><span class="tg">3.23 · 3.24 · 3.26 · 3.39</span> <span class="st">★</span> The Cauchy criterion and what follows from it</a></li><li><a href="#x-geompseries"><span class="tg">3.27–3.30</span> <span class="st">★</span> Geometric series, Cauchy condensation, \(p\)-series, log \(p\)-series</a></li><li><a href="#x-root"><span class="tg">3.31</span> Root test</a></li></ul><h4>Chapter 4</h4><ul><li><a href="#x-seqcrit"><span class="tg">4.2</span> <span class="st">★</span> Limits of functions through sequences</a></li><li><a href="#x-preimg"><span class="tg">4.8 · 4.9 · HW8 #7</span> <span class="st">★</span> Continuity through open and closed sets</a></li><li><a href="#x-compose"><span class="tg">4.7</span> Composition</a></li><li><a href="#x-vecfn"><span class="tg">4.11 · HW8 #4</span> <span class="st">★</span> Vector-valued functions</a></li><li><a href="#x-eps"><span class="tg">HW8 #2</span> An ε–δ proof</a></li><li><a href="#x-closureimg"><span class="tg">HW8 #6</span> Continuous images of closures</a></li><li><a href="#x-cpt"><span class="tg">4.13 · 4.14 · 4.15</span> <span class="st">★</span> Continuous images of compact sets</a></li><li><a href="#x-inv"><span class="tg">4.16</span> <span class="st">★</span> The inverse is continuous</a></li><li><a href="#x-graph"><span class="tg">HW9 #2</span> Continuity and a compact graph</a></li><li><a href="#x-unif"><span class="tg">4.17–4.18 · HW9 #3, #4, #7</span> Uniform continuity</a></li><li><a href="#x-ivt"><span class="tg">4.20 · 4.21 · HW9 #5</span> <span class="st">★</span> Intermediate value theorem and a fixed point</a></li></ul></div>
+
+<!-- ================= CHAPTER 1 ================= -->
+<h2 id="xc1">Chapter 1 · Sup, inf, ℝ (one proof on the final)</h2>
+
+<div class="prob ex" id="x-sup"><p class="q"><span class="tag">HW1 #8</span><b>The ε-test for a supremum.</b> \(\alpha=\sup S\) iff (i) \(\alpha\) is an upper bound of \(S\), and (ii) for every \(\varepsilon>0\) some \(x\in S\) has \(x>\alpha-\varepsilon\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> “Least” upper bound means no smaller number is an upper bound. Saying “\(\alpha-\varepsilon\) is not an upper bound” is the same as saying “some element of \(S\) is bigger than \(\alpha-\varepsilon\)”. So (ii) is Def 1.4(ii) with \(\gamma\) written as \(\alpha-\varepsilon\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) \(\alpha\) is an upper bound. <span class="r">Why: that is Def 1.4(i).</span></li>
+<li>Fix \(\varepsilon>0\). Since \(\alpha-\varepsilon\lt \alpha\), the number \(\alpha-\varepsilon\) is not an upper bound of \(S\). <span class="r">Why: Def 1.4(ii) with \(\gamma=\alpha-\varepsilon\).</span></li>
+<li>So some \(x\in S\) has \(x>\alpha-\varepsilon\). <span class="r">Why: “not an upper bound” is the negation of “\(x\le\alpha-\varepsilon\) for every \(x\in S\)”.</span></li>
+<li>(⇐) Assume (i) and (ii). Take any \(\gamma\lt \alpha\) and put \(\varepsilon=\alpha-\gamma\). <span class="r">Why: Def 1.4(ii) must be checked for an arbitrary \(\gamma\lt \alpha\); \(\varepsilon>0\) because \(\gamma\lt \alpha\).</span></li>
+<li>By (ii) some \(x\in S\) has \(x>\alpha-\varepsilon=\gamma\), so \(\gamma\) is not an upper bound. Hence \(\alpha=\sup S\). <span class="r">Why: both parts of Def 1.4 now hold.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> (ii) alone does not make \(\alpha\) the sup: you also need (i). The \(x\) is allowed to depend on ε. This test is used in the Archimedean property, monotone convergence (3.15), Thm 2.34 and \(\sup(A+B)\) (practice T1).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-supeps">▸ The ε-test for a supremum</a> · Rudin Def 1.8 (p. 4) · Ross Def 4.3 · Lebl §1.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec53/" target="_blank" rel="noopener" title="MIT 18.100A lecture 5 notes: Archimedean property, density, sup/inf">MIT L5</a> · <a href="https://www.youtube.com/watch?v=0EVe8Amvqig" target="_blank" rel="noopener" title="Francis Su, lecture 4: The least upper bound property (video)">Su L4 ▶</a></p></div>
+
+<div class="prob ex" id="x-infneg"><p class="q"><span class="tag">HW1 #6</span><b>\(\inf A=-\sup(-A)\)</b> for nonempty \(A\) bounded below, where \(-A=\{-a:a\in A\}\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Multiplying by \(-1\) flips the number line: lower bounds of \(A\) become upper bounds of \(-A\), and “greatest” becomes “least”.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>If \(m\le a\) for all \(a\in A\), then \(-a\le-m\): \(-A\) is nonempty and bounded above. <span class="r">Why: multiplying an inequality by \(-1\) reverses it (Thm 1.13).</span></li>
+<li>So \(\beta=\sup(-A)\) exists. <span class="r">Why: least-upper-bound property of ℝ (Def 1.6).</span></li>
+<li>\(-\beta\) is a lower bound of \(A\): for \(a\in A\), \(-a\le\beta\), so \(a\ge-\beta\). <span class="r">Why: \(\beta\) is an upper bound of \(-A\).</span></li>
+<li>\(-\beta\) is the greatest: if \(\gamma>-\beta\), then \(-\gamma\lt \beta\) is not an upper bound of \(-A\), so some \(-a>-\gamma\), i.e. \(a\lt \gamma\): \(\gamma\) is not a lower bound. <span class="r">Why: Def 1.4(ii) for \(\beta\), then flip back.</span></li>
+<li>Both parts of Def 1.5 hold, so \(\inf A=-\beta=-\sup(-A)\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Midterm Q3 lost points by citing this identity and then asserting a scaling step. For \(\inf(cA)=c\inf A\) or \(\inf(-3A)=-3\sup A\), prove the two properties directly (practice T2).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-sup">▸ Upper bounds, sup and inf</a> · Rudin Thm 1.11 (p. 5) and Ch 1 Exercise 5 (p. 22) · Ross Cor 4.5 · Lebl §1.2 · <a href="https://www.youtube.com/watch?v=0EVe8Amvqig" target="_blank" rel="noopener" title="Francis Su, lecture 4: The least upper bound property (video)">Su L4 ▶</a></p></div>
+
+<div class="prob ex" id="x-arch"><p class="q"><span class="tag">1.15</span><b>Archimedean property.</b> If \(x>0\) and \(y\in\mathbb R\), some positive integer \(n\) has \(nx>y\). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> If the multiples \(x,2x,3x,\dots\) all stayed \(\le y\), they would have a least upper bound \(\alpha\). Some multiple is within \(x\) of \(\alpha\); one more step of size \(x\) jumps past \(\alpha\), which is impossible.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Suppose not: \(nx\le y\) for every \(n\). Let \(A=\{nx:n\in\mathbb Z^+\}\). <span class="r">Why: proof by contradiction.</span></li>
+<li>\(A\) is nonempty and bounded above by \(y\), so \(\alpha=\sup A\) exists. <span class="r">Why: LUB property.</span></li>
+<li>\(\alpha-x\lt \alpha\) (as \(x>0\)), so \(\alpha-x\) is not an upper bound: some \(mx>\alpha-x\). <span class="r">Why: Def 1.4(ii), i.e. the ε-test with \(\varepsilon=x\).</span></li>
+<li>Then \((m+1)x>\alpha\) and \((m+1)x\in A\), contradicting that \(\alpha\) is an upper bound of \(A\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The proof needs the LUB property; it fails in some ordered fields. This is what lets you “choose \(N>1/\varepsilon\)” in every ε–N proof.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-arch">▸ Archimedean property</a> · Rudin Thm 1.20(a) (p. 9) · Ross 4.6 · Lebl §1.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec53/" target="_blank" rel="noopener" title="MIT 18.100A lecture 5 notes: Archimedean property, density, sup/inf">MIT L5</a> · <a href="https://www.youtube.com/watch?v=0EVe8Amvqig" target="_blank" rel="noopener" title="Francis Su, lecture 4: The least upper bound property (video)">Su L4 ▶</a></p></div>
+
+<div class="prob ex" id="x-dense"><p class="q"><span class="tag">1.16 · HW2 #1</span><b>ℚ and the irrationals are dense.</b> If \(x\lt y\), there is a rational \(p\) and an irrational \(z\) in \((x,y)\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Magnify by \(n\) until the gap \(n(y-x)\) is longer than 1; then a whole integer \(m\) fits between \(nx\) and \(ny\). Shrink back: \(m/n\) fits between \(x\) and \(y\). For an irrational, shift the interval by \(\sqrt2\) first. (Mike: \(\overline{\mathbb Q}\)​\({}=\mathbb R\), “irrationals are dense too”.)</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Choose \(n\) with \(n(y-x)>1\). <span class="r">Why: Archimedean property with \(y-x>0\).</span></li>
+<li>Choose integers \(m_1,m_2\) with \(-m_2\lt nx\lt m_1\); among the finitely many integers from \(-m_2\) to \(m_1\), let \(m\) be the smallest with \(m>nx\). Then \(m-1\le nx\lt m\). <span class="r">Why: Archimedean twice; a finite set of integers has a smallest element.</span></li>
+<li>\(m\le nx+1\lt ny\), so \(nx\lt m\lt ny\). <span class="r">Why: steps 1 and 2.</span></li>
+<li>Divide by \(n>0\): \(x\lt \frac mn\lt y\). <span class="r">Why: dividing by a positive number keeps order (1.13).</span></li>
+<li>Irrational: apply this to \(x-\sqrt2\lt y-\sqrt2\) to get rational \(p\) between them; then \(z=p+\sqrt2\in(x,y)\) is irrational (if \(p=0\), \(z=\sqrt2\)). <span class="r">Why: rational + irrational is irrational (HW1 #2).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The integer \(m\) must satisfy both \(m>nx\) and \(m-1\le nx\); “the smallest integer above \(nx\)” is what makes that work.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-qdense">▸ Why a rational fits between any x < y</a> · <a class="vz" href="viz.html#v-dense">▸ Dense: zoom in anywhere</a> · Rudin Thm 1.20(b) (p. 9) · Ross 4.7 · Lebl §1.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec53/" target="_blank" rel="noopener" title="MIT 18.100A lecture 5 notes: Archimedean property, density, sup/inf">MIT L5</a></p></div>
+
+<div class="prob ex" id="x-irr"><p class="q"><span class="tag">HW1 #2</span><b>\(r+x\) and \(rx\) are irrational</b> when \(r\ne0\) is rational and \(x\) is irrational. <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> ℚ is a field: sums, differences, products and quotients of rationals are rational. If \(r+x\) were rational, subtracting the rational \(r\) would make \(x\) rational.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Suppose \(r+x=s\in\mathbb Q\). Then \(x=s-r\in\mathbb Q\), a contradiction. <span class="r">Why: ℚ is closed under subtraction (field axioms).</span></li>
+<li>Suppose \(rx=s\in\mathbb Q\). Since \(r\ne0\), \(\frac1r\in\mathbb Q\) and \(x=s\cdot\frac1r\in\mathbb Q\), a contradiction. <span class="r">Why: (M5) inverses exist in ℚ for \(r\ne0\); ℚ is closed under multiplication.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> \(r\ne0\) is needed for \(rx\) (\(0\cdot x=0\)). Two irrationals can sum to a rational: \(\sqrt2+(-\sqrt2)=0\) (true/false favourite).</p>
+<p class="res"><b>Read · watch.</b> Rudin Ch 1 Exercise 1 (p. 21) · Ross §2 · <a href="https://www.youtube.com/watch?v=gTgkrVATzmk" target="_blank" rel="noopener" title="Francis Su, lecture 2: Properties of Q (video)">Su L2 ▶</a></p></div>
+
+<div class="prob ex" id="x-revtri"><p class="q"><span class="tag">HW2 #5 · MT Q6</span><b>Reverse triangle inequality:</b> \(\big||x|-|y|\big|\le|x-y|\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Use the ordinary triangle inequality twice: once on \(x=(x-y)+y\), once on \(y=(y-x)+x\). One gives \(|x|-|y|\le|x-y|\), the other \(|y|-|x|\le|x-y|\); together they bound the absolute value.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>\(|x|=|(x-y)+y|\le|x-y|+|y|\), so \(|x|-|y|\le|x-y|\). <span class="r">Why: triangle inequality (Thm 1.28(e)).</span></li>
+<li>Swap \(x\) and \(y\): \(|y|-|x|\le|y-x|=|x-y|\). <span class="r">Why: same inequality; \(|-u|=|u|\).</span></li>
+<li>If \(t\le c\) and \(-t\le c\), then \(|t|\le c\). Apply with \(t=|x|-|y|\). <span class="r">Why: \(|t|\) is \(t\) or \(-t\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> One direction is not enough; you need both. Metric version: \(|d(x,z)-d(y,z)|\le d(x,y)\). Used in \(|s_n|\to|s|\) (T5), HW5 #5, and \(d(p_n,q_n)\) converging (T7).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-tri">▸ Triangle and reverse triangle inequality</a> · Rudin Thm 1.33(e) (p. 14) and Ch 1 Exercise 13 (p. 23) · Ross §3 · Lebl §1.3 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec63/" target="_blank" rel="noopener" title="MIT 18.100A lecture 6 notes: triangle inequality; convergence">MIT L6</a> · <a href="https://www.youtube.com/watch?v=63HpaUFEtXY" target="_blank" rel="noopener" title="Francis Su, lecture 5: Complex numbers (video)">Su L5 ▶</a></p></div>
+
+<!-- ================= CHAPTER 2 ================= -->
+<h2 id="xc2">Chapter 2 · Topology (one proof on the final)</h2>
+
+<div class="prob ex" id="x-nbopen"><p class="q"><span class="tag">2.25</span><b>Every neighborhood is open.</b> The “neighborhood trick” behind half of Ch 2.</p>
+<p class="idea"><b>Idea.</b> From a point \(q\) inside \(N_r(p)\) you still have room \(h=r-d(p,q)\) to move in every direction without leaving the ball.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(q\in N_r(p)\) and \(h=r-d(p,q)\). Then \(h>0\). <span class="r">Why: \(q\in N_r(p)\) means \(d(p,q)\lt r\).</span></li>
+<li>If \(d(q,s)\lt h\), then \(d(p,s)\)​\({}\le d(p,q)+d(q,s)\)​\({}\lt d(p,q)+h\)​\({}=r\). <span class="r">Why: triangle inequality.</span></li>
+<li>So \(N_h(q)\subset N_r(p)\): \(q\) is an interior point. As \(q\) was arbitrary, \(N_r(p)\) is open. <span class="r">Why: Def 2.19–2.20.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The radius \(h\) depends on \(q\) (smaller near the edge); that is allowed. Midterm Q5a needed exactly this trick.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-nbopen">▸ Every neighborhood is open</a> · Rudin Thm 2.19 (p. 32) · Ross §13 · Lebl §7.2 · <a href="https://www.youtube.com/watch?v=Ebnoxgp8mLM" target="_blank" rel="noopener" title="Francis Su, lecture 9: Limit points (video)">Su L9 ▶</a></p></div>
+
+<div class="prob ex" id="x-limpt"><p class="q"><span class="tag">2.26</span><b>A limit point has infinitely many nearby points.</b> If \(p\) is a limit point of \(E\), every neighborhood of \(p\) contains infinitely many points of \(E\). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> If some neighborhood held only finitely many points of \(E\) (other than \(p\)), shrink the radius below the smallest of their distances to \(p\). The smaller ball then holds none, so \(p\) would not be a limit point.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Suppose \(N=N_r(p)\) contains only finitely many points of \(E\); let \(q_1,\dots,q_n\) be those with \(q_m\ne p\). <span class="r">Why: proof by contradiction.</span></li>
+<li>Put \(r'=\min_m d(p,q_m)\). Then \(r'>0\). <span class="r">Why: a minimum of finitely many positive numbers is positive. This is where “finitely many” is used.</span></li>
+<li>\(N_{r'}(p)\) contains no point \(q\ne p\) of \(E\): such a \(q\) would lie in \(N\) and so be some \(q_m\), but \(d(p,q_m)\ge r'\). <span class="r">Why: \(r'\le r\), so \(N_{r'}(p)\subset N\).</span></li>
+<li>This contradicts “every neighborhood of \(p\) contains a point \(q\ne p\) of \(E\)”. <span class="r">Why: Def 2.16.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> An infimum of infinitely many positive numbers can be 0, which is why the finite case is the contradiction. Consequences: a finite set has no limit points (2.27); you can pick terms \(p_n\to p\) with increasing indices (used in Bolzano–Weierstrass).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-limpt">▸ Limit points: shrink the neighborhood</a> · Rudin Thm 2.20 (p. 32) · Lebl §7.2 · <a href="https://www.youtube.com/watch?v=Ebnoxgp8mLM" target="_blank" rel="noopener" title="Francis Su, lecture 9: Limit points (video)">Su L9 ▶</a></p></div>
+
+<div class="prob ex" id="x-openclosed"><p class="q"><span class="tag">2.29–2.30</span><b>Open ⇔ complement closed.</b> \(E\) is open iff \(E^c\) is closed; \(F\) is closed iff \(F^c\) is open. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> “\(x\) is an interior point of \(E\)” and “\(x\) is not a limit point of \(E^c\)” say the same thing: some neighborhood of \(x\) misses \(E^c\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇐) Let \(E^c\) be closed and \(x\in E\). Then \(x\notin E^c\), so \(x\) is not a limit point of \(E^c\). <span class="r">Why: a closed set contains all of its limit points.</span></li>
+<li>So some neighborhood \(N\) of \(x\) has \(N\cap E^c=\varnothing\), i.e. \(N\subset E\): \(x\) is interior, and \(E\) is open. <span class="r">Why: negation of Def 2.16 (and \(x\) itself is not in \(E^c\)).</span></li>
+<li>(⇒) Let \(E\) be open and \(x\) a limit point of \(E^c\). Every neighborhood of \(x\) meets \(E^c\), so \(x\) is not interior to \(E\). <span class="r">Why: Def 2.16.</span></li>
+<li>Every point of \(E\) is interior, so \(x\notin E\), i.e. \(x\in E^c\): \(E^c\) contains its limit points. <span class="r">Why: Def 2.18.</span></li>
+<li>2.30: apply 2.29 to \(E=F^c\) and use \((F^c)^c=F\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> “Not open” does not mean “closed”: \([0,1)\) is neither, ℝ and \(\varnothing\) are both.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-pts">▸ Interior, limit and isolated points; open and closed</a> · Rudin Thm 2.23 (p. 34) · Ross Def 13.8 (Ross defines closed this way) · Lebl §7.2 · <a href="https://www.youtube.com/watch?v=6zs_PTUfKAk" target="_blank" rel="noopener" title="Francis Su, lecture 10: Open and closed sets (video)">Su L10 ▶</a></p></div>
+
+<div class="prob ex" id="x-closure"><p class="q"><span class="tag">2.33 · MT Q5 · HW4 #3</span><b>The closure is closed</b> (and so is \(E'\)); \(\overline E=E\) iff \(E\) is closed; \(\overline E\subset F\) for every closed \(F\supset E\). <span class="pill mk">★ Mike</span><span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> A point outside \(\overline E\) has a neighborhood that misses \(E\). By the neighborhood trick that neighborhood also misses \(E'\). So the complement of \(\overline E\) is open.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(p\notin\overline E\): \(p\notin E\) and \(p\) is not a limit point of \(E\). <span class="r">Why: \(\overline E=E\cup E'\).</span></li>
+<li>So some \(N=N_r(p)\) has \(N\cap E=\varnothing\). <span class="r">Why: not a limit point, and \(p\) itself is not in \(E\).</span></li>
+<li>\(N\) also misses \(E'\): if \(q\in N\), the ball \(N_{r-d(p,q)}(q)\subset N\) contains no point of \(E\), so \(q\) is not a limit point of \(E\). <span class="r">Why: neighborhood trick (2.25).</span></li>
+<li>So \(N\subset(\overline E)^c\): the complement is open and \(\overline E\) is closed. <span class="r">Why: Thm 2.29–2.30.</span></li>
+<li>(b) If \(\overline E=E\), \(E\) is closed by (a); if \(E\) is closed, \(E'\subset E\), so \(\overline E=E\).</li>
+<li>(c) If \(F\supset E\) is closed: \(E'\subset F'\subset F\), so \(\overline E=E\cup E'\subset F\). <span class="r">Why: a limit point of a subset is a limit point of the bigger set; \(F\) closed.</span></li>
+<li>\(E'\) closed (HW4 #3): if \(p\) is a limit point of \(E'\), any \(N_r(p)\) contains \(q\in E'\), \(q\ne p\). The ball around \(q\) of radius \(\min(r-d(p,q),d(p,q))\) lies in \(N_r(p)\) and contains a point \(s\in E\); \(s\ne p\) because \(d(q,s)\lt d(q,p)\). So \(p\in E'\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Midterm Q5a lost points for starting with “let \(p\) be a limit point of \(\overline E\)” and never finishing. Showing the complement is open (steps 1–4) avoids that double limit.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-closure">▸ Closure = set + its limit points</a> · Rudin Thm 2.27 (p. 35) and Ch 2 Exercise 6 (p. 43) · Ross Prop 13.9 · Lebl §7.2 · <a href="https://www.youtube.com/watch?v=6zs_PTUfKAk" target="_blank" rel="noopener" title="Francis Su, lecture 10: Open and closed sets (video)">Su L10 ▶</a></p></div>
+
+<div class="prob ex" id="x-interior"><p class="q"><span class="tag">HW4 #6</span><b>Interior.</b> (a) \(E^\circ\) is open; (b) \(E\) is open iff \(E^\circ=E\); (c) if \(G\subset E\) is open, then \(G\subset E^\circ\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> An interior point sits in a ball inside \(E\), and every point of that ball is itself interior (the ball is open). So interiority spreads to whole balls. Mike wrote these three facts next to Thm 2.33.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) Let \(p\in E^\circ\): some \(N_r(p)\subset E\). <span class="r">Why: Def 2.19.</span></li>
+<li>Each \(q\in N_r(p)\) has a ball \(N_h(q)\subset N_r(p)\subset E\), so \(q\in E^\circ\). <span class="r">Why: \(N_r(p)\) is open (2.25).</span></li>
+<li>So \(N_r(p)\subset E^\circ\): \(p\) is interior to \(E^\circ\), and \(E^\circ\) is open.</li>
+<li>(b) If \(E\) is open, every point is interior: \(E\subset E^\circ\subset E\). If \(E=E^\circ\), \(E\) is open by (a).</li>
+<li>(c) For \(p\in G\): some ball around \(p\) lies in \(G\subset E\), so \(p\in E^\circ\). <span class="r">Why: \(G\) open.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> (c) says \(E^\circ\) is the <i>largest</i> open subset of \(E\); it mirrors 2.33(c), where \(\overline E\) is the smallest closed superset.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-pts">▸ Interior, limit and isolated points; open and closed</a> · Rudin Ch 2 Exercise 9 (p. 43) · Lebl §7.2 · <a href="https://www.youtube.com/watch?v=6zs_PTUfKAk" target="_blank" rel="noopener" title="Francis Su, lecture 10: Open and closed sets (video)">Su L10 ▶</a></p></div>
+
+<div class="prob ex" id="x-supclosure"><p class="q"><span class="tag">2.34</span><b>The sup is in the closure.</b> If \(E\subset\mathbb R\) is nonempty and bounded above, then \(\sup E\in\overline E\); so \(\sup E\in E\) when \(E\) is closed. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> Either the sup belongs to \(E\), or every interval just to its left contains points of \(E\), which makes it a limit point.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(y=\sup E\). If \(y\in E\), then \(y\in\overline E\). <span class="r">Why: \(E\subset\overline E\).</span></li>
+<li>If \(y\notin E\): for each \(h>0\), \(y-h\) is not an upper bound, so some \(x\in E\) has \(y-h\lt x\le y\), and \(x\ne y\). <span class="r">Why: ε-test (HW1 #8); \(x\ne y\) because \(y\notin E\).</span></li>
+<li>So every neighborhood \((y-h,y+h)\) contains a point of \(E\) other than \(y\): \(y\in E'\subset\overline E\). <span class="r">Why: Def 2.16.</span></li>
+<li>If \(E\) is closed, \(\overline E=E\), so \(y\in E\). <span class="r">Why: Thm 2.33(b).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> This is the step in the extreme value theorem that makes the max <i>attained</i>: \(f(X)\) is closed, so it contains its sup.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-supeps">▸ The ε-test for a supremum</a> · Rudin Thm 2.28 (p. 35) · <a href="https://www.youtube.com/watch?v=6zs_PTUfKAk" target="_blank" rel="noopener" title="Francis Su, lecture 10: Open and closed sets (video)">Su L10 ▶</a></p></div>
+
+<div class="prob ex" id="x-uncount"><p class="q"><span class="tag">HW3 #5 · MT Q7</span><b>Removing a countable set leaves an uncountable set.</b> If \(A\) is uncountable and \(B\subset A\) is countable, then \(A\setminus B\) is uncountable. <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> If what is left were countable, \(A\) would be the union of two countable sets, which is countable.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Suppose \(A\setminus B\) is at most countable. <span class="r">Why: proof by contradiction (include the finite case).</span></li>
+<li>\(A=B\cup(A\setminus B)\). <span class="r">Why: \(B\subset A\).</span></li>
+<li>A union of two at-most-countable sets is at most countable. <span class="r">Why: Thm 2.6 / Cor 2.7.</span></li>
+<li>So \(A\) is at most countable, contradicting that \(A\) is uncountable.</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Say “at most countable” so the finite case is covered. Application: the irrationals \(\mathbb R\setminus\mathbb Q\) are uncountable.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-qcount">▸ Listing the rationals along diagonals</a> · <a class="vz" href="viz.html#v-cantor">▸ Cantor’s diagonal argument</a> · Rudin Thm 2.12 (p. 29) · Lebl §1.4 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec254/" target="_blank" rel="noopener" title="MIT 18.100A lecture 2 notes: cardinality">MIT L2</a> · <a href="https://www.youtube.com/watch?v=mciBPGCvpBk" target="_blank" rel="noopener" title="Francis Su, lecture 7: Countable and uncountable sets (video)">Su L7 ▶</a></p></div>
+
+<div class="prob ex" id="x-compactdef"><p class="q"><span class="tag">HW4 #12 · MT Q4 · 2.40</span><b>Proving compactness from the definition:</b> \(\{0\}\cup\{\frac1n\}\) is compact; \(K_1\cup K_2\) is compact; a closed subset of a compact set is compact. <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Start with an <i>arbitrary</i> open cover and pick finitely many of its sets. For \(\{0\}\cup\{\frac1n\}\), the set containing 0 swallows all but finitely many points. For a union, combine two finite subcovers. For a closed \(F\subset K\), add the open set \(F^c\) to make a cover of \(K\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(\{G_\alpha\}\) be any open cover of \(K=\{0\}\cup\{\frac1n\}\). <span class="r">Why: Def 2.37 is about every open cover.</span></li>
+<li>\(0\in G_{\alpha_0}\) for some \(\alpha_0\), and \(N_r(0)\subset G_{\alpha_0}\) for some \(r>0\). <span class="r">Why: the sets cover \(K\); \(G_{\alpha_0}\) is open.</span></li>
+<li>If \(n>\frac1r\), then \(\frac1n\in N_r(0)\subset G_{\alpha_0}\). <span class="r">Why: Archimedean property.</span></li>
+<li>Each of the finitely many points \(1,\frac12,\dots,\frac1N\) (\(N\le\frac1r\)) lies in some \(G_{\alpha_k}\). Then \(G_{\alpha_0},G_{\alpha_1},\dots,G_{\alpha_N}\) is a finite subcover.</li>
+<li>\(K_1\cup K_2\): a cover of the union covers each \(K_i\); take a finite subcover of each; together they are finite and cover \(K_1\cup K_2\).</li>
+<li>Closed \(F\subset K\): \(\{G_\alpha\}\cup\{F^c\}\) covers \(K\) (\(F^c\) is open). Take a finite subcover of \(K\), drop \(F^c\); what is left covers \(F\). <span class="r">Why: \(F\cap F^c=\varnothing\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Midterm Q4 lost points for not beginning “Let \(\{G_\alpha\}\) be any open cover of \(K_1\cup K_2\)”. Without 0, \(\{\frac1n\}\) is not compact: small intervals around each \(\frac1n\) cover it with no finite subcover.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-cover">▸ Open covers and compactness</a> · Rudin Def 2.32 (p. 36), Thm 2.35 (p. 37), Ch 2 Exercise 12 (p. 44) · Ross Def 13.11 · Lebl §7.4 · <a href="https://www.youtube.com/watch?v=zeVA74yivyg" target="_blank" rel="noopener" title="Francis Su, lecture 11: Compact sets (video)">Su L11 ▶</a> · <a href="https://www.youtube.com/watch?v=kkKfRaI-cqs" target="_blank" rel="noopener" title="Francis Su, lecture 12: Compact and closed sets (video)">Su L12 ▶</a></p></div>
+
+<div class="prob ex" id="x-fip"><p class="q"><span class="tag">2.42</span><b>Finite intersection property.</b> If \(\{K_\alpha\}\) are compact and every finite subcollection has nonempty intersection, then \(\bigcap K_\alpha\ne\varnothing\). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> If the total intersection were empty, the complements of the \(K_\alpha\) would form an open cover of \(K_1\). Compactness then gives finitely many complements covering \(K_1\), which means a finite intersection is empty.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Fix \(K_1\) and let \(G_\alpha=K_\alpha^c\). Each \(G_\alpha\) is open. <span class="r">Why: compact sets are closed (2.39); complements of closed sets are open (2.30).</span></li>
+<li>Suppose no point of \(K_1\) lies in every \(K_\alpha\). Then each point of \(K_1\) lies in some \(G_\alpha\): \(\{G_\alpha\}\) is an open cover of \(K_1\).</li>
+<li>So \(K_1\subset G_{\alpha_1}\cup\dots\cup G_{\alpha_n}\). <span class="r">Why: \(K_1\) is compact.</span></li>
+<li>Then \(K_1\cap K_{\alpha_1}\cap\dots\cap K_{\alpha_n}\)​\({}=\varnothing\): a point in all of them would be in none of the \(G\)’s. This contradicts the hypothesis.</li>
+<li>Nested compact sets (2.43): if \(K_n\supset K_{n+1}\) are nonempty, a finite intersection equals the smallest one, which is nonempty, so \(\bigcap K_n\ne\varnothing\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Compactness is needed: \([n,\infty)\) are nested, closed and nonempty with empty intersection, and so are \((0,\frac1n)\) (bounded, not closed).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-nested">▸ Nested sets: when is the intersection nonempty?</a> · Rudin Thm 2.36 and its corollary (p. 38) · Lebl §7.4 · <a href="https://www.youtube.com/watch?v=kkKfRaI-cqs" target="_blank" rel="noopener" title="Francis Su, lecture 12: Compact and closed sets (video)">Su L12 ▶</a></p></div>
+
+<!-- ================= CHAPTER 3 ================= -->
+<h2 id="xc3">Chapter 3 · Sequences and series (three proofs on the final)</h2>
+<h3 id="xc3a">Sequences</h3>
+
+<div class="prob ex" id="x-conv"><p class="q"><span class="tag">3.2</span><b>Basic facts about convergent sequences.</b> (a) \(p_n\to p\) iff every neighborhood of \(p\) contains \(p_n\) for all but finitely many \(n\); (b) limits are unique; (c) a convergent sequence is bounded; (d) if \(p\) is a limit point of \(E\), some sequence in \(E\) converges to \(p\). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> “\(d(p_n,p)\lt \varepsilon\) for all \(n\ge N\)” says that after the first \(N-1\) terms, the whole sequence sits inside the ball \(N_\varepsilon(p)\). (a) restates that. (b) A sequence cannot end up inside two disjoint balls. (c) The terms after \(N\) are within 1 of \(p\), and only finitely many come before. (d) Take one point of \(E\) from each ball of radius \(\frac1n\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) If \(p_n\to p\) and \(N_r(p)\) is a neighborhood, use \(\varepsilon=r\): every \(p_n\) with \(n\ge N\) lies in \(N_r(p)\), so only \(p_1,\dots,p_{N-1}\) can be outside. Conversely, if \(N_\varepsilon(p)\) misses only finitely many terms, let \(N\) be larger than their indices. <span class="r">Why: this is Def 3.1 read as a statement about balls.</span></li>
+<li>(b) Let \(p_n\to p\) and \(p_n\to p'\). Fix \(\varepsilon>0\) and take \(N,N'\) with \(d(p_n,p)\lt \frac\varepsilon2\) for \(n\ge N\) and \(d(p_n,p')\)​\({}\lt \frac\varepsilon2\) for \(n\ge N'\). <span class="r">Why: Def 3.1 for each limit, with target \(\frac\varepsilon2\).</span></li>
+<li>For \(n=\max(N,N')\): \(d(p,p')\)​\({}\le d(p,p_n)+d(p_n,p')\)​\({}\lt \varepsilon\). Since \(\varepsilon\) is arbitrary, \(d(p,p')=0\) and \(p=p'\). <span class="r">Why: triangle inequality; a number \(\ge0\) that is less than every \(\varepsilon>0\) is 0.</span></li>
+<li>(c) With \(\varepsilon=1\): \(d(p_n,p)\lt 1\) for \(n\ge N\). Let \(r\)​\({}=\max\{1,d(p_1,p),\dots,d(p_{N-1},p)\}\). Then \(d(p_n,p)\le r\) for every \(n\). <span class="r">Why: a maximum of finitely many numbers exists, so every term lies in one ball around \(p\).</span></li>
+<li>(d) For each \(n\), pick \(p_n\in E\) with \(d(p_n,p)\lt \frac1n\). Given \(\varepsilon\), choose \(N>\frac1\varepsilon\); for \(n\ge N\), \(d(p_n,p)\)​\({}\lt \frac1n\)​\({}\le\frac1N\)​\({}\lt \varepsilon\). <span class="r">Why: \(p\) is a limit point, so \(N_{1/n}(p)\) contains a point of \(E\); then the Archimedean property.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> In (b), one \(n\) has to work for both limits, hence \(\max(N,N')\). (c) is used in nearly every later proof (product law, Cauchy ⇒ bounded). (d) is how HW8 #6 turns a point of \(\overline E\) into a sequence.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-epsN">▸ Convergence: the ε–N game</a> · <a class="vz" href="viz.html#v-uniq">▸ A sequence cannot have two limits</a> · Rudin Thm 3.2 (p. 48) · Ross 9.1 · Lebl §2.1, §7.3 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec72/" target="_blank" rel="noopener" title="MIT 18.100A lecture 7 notes: convergent sequences, monotone, subsequences">MIT L7</a> · <a href="https://www.youtube.com/watch?v=VEx3Ys6JAJo" target="_blank" rel="noopener" title="Francis Su, lecture 15: Convergence of sequences (video)">Su L15 ▶</a></p></div>
+
+<div class="prob ex" id="x-limlaws"><p class="q"><span class="tag">3.3 · MT Q8</span><b>Limit laws.</b> If \(s_n\to s\) and \(t_n\to t\) in ℂ: (a) \(s_n+t_n\to s+t\); (b) \(cs_n\to cs\) and \(c+s_n\to c+s\); (c) \(s_nt_n\to st\); (d) \(\frac1{s_n}\to\frac1s\) if \(s_n\ne0\) and \(s\ne0\). <span class="pill mk">★ Mike</span><span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Write the error of the new sequence in terms of the errors you control, \(|s_n-s|\) and \(|t_n-t|\), then make those small enough. For \(cs_n\), the error is \(|c|\,|s_n-s|\), so ask for \(|s_n-s|\)​\({}\lt \frac{\varepsilon}{|c|}\). For a product, add and subtract a middle term. For a quotient, first keep \(s_n\) away from 0.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) Let \(\varepsilon>0\). Take \(N_1\) with \(|s_n-s|\lt \frac\varepsilon2\) for \(n\ge N_1\), \(N_2\) with \(|t_n-t|\lt \frac\varepsilon2\) for \(n\ge N_2\), and \(N=\max(N_1,N_2)\). Then \(|(s_n+t_n)-(s+t)|\)​\({}\le|s_n-s|+|t_n-t|\)​\({}\lt \varepsilon\). <span class="r">Why: triangle inequality; the max makes both bounds hold at once.</span></li>
+<li>(b) If \(c=0\), \(cs_n=0\to0=cs\). If \(c\ne0\), take \(N\) with \(|s_n-s|\)​\({}\lt \frac{\varepsilon}{|c|}\) for \(n\ge N\). Then \(|cs_n-cs|\)​\({}=|c|\,|s_n-s|\)​\({}\lt \varepsilon\). <span class="r">Why: \(\frac\varepsilon{|c|}>0\) is a legal target in Def 3.1; you can only divide by \(|c|\) when \(c\ne0\).</span></li>
+<li>(b′) \(|(c+s_n)-(c+s)|\)​\({}=|s_n-s|\)​\({}\lt \varepsilon\) for \(n\ge N\), with the same \(N\) as for \(s_n\). <span class="r">Why: the \(c\) cancels.</span></li>
+<li>(c) \(s_nt_n-st=s_n(t_n-t)+t(s_n-s)\). <span class="r">Why: add and subtract \(s_nt\).</span></li>
+<li>There is \(M>0\) with \(|s_n|\le M\) for all \(n\). <span class="r">Why: a convergent sequence is bounded (3.2c).</span></li>
+<li>Take \(N\) with \(|t_n-t|\)​\({}\lt \frac{\varepsilon}{2M}\) and \(|s_n-s|\)​\({}\lt \frac{\varepsilon}{2(|t|+1)}\) for \(n\ge N\). Then \(|s_nt_n-st|\)​\({}\le M\cdot\frac{\varepsilon}{2M}+|t|\cdot\frac{\varepsilon}{2(|t|+1)}\)​\({}\lt \varepsilon\). <span class="r">Why: triangle inequality on step 4; \(|t|+1\) avoids dividing by 0 when \(t=0\).</span></li>
+<li>(d) Take \(N_1\) with \(|s_n-s|\lt \frac{|s|}2\) for \(n\ge N_1\). Then \(|s_n|\)​\({}\ge|s|-|s-s_n|>\frac{|s|}2\). <span class="r">Why: \(\frac{|s|}2>0\) because \(s\ne0\); reverse triangle inequality.</span></li>
+<li>For \(n\ge N_1\): \(\left|\frac1{s_n}-\frac1s\right|\)​\({}=\frac{|s-s_n|}{|s_n||s|}\)​\({}\lt \frac{2}{|s|^2}|s_n-s|\). Take \(N\ge N_1\) with \(|s_n-s|\)​\({}\lt \frac{|s|^2\varepsilon}2\) for \(n\ge N\); then the error is \(\lt \varepsilon\). <span class="r">Why: step 7 bounds the denominator from below.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> MT Q8 was (b). The template: “Let \(\varepsilon>0\)”, then get \(N\) from the hypothesis with an adjusted target (\(\frac\varepsilon{|c|}\)), then one line of algebra. Treat \(c=0\) separately. In (c), \(M\) must bound every term, not just the late ones.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-prodlaw">▸ Why sₙtₙ → st: area of two thin strips</a> · Rudin Thm 3.3 (p. 49) · Ross 9.2–9.6 (each law written out) · Lebl §2.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec83/" target="_blank" rel="noopener" title="MIT 18.100A lecture 8 notes: squeeze; limit laws">MIT L8</a> · <a href="https://www.youtube.com/watch?v=VEx3Ys6JAJo" target="_blank" rel="noopener" title="Francis Su, lecture 15: Convergence of sequences (video)">Su L15 ▶</a></p></div>
+
+<div class="prob ex" id="x-limdef"><p class="q"><span class="tag">HW5 #3</span><b>A limit from the definition.</b> \(a_n=\frac{3n+7}{n}\to3\); and the harder pattern \(\frac{3n+1}{7n-4}\to\frac37\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> First do scratch work: simplify \(|a_n-L|\), then bound it by something simple like \(\frac Cn\). Then write the proof forwards: “Let \(\varepsilon>0\). Choose \(N>\dots\). For \(n\ge N\), …”. The final’s 3 short computational questions may look like this.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Scratch: \(|a_n-3|\)​\({}=\left|3+\frac7n-3\right|\)​\({}=\frac7n\). We want \(\frac7n\lt \varepsilon\), i.e. \(n>\frac7\varepsilon\). <span class="r">Why: this tells you how big \(N\) must be; it is not part of the proof.</span></li>
+<li>Proof: let \(\varepsilon>0\) and choose an integer \(N>\frac7\varepsilon\). <span class="r">Why: Archimedean property; \(N\) is chosen before any \(n\).</span></li>
+<li>For \(n\ge N\): \(|a_n-3|\)​\({}=\frac7n\)​\({}\le\frac7N\)​\({}\lt \varepsilon\). <span class="r">Why: \(\frac1n\) decreases in \(n\); \(N>\frac7\varepsilon\) means \(\frac7N\lt \varepsilon\).</span></li>
+<li>Bounds: \(a_n=3+\frac7n\) and \(0\lt \frac7n\le7\), so \(3\lt a_n\le10\).</li>
+<li>Harder: \(\left|\frac{3n+1}{7n-4}-\frac37\right|\)​\({}=\frac{|7(3n+1)-3(7n-4)|}{7(7n-4)}\)​\({}=\frac{19}{7(7n-4)}\). <span class="r">Why: common denominator; \(7n-4>0\) for \(n\ge1\).</span></li>
+<li>For \(n\ge1\), \(7n-4\ge3n\), so the error is \(\le\frac{19}{21n}\lt \frac1n\). Choose \(N>\frac1\varepsilon\). <span class="r">Why: to bound a fraction from above, make the denominator smaller; \(4n\ge4\) gives \(7n-4\ge3n\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> “\(n>\frac7\varepsilon\) so it works” is scratch work, not a proof. Every inequality in the chain must point the same way (\(\le\) or \(\lt \) toward \(\varepsilon\)).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-epsN">▸ Convergence: the ε–N game</a> · Rudin Def 3.1 (p. 47) · Ross §8 Example 2 (this fraction, with its scratch work) · Lebl §2.1 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec63/" target="_blank" rel="noopener" title="MIT 18.100A lecture 6 notes: triangle inequality; convergence">MIT L6</a> · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec72/" target="_blank" rel="noopener" title="MIT 18.100A lecture 7 notes: convergent sequences, monotone, subsequences">MIT L7</a> · <a href="https://www.youtube.com/watch?v=VEx3Ys6JAJo" target="_blank" rel="noopener" title="Francis Su, lecture 15: Convergence of sequences (video)">Su L15 ▶</a></p></div>
+
+<div class="prob ex" id="x-vec"><p class="q"><span class="tag">3.4</span><b>Vector sequences converge coordinate by coordinate.</b> \(\mathbf x_n\to\mathbf x\) in \(\mathbb R^k\) iff each coordinate converges; sums, dot products and scalar multiples behave as expected. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> One coordinate’s error is at most the whole distance, and the whole distance is at most \(\sqrt k\) times the largest coordinate error. The same inequality proves 4.11 and HW8 #4.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Write \(\mathbf x_n\)​\({}=(\alpha_{1,n},\dots,\alpha_{k,n})\), \(\mathbf x\)​\({}=(\alpha_1,\dots,\alpha_k)\). (⇒) \(|\alpha_{j,n}-\alpha_j|\)​\({}\le|\mathbf x_n-\mathbf x|\), so the \(N\) for \(\mathbf x_n\) works for every coordinate. <span class="r">Why: \(|\mathbf u|^2\)​\({}=\sum_iu_i^2\)​\({}\ge u_j^2\).</span></li>
+<li>(⇐) Given \(\varepsilon\), choose \(N_j\) with \(|\alpha_{j,n}-\alpha_j|\)​\({}\lt \frac{\varepsilon}{\sqrt k}\) for \(n\ge N_j\), and \(N=\max_jN_j\). <span class="r">Why: each coordinate converges; a max of finitely many integers exists.</span></li>
+<li>For \(n\ge N\): \(|\mathbf x_n-\mathbf x|\)​\({}=\left(\sum_j|\alpha_{j,n}-\alpha_j|^2\right)^{1/2}\)​\({}\lt \left(k\cdot\frac{\varepsilon^2}{k}\right)^{1/2}\)​\({}=\varepsilon\).</li>
+<li>Sums, dot products, scalar multiples: \(\mathbf x_n\cdot\mathbf y_n\)​\({}=\sum_j\alpha_{j,n}\beta_{j,n}\) is a finite sum of products of convergent real sequences, so apply 3.3 to each coordinate, then use (⇐).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Only “\(\le\)” holds in \(|\mathbf u|\)​\({}\le|u_1|+\dots+|u_k|\); using \(\frac\varepsilon k\) per coordinate with that inequality also works. The max of \(N_j\) exists because there are finitely many.</p>
+<p class="res"><b>Read · watch.</b> Rudin Thm 3.4 (p. 50) · Ross 13.3 · Lebl §7.3 · <a href="https://www.youtube.com/watch?v=VEx3Ys6JAJo" target="_blank" rel="noopener" title="Francis Su, lecture 15: Convergence of sequences (video)">Su L15 ▶</a></p></div>
+
+<div class="prob ex" id="x-subseq"><p class="q"><span class="tag">HW6 #1</span><b>Subsequences of a convergent sequence.</b> \(p_n\to p\) iff every subsequence converges to \(p\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> A subsequence only skips terms. It still goes past every index \(N\), so its tail lies inside the tail of the original sequence.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) Let \(\{p_{n_k}\}\) be a subsequence and \(\varepsilon>0\). Choose \(N\) with \(d(p_n,p)\lt \varepsilon\) for \(n\ge N\). <span class="r">Why: \(p_n\to p\).</span></li>
+<li>\(n_k\ge k\) for every \(k\). <span class="r">Why: induction. \(n_1\ge1\); if \(n_k\ge k\), then \(n_{k+1}>n_k\ge k\), and \(n_{k+1}\) is an integer, so \(n_{k+1}\ge k+1\).</span></li>
+<li>For \(k\ge N\): \(n_k\ge k\ge N\), so \(d(p_{n_k},p)\lt \varepsilon\). <span class="r">Why: step 1 applies to the index \(n_k\).</span></li>
+<li>(⇐) \(\{p_n\}\) is a subsequence of itself (\(n_k=k\)).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Graders look for the fact \(n_k\ge k\). The contrapositive is the standard divergence test: two subsequences with different limits (\((-1)^n\)) mean the sequence diverges.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-subseq">▸ Subsequences and subsequential limits</a> · Rudin Def 3.5 (p. 51) · Ross 11.3 · Lebl §2.1 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec72/" target="_blank" rel="noopener" title="MIT 18.100A lecture 7 notes: convergent sequences, monotone, subsequences">MIT L7</a> · <a href="https://www.youtube.com/watch?v=kbkvMTGHiQk" target="_blank" rel="noopener" title="Francis Su, lecture 16: Subsequences, Cauchy sequences (video)">Su L16 ▶</a></p></div>
+
+<div class="prob ex" id="x-bw"><p class="q"><span class="tag">3.6</span><b>Bolzano–Weierstrass.</b> (a) Every sequence in a compact metric space \(X\) has a subsequence converging to a point of \(X\). (b) Every bounded sequence in \(\mathbb R^k\) has a convergent subsequence. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> Either some value repeats infinitely often, which gives a constant subsequence, or the range is an infinite subset of a compact set. Then the range has a limit point \(p\), and you can pick terms closer and closer to \(p\) with increasing indices.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(E\) be the range of \(\{p_n\}\). If \(E\) is finite, some \(p\in E\) has \(p_n=p\) for infinitely many \(n\), say \(n_1\lt n_2\lt \cdots\). Then \(p_{n_i}=p\to p\). <span class="r">Why: pigeonhole, since infinitely many indices share finitely many values.</span></li>
+<li>If \(E\) is infinite, it has a limit point \(p\in X\). <span class="r">Why: an infinite subset of a compact set has a limit point in that set (2.44).</span></li>
+<li>Choose \(n_1\) with \(d(p,p_{n_1})\lt 1\). Given \(n_{i-1}\), choose \(n_i>n_{i-1}\) with \(d(p,p_{n_i})\lt \frac1i\). <span class="r">Why: \(N_{1/i}(p)\) contains infinitely many points of \(E\) (2.26), so infinitely many indices \(n\); only finitely many of them are \(\le n_{i-1}\).</span></li>
+<li>Then \(d(p_{n_i},p)\lt \frac1i\to0\), so \(p_{n_i}\to p\in X\).</li>
+<li>(b) A bounded sequence lies in some \(k\)-cell, which is compact (2.45). Apply (a) in that \(k\)-cell.</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Step 3 is why 2.26 (infinitely many points) matters: you need a fresh, later index every time. In (b) the limit is in \(\mathbb R^k\), not necessarily in the set the terms came from (\(\frac1n\in(0,1]\to0\)).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-bw">▸ Bolzano–Weierstrass by repeated halving</a> · <a class="vz" href="viz.html#v-subseq">▸ Subsequences and subsequential limits</a> · Rudin Thm 3.6 (p. 51) · Ross 11.5 (monotone-subsequence proof) and 13.5 · Lebl §2.3, §7.4 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec93/" target="_blank" rel="noopener" title="MIT 18.100A lecture 9 notes: limsup, liminf, Bolzano–Weierstrass">MIT L9</a> · <a href="https://www.youtube.com/watch?v=kbkvMTGHiQk" target="_blank" rel="noopener" title="Francis Su, lecture 16: Subsequences, Cauchy sequences (video)">Su L16 ▶</a></p></div>
+
+<div class="prob ex" id="x-cauchy"><p class="q"><span class="tag">3.13</span><b>Cauchy sequences.</b> (a) In any metric space, convergent ⇒ Cauchy. (b) In a compact metric space, Cauchy ⇒ convergent. (c) In \(\mathbb R^k\), Cauchy ⇒ convergent. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> (a) Two terms that are both near \(p\) are near each other. For (b) and (c) there is a short route: a Cauchy sequence that has a convergent subsequence converges (HW7 #1), and Bolzano–Weierstrass supplies the subsequence. Mike’s notes use shrinking diameters instead; both are fine.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) Let \(p_n\to p\) and \(\varepsilon>0\). Take \(N\) with \(d(p_n,p)\lt \frac\varepsilon2\) for \(n\ge N\). For \(n,m\ge N\): \(d(p_n,p_m)\)​\({}\le d(p_n,p)+d(p,p_m)\)​\({}\lt \varepsilon\). <span class="r">Why: triangle inequality through the limit.</span></li>
+<li>(c) A Cauchy sequence is bounded: \(\varepsilon=1\) gives \(N\) with \(d(p_n,p_N)\lt 1\) for \(n\ge N\); then \(r\)​\({}=\max\{1,d(p_1,p_N),\dots,d(p_{N-1},p_N)\}\) bounds every \(d(p_n,p_N)\). <span class="r">Why: same trick as 3.2(c), using \(p_N\) as the center.</span></li>
+<li>So in \(\mathbb R^k\) some subsequence \(p_{n_k}\to p\). <span class="r">Why: Bolzano–Weierstrass 3.6(b).</span></li>
+<li>A Cauchy sequence with a convergent subsequence converges to the same limit, so \(p_n\to p\). <span class="r">Why: HW7 #1 (see the next card).</span></li>
+<li>(b) Fast route: 3.6(a) gives a subsequence converging in \(X\); then step 4. <span class="r">Why: compactness replaces boundedness.</span></li>
+<li>(b) Mike’s route: let \(E_N=\{p_N,p_{N+1},\dots\}\). Cauchy means \(\operatorname{diam}E_N\to0\) (3.10). The sets \(\overline{E_N}\) are closed in compact \(X\), hence compact, nested, with \(\operatorname{diam}\overline{E_N}\)​\({}=\operatorname{diam}E_N\to0\) (3.11a). So \(\bigcap\overline{E_N}=\{p\}\) (3.11b), and for \(n\ge N\), \(d(p,p_n)\)​\({}\le\operatorname{diam}\overline{E_N}\)​\({}\lt \varepsilon\). <span class="r">Why: \(p\) and \(p_n\) both lie in \(\overline{E_N}\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Cauchy does not imply convergent in every space: \(1+\frac1{n^2}\) in \((1,\infty)\) (HW6 #3), or decimal approximations of \(\sqrt2\) in ℚ. Completeness of ℝ and ℂ is what makes the Cauchy criterion for series (3.23) work.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-cauchy">▸ Cauchy sequences: the tail’s diameter</a> · <a class="vz" href="viz.html#v-complete">▸ Complete spaces: no missing limits</a> · Rudin Thm 3.11 (p. 53) · Ross 10.10–10.11 · Lebl §2.4, §7.4 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec103/" target="_blank" rel="noopener" title="MIT 18.100A lecture 10 notes: Cauchy sequences; series">MIT L10</a> · <a href="https://www.youtube.com/watch?v=kbkvMTGHiQk" target="_blank" rel="noopener" title="Francis Su, lecture 16: Subsequences, Cauchy sequences (video)">Su L16 ▶</a> · <a href="https://www.youtube.com/watch?v=6-PSUkwGnnA" target="_blank" rel="noopener" title="Francis Su, lecture 17: Complete spaces (video)">Su L17 ▶</a></p></div>
+
+<div class="prob ex" id="x-hw71"><p class="q"><span class="tag">HW7 #1</span><b>Cauchy plus a convergent subsequence.</b> If \(\{p_n\}\) is Cauchy and \(p_{n_k}\to p\), then \(p_n\to p\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Late terms are close to each other (Cauchy), and some late term of the subsequence is close to \(p\). Use that one term as a bridge: \(p_n\) is near \(p_{n_k}\), which is near \(p\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(\varepsilon>0\). Take \(N\) with \(d(p_n,p_m)\)​\({}\lt \frac\varepsilon2\) for \(n,m\ge N\). <span class="r">Why: Def 3.8 (Cauchy) with target \(\frac\varepsilon2\).</span></li>
+<li>Take \(K\) with \(d(p_{n_k},p)\)​\({}\lt \frac\varepsilon2\) for \(k\ge K\). <span class="r">Why: the subsequence converges to \(p\).</span></li>
+<li>Fix one \(k\ge\max(K,N)\). Then \(n_k\ge k\ge N\). <span class="r">Why: \(n_k\ge k\) (HW6 #1 card).</span></li>
+<li>For every \(n\ge N\): \(d(p_n,p)\)​\({}\le d(p_n,p_{n_k})+d(p_{n_k},p)\)​\({}\lt \frac\varepsilon2+\frac\varepsilon2\)​\({}=\varepsilon\). <span class="r">Why: triangle inequality; the first term is small because \(n,n_k\ge N\), the second because \(k\ge K\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The bridge index \(n_k\) is fixed once; the final \(N\) is the Cauchy \(N\), not \(K\). This is also the fastest proof that \(\mathbb R^k\) is complete (3.13c).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-cauchy">▸ Cauchy sequences: the tail’s diameter</a> · Rudin Ch 3 Exercise 20 (p. 82) · Lebl §2.4 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec103/" target="_blank" rel="noopener" title="MIT 18.100A lecture 10 notes: Cauchy sequences; series">MIT L10</a> · <a href="https://www.youtube.com/watch?v=kbkvMTGHiQk" target="_blank" rel="noopener" title="Francis Su, lecture 16: Subsequences, Cauchy sequences (video)">Su L16 ▶</a></p></div>
+
+<div class="prob ex" id="x-mono"><p class="q"><span class="tag">3.15 · HW6 #2</span><b>Monotone convergence, and a recursive sequence.</b> A monotonic sequence converges iff it is bounded. Use it for \(s_1=\sqrt2\), \(s_{n+1}=\sqrt{2+\sqrt{s_n}}\). <span class="pill mk">★ Mike</span><span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> An increasing sequence that is bounded climbs toward its supremum \(s\) and cannot stop short: \(s-\varepsilon\) is not an upper bound, so some term passes it, and every later term is even larger. For a recursion, prove “bounded” and “monotone” by induction, cite 3.15, and only then pass to the limit.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇐) Say \(\{s_n\}\) increases and is bounded. Let \(s=\sup\{s_n\}\). <span class="r">Why: the LUB property of ℝ.</span></li>
+<li>Given \(\varepsilon>0\), some \(s_N>s-\varepsilon\). <span class="r">Why: \(s-\varepsilon\lt s\) is not an upper bound (ε-test for sup).</span></li>
+<li>For \(n\ge N\): \(s-\varepsilon\)​\({}\lt s_N\)​\({}\le s_n\)​\({}\le s\), so \(|s_n-s|\lt \varepsilon\). <span class="r">Why: increasing gives \(s_N\le s_n\); \(s\) is an upper bound gives \(s_n\le s\).</span></li>
+<li>(⇒) A convergent sequence is bounded (3.2c).</li>
+<li>HW6 #2, bounded: \(s_1=\sqrt2\lt 2\). If \(s_n\lt 2\), then \(s_{n+1}\)​\({}=\sqrt{2+\sqrt{s_n}}\)​\({}\lt \sqrt{2+\sqrt2}\)​\({}\lt \sqrt4\)​\({}=2\). <span class="r">Why: induction; \(\sqrt{\ }\) is increasing; \(\sqrt2\lt 2\).</span></li>
+<li>Increasing: \(s_2\)​\({}=\sqrt{2+2^{1/4}}>\sqrt2\)​\({}=s_1\). If \(s_n>s_{n-1}\), then \(\sqrt{s_n}>\sqrt{s_{n-1}}\), so \(s_{n+1}>s_n\). <span class="r">Why: induction; apply the increasing function \(\sqrt{2+\sqrt{\,\cdot\,}}\) to both sides.</span></li>
+<li>By 3.15, \(s_n\to L\) with \(\sqrt2\le L\le2\). Letting \(n\to\infty\) in the recursion gives \(L=\sqrt{2+\sqrt L}\), and numerically \(L\approx1.83118\). <span class="r">Why: \(s_{n+1}\to L\) as well, and \(\sqrt{\ }\) is continuous.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Never take the limit of the recursion before proving convergence. With \(s_1=1\), \(s_{n+1}=2s_n\), “\(L=2L\)” gives \(L=0\), but \(s_n\to\infty\).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-monotone">▸ Monotone + bounded ⇒ converges</a> · Rudin Thm 3.14 (p. 55) and Ch 3 Exercise 3 (p. 78; this is HW6 #2) · Ross 10.2 and §10 Example 2 (a recursion written out in full) · Lebl §2.1, §2.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec72/" target="_blank" rel="noopener" title="MIT 18.100A lecture 7 notes: convergent sequences, monotone, subsequences">MIT L7</a> · <a href="https://www.youtube.com/watch?v=6-PSUkwGnnA" target="_blank" rel="noopener" title="Francis Su, lecture 17: Complete spaces (video)">Su L17 ▶</a></p></div>
+
+<div class="prob ex" id="x-limsup"><p class="q"><span class="tag">3.18</span><b>What limsup really means.</b> For real \(\{s_n\}\) with \(s^*=\limsup s_n\): (a) \(s^*\in E\), the set of subsequential limits; (b) if \(x>s^*\), then \(s_n\lt x\) for all \(n\ge\) some \(N\). Moreover \(s^*\) is the only number with (a) and (b). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> \(s^*\) is the largest subsequential limit. (a) holds because \(E\) is closed, so it contains its sup. (b) holds because, if infinitely many terms were \(\ge x\), those terms would produce a subsequential limit \(\ge x>s^*\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) If \(s^*=+\infty\): \(E\) is not bounded above, so \(\{s_n\}\) is not bounded above, and you can pick \(n_1\lt n_2\lt \cdots\) with \(s_{n_k}>k\); then \(s_{n_k}\to+\infty\). <span class="r">Why: if all \(s_n\le M\), every subsequential limit would be \(\le M\).</span></li>
+<li>If \(s^*\) is real: \(E\) is closed (3.7), so \(s^*=\sup E\in E\). <span class="r">Why: the sup of a set lies in its closure (2.34).</span></li>
+<li>If \(s^*=-\infty\): \(E=\{-\infty\}\), so no subsequence has a finite limit or tends to \(+\infty\); hence for every \(M\), only finitely many \(s_n\ge M\), i.e. \(s_n\to-\infty\) and \(-\infty\in E\). <span class="r">Why: infinitely many \(s_n\ge M\) would give a subsequential limit \(\ge M\), as in step 4.</span></li>
+<li>(b) Suppose \(x>s^*\) but \(s_n\ge x\) for infinitely many \(n\). Those terms form a subsequence. It has a further subsequence with a limit \(y\ge x\) (a real limit by Bolzano–Weierstrass if it is bounded, or \(y=+\infty\)). <span class="r">Why: every term of it is \(\ge x\), so any limit is \(\ge x\).</span></li>
+<li>Then \(y\in E\) and \(y\ge x>s^*=\sup E\), a contradiction.</li>
+<li>Uniqueness: if \(p\lt q\) both satisfy (a) and (b), pick \(x\) with \(p\lt x\lt q\). (b) for \(p\) puts every late term below \(x\), so no subsequence can converge to \(q>x\). This contradicts (a) for \(q\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> (b) says “eventually below anything above \(s^*\)”. Below \(s^*\) the statement is weaker: if \(x\lt s^*\), infinitely many terms (not all) are \(>x\). The root test (3.31) uses both halves.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-limsup">▸ limsup and liminf as tail envelopes</a> · Rudin Thm 3.17 (p. 56) · Ross 11.7–11.8 · Lebl §2.3 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec93/" target="_blank" rel="noopener" title="MIT 18.100A lecture 9 notes: limsup, liminf, Bolzano–Weierstrass">MIT L9</a> · <a href="https://www.youtube.com/watch?v=6-PSUkwGnnA" target="_blank" rel="noopener" title="Francis Su, lecture 17: Complete spaces (video)">Su L17 ▶</a></p></div>
+
+<h3 id="xc3b">Series</h3>
+
+<div class="prob ex" id="x-cauchycrit"><p class="q"><span class="tag">3.23 · 3.24 · 3.26 · 3.39</span><b>The Cauchy criterion and what follows from it:</b> the \(n\)th-term test, the comparison test, and “absolutely convergent ⇒ convergent”. <span class="pill mk">★ Mike (3.24, 3.26)</span></p>
+<p class="idea"><b>Idea.</b> A series is the sequence of its partial sums, and \(s_m-s_{n-1}=\sum_{k=n}^ma_k\) is a block of terms. So the series converges iff those blocks get small (Cauchy, and ℂ is complete). Every test in this card bounds a block.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>3.23: \(\sum a_n\) converges iff \(\{s_n\}\) converges iff \(\{s_n\}\) is Cauchy, i.e. for every \(\varepsilon\) there is \(N\) with \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\varepsilon\) for \(m\ge n\ge N\). <span class="r">Why: Def 3.22; in ℝ and ℂ, convergent ⇔ Cauchy (3.13).</span></li>
+<li>3.24: take \(m=n\) in 3.23: \(|a_n|\le\varepsilon\) for \(n\ge N\), so \(a_n\to0\). <span class="r">Why: a block of length 1 is a single term.</span></li>
+<li>3.26(a): if \(|a_n|\le c_n\) for \(n\ge N_0\) and \(\sum c_n\) converges, then for \(m\ge n\ge\max(N,N_0)\): \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\sum_{k=n}^m|a_k|\)​\({}\le\sum_{k=n}^mc_k\)​\({}\le\varepsilon\). <span class="r">Why: triangle inequality, then \(|a_k|\le c_k\), then 3.23 for \(\sum c_n\). Now 3.23 gives convergence of \(\sum a_n\).</span></li>
+<li>3.26(b): if \(a_n\ge d_n\ge0\) and \(\sum d_n\) diverges, then \(\sum a_n\) diverges. <span class="r">Why: contrapositive of (a): if \(\sum a_n\) converged, (a) with \(c_n=a_n\) would make \(\sum d_n\) converge.</span></li>
+<li>3.39: \(\left|\sum_{k=n}^ma_k\right|\)​\({}\le\sum_{k=n}^m|a_k|\)​\({}\le\varepsilon\) for large \(n\), so \(\sum a_n\) converges. <span class="r">Why: 3.23 for \(\sum|a_n|\), then 3.23 again for \(\sum a_n\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The converse of 3.24 is false (\(\sum\frac1n\)). For comparison you need \(|a_n|\le c_n\), not just \(a_n\le c_n\), when terms can be negative. To pick \(c_n\), keep the dominant terms: \(\frac{n}{n^2+3}\ge\frac1{4n}\) (HW7 #3d).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-series">▸ Series = limit of partial sums</a> · Rudin Thms 3.22, 3.23, 3.25 (pp. 59–60) and 3.45 (p. 71) · Ross 14.4–14.7 · Lebl §2.5 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec103/" target="_blank" rel="noopener" title="MIT 18.100A lecture 10 notes: Cauchy sequences; series">MIT L10</a> · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec113/" target="_blank" rel="noopener" title="MIT 18.100A lecture 11 notes: absolute convergence, comparison, p-series">MIT L11</a> · <a href="https://www.youtube.com/watch?v=v5CHTVDiMkQ" target="_blank" rel="noopener" title="Francis Su, lecture 18: Series (video)">Su L18 ▶</a></p></div>
+
+<div class="prob ex" id="x-geompseries"><p class="q"><span class="tag">3.27–3.30</span><b>Geometric series, Cauchy condensation, \(p\)-series, log \(p\)-series.</b> \(\sum x^n=\frac1{1-x}\) for \(0\le x\lt 1\); for \(a_n\) decreasing and \(\ge0\), \(\sum a_n\) converges iff \(\sum2^ka_{2^k}\) does; \(\sum\frac1{n^p}\) and \(\sum\frac1{n(\ln n)^p}\) converge iff \(p>1\). <span class="pill mk">★ Mike (3.27, 3.29, 3.30)</span></p>
+<p class="idea"><b>Idea.</b> Group the terms in dyadic blocks: the block from \(2^k\) to \(2^{k+1}-1\) has \(2^k\) terms, each between \(a_{2^{k+1}}\) and \(a_{2^k}\) (the sequence decreases). So the series behaves like \(\sum2^ka_{2^k}\). For \(\frac1{n^p}\) that is a geometric series with ratio \(2^{1-p}\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Geometric: for \(x\ne1\), \(\sum_{k=0}^nx^k\)​\({}=\frac{1-x^{n+1}}{1-x}\). <span class="r">Why: multiply by \(1-x\); the sum telescopes.</span></li>
+<li>If \(0\le x\lt 1\), \(x^{n+1}\to0\), so the sum is \(\frac1{1-x}\). If \(x\ge1\), \(x^n\ge1\) does not tend to 0, so the series diverges. <span class="r">Why: 3.21(e); the \(n\)th-term test 3.24.</span></li>
+<li>Condensation, upper bound: let \(s_n=a_1+\dots+a_n\) and \(t_k=a_1+2a_2+\dots+2^ka_{2^k}\). For \(n\lt 2^k\): \(s_n\)​\({}\le a_1+(a_2+a_3)+\dots+(a_{2^k}+\dots+a_{2^{k+1}-1})\)​\({}\le t_k\). <span class="r">Why: the block starting at \(2^j\) has \(2^j\) terms, each \(\le a_{2^j}\).</span></li>
+<li>Lower bound: for \(n>2^k\): \(s_n\)​\({}\ge a_1+a_2+(a_3+a_4)+\dots+(a_{2^{k-1}+1}+\dots+a_{2^k})\)​\({}\ge\frac12a_1+a_2+2a_4+\dots+2^{k-1}a_{2^k}\)​\({}=\frac12t_k\). <span class="r">Why: the block ending at \(2^j\) has \(2^{j-1}\) terms, each \(\ge a_{2^j}\).</span></li>
+<li>So \(\{s_n\}\) is bounded iff \(\{t_k\}\) is bounded. For nonnegative terms, bounded partial sums ⇔ convergence. <span class="r">Why: the partial sums increase; 3.25 (from 3.15).</span></li>
+<li>\(p\)-series: if \(p\le0\), \(\frac1{n^p}\not\to0\), so it diverges. If \(p>0\), \(\frac1{n^p}\) decreases and \(\sum2^k\frac1{2^{kp}}\)​\({}=\sum\left(2^{1-p}\right)^k\), geometric with ratio \(\lt 1\) iff \(p>1\). <span class="r">Why: 3.24; condensation; step 2.</span></li>
+<li>Log \(p\)-series (\(p>0\)): \(\frac1{n(\ln n)^p}\) decreases, and \(2^k\cdot\frac1{2^k(\ln2^k)^p}\)​\({}=\frac1{(\ln2)^p}\cdot\frac1{k^p}\), so it converges iff \(\sum\frac1{k^p}\) does, i.e. iff \(p>1\). For \(p\le0\), \(\frac1{n(\ln n)^p}\ge\frac1n\) when \(n\ge3\), so it diverges. <span class="r">Why: \(\ln2^k=k\ln2\); 3.29; comparison with \(\sum\frac1n\) since \(\ln n\ge1\) for \(n\ge3\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Condensation needs \(a_n\) decreasing and \(\ge0\). Write both inequalities (steps 3 and 4), since each direction of “iff” uses one. True/false traps: \(\sum n^{-0.9999}\) diverges, and \(\sum\frac1{n\ln n}\) diverges even though its terms are smaller than \(\frac1n\).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-geom">▸ Geometric series</a> · <a class="vz" href="viz.html#v-condense">▸ Cauchy condensation and p-series</a> · Rudin Thms 3.26–3.29 (pp. 61–62) · Ross 15.1 (an integral-test proof) · Lebl §2.5 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec113/" target="_blank" rel="noopener" title="MIT 18.100A lecture 11 notes: absolute convergence, comparison, p-series">MIT L11</a> · <a href="https://www.youtube.com/watch?v=v5CHTVDiMkQ" target="_blank" rel="noopener" title="Francis Su, lecture 18: Series (video)">Su L18 ▶</a></p></div>
+
+<div class="prob ex" id="x-root"><p class="q"><span class="tag">3.31</span><b>Root test.</b> With \(\alpha=\limsup\sqrt[n]{|a_n|}\): \(\alpha\lt 1\) ⇒ converges; \(\alpha>1\) ⇒ diverges; \(\alpha=1\) gives no information. <span class="pill info">computational questions</span></p>
+<p class="idea"><b>Idea.</b> If \(\alpha\lt 1\), fix \(\beta\) strictly between \(\alpha\) and 1. Eventually \(\sqrt[n]{|a_n|}\lt \beta\), i.e. \(|a_n|\lt \beta^n\), and \(\sum\beta^n\) is geometric. If \(\alpha>1\), infinitely many terms have \(|a_n|>1\), so they cannot tend to 0.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(a) Let \(\alpha\lt 1\) and choose \(\beta\) with \(\alpha\lt \beta\lt 1\) (e.g. \(\beta=\frac{\alpha+1}2\)). <span class="r">Why: you need room strictly above \(\alpha\) to use 3.18(b).</span></li>
+<li>There is \(N\) with \(\sqrt[n]{|a_n|}\lt \beta\) for \(n\ge N\). <span class="r">Why: 3.18(b), since \(\beta>\alpha=\limsup\).</span></li>
+<li>So \(|a_n|\lt \beta^n\) for \(n\ge N\). \(\sum\beta^n\) converges (3.27), so \(\sum a_n\) converges, even absolutely. <span class="r">Why: comparison 3.26.</span></li>
+<li>(b) Let \(\alpha>1\). Some subsequence has \(\sqrt[n_k]{|a_{n_k}|}\to\alpha\), so \(|a_n|>1\) for infinitely many \(n\). Then \(a_n\not\to0\), and the series diverges. <span class="r">Why: 3.18(a) (\(\alpha\in E\)); the \(n\)th-term test 3.24.</span></li>
+<li>(c) \(\sum\frac1n\) diverges and \(\sum\frac1{n^2}\) converges, but both have \(\alpha=1\). <span class="r">Why: \(\sqrt[n]n\to1\) (3.21c).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> For the ratio test the divergence half needs \(\left|\frac{a_{n+1}}{a_n}\right|\)​\({}\ge1\) for all late \(n\); \(\limsup>1\) is not enough. Example of the root test in use: HW7 #3(c), \(\left(\sqrt[n]n-1\right)^n\) has \(\sqrt[n]{a_n}=\sqrt[n]n-1\to0\).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-rootratio">▸ Root and ratio tests</a> · Rudin Thms 3.33–3.34 (pp. 65–66) · Ross 14.8–14.9 · Lebl §2.5, §2.6 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec123/" target="_blank" rel="noopener" title="MIT 18.100A lecture 12 notes: ratio, root, alternating series">MIT L12</a> · <a href="https://www.youtube.com/watch?v=tt430qiyIds" target="_blank" rel="noopener" title="Francis Su, lecture 19: Series convergence tests (video)">Su L19 ▶</a></p></div>
+
+<!-- ================= CHAPTER 4 ================= -->
+<h2 id="xc4">Chapter 4 · Continuity, §4.1–4.2 (two proofs on the final)</h2>
+
+<div class="prob ex" id="x-seqcrit"><p class="q"><span class="tag">4.2</span><b>Limits of functions through sequences.</b> \(\lim_{x\to p}f(x)=q\) iff \(f(p_n)\to q\) for every sequence \(\{p_n\}\) in \(E\) with \(p_n\ne p\) and \(p_n\to p\). <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> (⇒) Once the sequence is inside the δ-ball around \(p\), its images are within ε of \(q\). (⇐) Prove the contrapositive. If the limit fails, one bad ε has a bad point in every ball of radius \(\delta=\frac1n\). Those points form a sequence that converges to \(p\) while its images stay ε away from \(q\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) Let \(\varepsilon>0\). Take \(\delta>0\) with \(d_Y(f(x),q)\lt \varepsilon\) whenever \(x\in E\) and \(0\lt d_X(x,p)\lt \delta\). <span class="r">Why: Def 4.1.</span></li>
+<li>Take \(N\) with \(d_X(p_n,p)\lt \delta\) for \(n\ge N\). Also \(d_X(p_n,p)>0\). <span class="r">Why: \(p_n\to p\), used with target \(\delta\); \(p_n\ne p\).</span></li>
+<li>So \(d_Y(f(p_n),q)\lt \varepsilon\) for \(n\ge N\), i.e. \(f(p_n)\to q\).</li>
+<li>(⇐) Suppose \(\lim_{x\to p}f(x)=q\) is false. Then there is \(\varepsilon>0\) such that for every \(\delta>0\) some \(x\in E\) has \(0\lt d_X(x,p)\lt \delta\) but \(d_Y(f(x),q)\ge\varepsilon\). <span class="r">Why: negating “for all ε there is δ for all \(x\)” gives “there is ε for all δ there is \(x\)”.</span></li>
+<li>Use \(\delta=\frac1n\) for \(n=1,2,\dots\) to get \(p_n\in E\) with \(0\lt d_X(p_n,p)\lt \frac1n\) and \(d_Y(f(p_n),q)\ge\varepsilon\). <span class="r">Why: one point for each \(\delta\) in step 4.</span></li>
+<li>Then \(p_n\ne p\) and \(p_n\to p\), but \(f(p_n)\not\to q\). This contradicts the hypothesis. <span class="r">Why: \(\frac1n\to0\); every \(f(p_n)\) stays at distance \(\ge\varepsilon\) from \(q\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> “Every sequence” matters. For \(\sin\frac1x\) at 0, \(x_n=\frac1{n\pi}\) gives values 0 and \(x_n=\frac1{2n\pi+\pi/2}\) gives values 1, so there is no limit. Two sequences with different image limits are the standard way to prove a discontinuity. 4.2 is also how the limit laws for functions (4.4) follow from 3.3.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-seqcrit">▸ Sequential criterion: two sequences, two answers</a> · <a class="vz" href="viz.html#v-flim">▸ Limit of a function: the ε–δ game</a> · Rudin Thm 4.2 (p. 84) · Ross 20.6 (and 17.2 for continuity) · Lebl §3.1 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec132/" target="_blank" rel="noopener" title="MIT 18.100A lecture 13 notes: limits of functions">MIT L13</a> · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec142/" target="_blank" rel="noopener" title="MIT 18.100A lecture 14 notes: limits through sequences; continuity">MIT L14</a> · <a href="https://www.youtube.com/watch?v=MqhVEDwuIuk" target="_blank" rel="noopener" title="Francis Su, lecture 20: Functions: limits and continuity (video)">Su L20 ▶</a></p></div>
+
+<div class="prob ex" id="x-preimg"><p class="q"><span class="tag">4.8 · 4.9 · HW8 #7</span><b>Continuity through open and closed sets.</b> \(f:X\to Y\) is continuous iff \(f^{-1}(V)\) is open for every open \(V\subset Y\) (4.8), iff \(f^{-1}(C)\) is closed for every closed \(C\subset Y\) (4.9). So \(Z(f)=\{p:f(p)=0\}\) is closed when \(f\) is real and continuous (HW8 #7). <span class="pill mk">★ Mike</span><span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> The ε–δ condition at \(p\) says “\(f\) maps \(N_\delta(p)\) into \(N_\varepsilon(f(p))\)”, i.e. \(N_\delta(p)\subset f^{-1}\big(N_\varepsilon(f(p))\big)\). That is exactly “\(p\) is an interior point of the preimage”. Closed sets follow by taking complements, because preimages respect complements.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) Let \(V\subset Y\) be open and \(p\in f^{-1}(V)\). Then \(f(p)\in V\), so \(N_\varepsilon(f(p))\subset V\) for some \(\varepsilon>0\). <span class="r">Why: \(V\) is open, so \(f(p)\) is an interior point.</span></li>
+<li>Continuity at \(p\) gives \(\delta\) with \(f(x)\in N_\varepsilon(f(p))\subset V\) whenever \(d_X(x,p)\lt \delta\). So \(N_\delta(p)\subset f^{-1}(V)\), and \(f^{-1}(V)\) is open. <span class="r">Why: \(f(x)\in V\) means \(x\in f^{-1}(V)\); so every point of \(f^{-1}(V)\) is interior.</span></li>
+<li>(⇐) Fix \(p\) and \(\varepsilon\). \(V=N_\varepsilon(f(p))\) is open, so \(f^{-1}(V)\) is open and contains \(p\). Hence some \(N_\delta(p)\subset f^{-1}(V)\), which says \(d_X(x,p)\)​\({}\lt \delta\)​\({}\Rightarrow d_Y(f(x),f(p))\)​\({}\lt \varepsilon\). <span class="r">Why: neighborhoods are open (2.25); the last sentence is Def 4.5.</span></li>
+<li>4.9: \(f^{-1}(C^c)\)​\({}=\big(f^{-1}(C)\big)^c\). <span class="r">Why: \(x\notin f^{-1}(C)\)​\({}\iff f(x)\notin C\).</span></li>
+<li>So “preimages of open sets are open” is equivalent to “preimages of closed sets are closed”. <span class="r">Why: a set is closed iff its complement is open (2.29–2.30).</span></li>
+<li>HW8 #7: \(Z(f)=f^{-1}(\{0\})\), and \(\{0\}\) is closed in ℝ, so \(Z(f)\) is closed. <span class="r">Why: a finite set has no limit points; then 4.9.</span></li>
+<li>HW8 #7 without 4.9: if \(f(p)\ne0\), use \(\varepsilon=|f(p)|\). On some \(N_\delta(p)\), \(|f(x)-f(p)|\lt |f(p)|\), so \(f(x)\ne0\). So \(Z(f)^c\) is open. <span class="r">Why: if \(f(x)=0\), the difference would be exactly \(|f(p)|\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> It is preimages, not images: \(x^2\) maps the open set \((-1,1)\) onto \([0,1)\), and \(e^x\) maps the closed set ℝ onto \((0,\infty)\). For any “show this set is closed” problem, try to write the set as \(f^{-1}(\text{closed set})\).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-preimg">▸ Continuity = preimages of open sets are open</a> · Rudin Thm 4.8 and its corollary (pp. 86–87), Ch 4 Exercise 3 (p. 98; this is HW8 #7) · Ross 21.3 · Lebl §7.5 · <a href="https://www.youtube.com/watch?v=MqhVEDwuIuk" target="_blank" rel="noopener" title="Francis Su, lecture 20: Functions: limits and continuity (video)">Su L20 ▶</a> · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-compose"><p class="q"><span class="tag">4.7</span><b>Composition.</b> If \(f\) is continuous at \(p\) and \(g\) is continuous at \(f(p)\), then \(h=g\circ f\) is continuous at \(p\).</p>
+<p class="idea"><b>Idea.</b> Work backwards from the output. The ε for \(g\) gives a tolerance \(\eta\) around \(f(p)\); that \(\eta\) is the target for \(f\), which gives \(\delta\) around \(p\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(\varepsilon>0\). Take \(\eta>0\) with \(d_Z(g(y),g(f(p)))\)​\({}\lt \varepsilon\) whenever \(d_Y(y,f(p))\lt \eta\). <span class="r">Why: \(g\) is continuous at \(f(p)\).</span></li>
+<li>Take \(\delta>0\) with \(d_Y(f(x),f(p))\lt \eta\) whenever \(d_X(x,p)\lt \delta\). <span class="r">Why: \(f\) is continuous at \(p\), used with \(\eta\) in place of ε.</span></li>
+<li>If \(d_X(x,p)\lt \delta\), then \(d_Y(f(x),f(p))\lt \eta\), so \(d_Z(g(f(x)),g(f(p)))\)​\({}\lt \varepsilon\). <span class="r">Why: step 2, then step 1 with \(y=f(x)\).</span></li>
+<li>Open-set version, when both are continuous everywhere: \((g\circ f)^{-1}(W)\)​\({}=f^{-1}\big(g^{-1}(W)\big)\) is open for open \(W\). <span class="r">Why: 4.8 twice.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Choose \(\eta\) from \(g\) first, then \(\delta\) from \(f\). A sequence proof also works: \(x_n\to p\)​\({}\Rightarrow f(x_n)\to f(p)\)​\({}\Rightarrow g(f(x_n))\to g(f(p))\).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-compose">▸ Composition: ε, then η, then δ</a> · Rudin Thm 4.7 (p. 86) · Ross 17.5 · Lebl §3.2 · <a href="https://www.youtube.com/watch?v=MqhVEDwuIuk" target="_blank" rel="noopener" title="Francis Su, lecture 20: Functions: limits and continuity (video)">Su L20 ▶</a></p></div>
+
+<div class="prob ex" id="x-vecfn"><p class="q"><span class="tag">4.11 · HW8 #4</span><b>Vector-valued functions.</b> \(\mathbf f\)​\({}=(f_1,\dots,f_k):X\to\mathbb R^k\) is continuous iff each \(f_j\) is; then \(\mathbf f+\mathbf g\) and \(\mathbf f\cdot\mathbf g\) are continuous. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> The same inequality as 3.4. One component’s change is at most the whole change, and the whole change is \(\lt \varepsilon\) when every component’s change is below \(\frac\varepsilon{\sqrt k}\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) Given \(\varepsilon\) and \(p\), take the \(\delta\) for \(\mathbf f\). Then \(|f_j(x)-f_j(p)|\)​\({}\le|\mathbf f(x)-\mathbf f(p)|\)​\({}\lt \varepsilon\). <span class="r">Why: a coordinate is at most the length.</span></li>
+<li>(⇐) Given \(\varepsilon\), take \(\delta_j\) with \(|f_j(x)-f_j(p)|\)​\({}\lt \frac\varepsilon{\sqrt k}\) when \(d(x,p)\lt \delta_j\), and \(\delta=\min_j\delta_j\). <span class="r">Why: each \(f_j\) is continuous at \(p\); a min of finitely many positive numbers is positive.</span></li>
+<li>If \(d(x,p)\lt \delta\): \(|\mathbf f(x)-\mathbf f(p)|\)​\({}=\left(\sum_j|f_j(x)-f_j(p)|^2\right)^{1/2}\)​\({}\lt \left(k\cdot\frac{\varepsilon^2}k\right)^{1/2}\)​\({}=\varepsilon\).</li>
+<li>\(\mathbf f+\mathbf g\) has components \(f_j+g_j\), and \(\mathbf f\cdot\mathbf g\)​\({}=\sum_jf_jg_j\): sums and products of continuous real functions. <span class="r">Why: 4.10, then (⇐).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> The official HW8 solution warns that \(|\mathbf f(x)-\mathbf f(p)|\)​\({}=\sum_j|f_j(x)-f_j(p)|\) is false; only “\(\le\)” holds. Using \(\frac\varepsilon k\) per component with that “\(\le\)” is also fine.</p>
+<p class="res"><b>Read · watch.</b> Rudin Thm 4.10 (p. 87) · Ross 21.2 · Lebl §7.5 · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-eps"><p class="q"><span class="tag">HW8 #2</span><b>An ε–δ proof.</b> \(f(x)=x^2\) is continuous at \(p=2\), and at every \(p\). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Factor: \(|x^2-p^2|=|x-p|\,|x+p|\). The factor \(|x-p|\) is what \(\delta\) controls. The other factor must be bounded by a constant, and you get that by also requiring \(\delta\le1\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Scratch: \(|x^2-4|=|x-2|\,|x+2|\). If \(|x-2|\lt 1\), then \(1\lt x\lt 3\), so \(|x+2|\lt 5\). <span class="r">Why: this bounds the factor that \(\delta\) does not control directly.</span></li>
+<li>Proof: let \(\varepsilon>0\) and \(\delta\)​\({}=\min\{1,\frac\varepsilon5\}\). <span class="r">Why: \(\delta\le1\) gives the bound on \(|x+2|\); \(\delta\le\frac\varepsilon5\) handles the rest.</span></li>
+<li>If \(|x-2|\lt \delta\): \(|x^2-4|\)​\({}=|x-2|\,|x+2|\)​\({}\lt \delta\cdot5\)​\({}\le\varepsilon\). <span class="r">Why: \(|x-2|\lt \delta\le1\) gives \(|x+2|\lt 5\).</span></li>
+<li>Any \(p\): if \(|x-p|\lt 1\), then \(|x+p|\le|x-p|+2|p|\lt 2|p|+1\). So \(\delta\)​\({}=\min\{1,\frac{\varepsilon}{2|p|+1}\}\) works. <span class="r">Why: triangle inequality on \(x+p=(x-p)+2p\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> \(\delta\) may depend on \(p\) and ε but never on \(x\): \(\delta\)​\({}=\frac\varepsilon{|x+2|}\) is wrong. \(\delta=\frac\varepsilon5\) alone fails because \(|x+2|\) is unbounded. Hand in the proof, not the scratch work.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-cont">▸ Continuity of x² and the δ recipe</a> · Rudin Def 4.5 (p. 85) · Ross §17 Example 1 (\(2x^2+1\), same method) · Lebl §3.2 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec142/" target="_blank" rel="noopener" title="MIT 18.100A lecture 14 notes: limits through sequences; continuity">MIT L14</a> · <a href="https://www.youtube.com/watch?v=MqhVEDwuIuk" target="_blank" rel="noopener" title="Francis Su, lecture 20: Functions: limits and continuity (video)">Su L20 ▶</a></p></div>
+
+<div class="prob ex" id="x-closureimg"><p class="q"><span class="tag">HW8 #6</span><b>Continuous images of closures.</b> If \(f\) is continuous, then \(f(\overline E)\subset\overline{f(E)}\), and the inclusion can be proper. <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Points of \(\overline E\) are limits of sequences in \(E\). Continuity carries such a sequence to a sequence in \(f(E)\), and a limit of points of \(f(E)\) lies in \(\overline{f(E)}\). Shorter: \(f^{-1}\big(\overline{f(E)}\big)\) is a closed set that contains \(E\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Lemma: if \(y_n\in A\) and \(y_n\to y\), then \(y\in\overline A\). If \(y\notin A\), every \(N_r(y)\) contains some \(y_n\), and \(y_n\ne y\), so \(y\in A'\). <span class="r">Why: Def 3.1 puts some \(y_n\) in every ball around \(y\); \(y_n\in A\) while \(y\notin A\).</span></li>
+<li>Let \(p\in\overline E\). There are \(p_n\in E\) with \(p_n\to p\). <span class="r">Why: a constant sequence if \(p\in E\); 3.2(d) if \(p\in E'\).</span></li>
+<li>\(f(p_n)\to f(p)\), and each \(f(p_n)\in f(E)\). By the lemma, \(f(p)\in\overline{f(E)}\). <span class="r">Why: continuity in sequence form (4.2 with 4.6).</span></li>
+<li>Short proof: \(C=\overline{f(E)}\) is closed, so \(f^{-1}(C)\) is closed and contains \(E\). Hence \(\overline E\subset f^{-1}(C)\), i.e. \(f(\overline E)\subset C\). <span class="r">Why: 4.9; \(\overline E\) is the smallest closed set containing \(E\) (2.33c).</span></li>
+<li>Proper: \(f(x)=e^x\) on \(E=\mathbb R\). \(f(\overline E)=(0,\infty)\), but \(\overline{f(E)}=[0,\infty)\).</li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Continuity pulls closed sets back; it does not push them forward. Equality holds when \(X\) is compact, because then \(f(\overline E)\) is compact and hence closed.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-closure">▸ Closure = set + its limit points</a> · Rudin Ch 4 Exercise 2 (p. 98; this is HW8 #6) · Ross Prop 13.9 (closure through sequences) · Lebl §7.2, §7.5 · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-cpt"><p class="q"><span class="tag">4.13 · 4.14 · 4.15</span><b>Continuous images of compact sets.</b> If \(f\) is continuous on a compact \(X\), then \(f(X)\) is compact (4.13); if \(f\) maps into \(\mathbb R^k\), \(f(X)\) is closed and bounded (4.14); a real \(f\) attains its max and min (4.15). <span class="pill mk">★ Mike (4.13)</span></p>
+<p class="idea"><b>Idea.</b> Pull an open cover of \(f(X)\) back to \(X\). The preimages are open (4.8) and cover \(X\); compactness keeps finitely many; push those forward.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(\{V_\alpha\}\) be any open cover of \(f(X)\). <span class="r">Why: Def 2.37 is about every open cover.</span></li>
+<li>The sets \(f^{-1}(V_\alpha)\) are open and cover \(X\). <span class="r">Why: 4.8; for \(x\in X\), \(f(x)\) lies in some \(V_\alpha\), so \(x\in f^{-1}(V_\alpha)\).</span></li>
+<li>\(X\subset f^{-1}(V_{\alpha_1})\cup\dots\cup f^{-1}(V_{\alpha_n})\). <span class="r">Why: \(X\) is compact.</span></li>
+<li>So \(f(X)\subset V_{\alpha_1}\cup\dots\cup V_{\alpha_n}\), a finite subcover. <span class="r">Why: \(f\big(f^{-1}(V)\big)\subset V\).</span></li>
+<li>4.14: \(f(X)\subset\mathbb R^k\) is compact, so it is closed and bounded. <span class="r">Why: Heine–Borel (2.47).</span></li>
+<li>4.15: for real \(f\), \(M=\sup f(X)\) and \(m=\inf f(X)\) lie in \(f(X)\), so \(M=f(p)\) and \(m=f(q)\) for some \(p,q\in X\). <span class="r">Why: a closed, bounded set of reals contains its sup and inf (2.34).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> \(f\big(f^{-1}(V)\big)\subset V\), with equality only when \(V\subset f(X)\). Compactness is needed: \(x\) on \((0,1)\) has no max, and \(\frac1x\) on \((0,1)\) is unbounded (4.19).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-evt">▸ Compact image and the extreme value theorem</a> · <a class="vz" href="viz.html#v-bddfn">▸ Bounded function: one M for every x</a> · Rudin Thms 4.14–4.16 (p. 89) · Ross 21.4(i), 21.5, and 18.1 (on \([a,b]\)) · Lebl §3.3, §7.5 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec163/" target="_blank" rel="noopener" title="MIT 18.100A lecture 16 notes: min/max theorem; IVT">MIT L16</a> · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-inv"><p class="q"><span class="tag">4.16</span><b>The inverse is continuous.</b> If \(f\) is a continuous one-to-one map of a compact metric space \(X\) onto \(Y\), then \(f^{-1}:Y\to X\) is continuous. <span class="pill mk">★ Mike</span></p>
+<p class="idea"><b>Idea.</b> By 4.8 applied to \(f^{-1}\), you need: for every open \(V\subset X\), its preimage under \(f^{-1}\), which is \(f(V)\), is open. Go through complements: \(V^c\) is compact, so \(f(V^c)\) is compact and therefore closed, and because \(f\) is a bijection, \(f(V)\) is the complement of \(f(V^c)\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Let \(V\subset X\) be open. Its preimage under \(f^{-1}\) is \(\{y:f^{-1}(y)\in V\}=f(V)\). So it suffices to show \(f(V)\) is open in \(Y\). <span class="r">Why: 4.8 for the map \(f^{-1}:Y\to X\).</span></li>
+<li>\(V^c\) is closed in the compact space \(X\), so \(V^c\) is compact. <span class="r">Why: 2.29–2.30, then closed subsets of compact sets are compact (2.40).</span></li>
+<li>\(f(V^c)\) is compact, hence closed in \(Y\). <span class="r">Why: 4.13; compact sets are closed (2.39).</span></li>
+<li>\(f(V)=Y\setminus f(V^c)\). <span class="r">Why: onto: each \(y\) is \(f(x)\) with \(x\) in \(V\) or in \(V^c\); one-to-one: no \(y\) comes from both.</span></li>
+<li>So \(f(V)\) is the complement of a closed set, hence open, and \(f^{-1}\) is continuous. <span class="r">Why: 2.29.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Compactness is needed: \(f(t)=(\cos t,\sin t)\) maps \([0,2\pi)\) one-to-one onto the circle and is continuous, but \(f^{-1}\) jumps at \((1,0)\) (Rudin Example 4.21). Step 4 is the only place the bijection is used, so say so in your proof.</p>
+<p class="res"><b>Read · watch.</b> Rudin Thm 4.17 (p. 90) and Example 4.21 · Ross 18.4 (the interval version) · Lebl §7.5 · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-graph"><p class="q"><span class="tag">HW9 #2</span><b>Continuity and a compact graph.</b> For compact \(E\subset\mathbb R\) and real \(f\) on \(E\): \(f\) is continuous iff its graph \(G=\{(x,f(x)):x\in E\}\) is compact. <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> (⇒) The graph is the image of \(E\) under \(h(x)=(x,f(x))\), which is continuous, so 4.13 applies. (⇐) If \(f\) jumped at \(p\), take \(x_n\to p\) whose values stay ε away from \(f(p)\). Compactness of \(G\) gives a subsequence of the points \((x_n,f(x_n))\) converging to a point of \(G\), and that point can only be \((p,f(p))\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>(⇒) \(h(x)=(x,f(x))\) has continuous components, so \(h\) is continuous, and \(G=h(E)\) is compact. <span class="r">Why: 4.11, then 4.13.</span></li>
+<li>(⇐) Suppose \(f\) is not continuous at \(p\in E\). There are \(\varepsilon>0\) and \(x_n\in E\) with \(x_n\to p\) but \(|f(x_n)-f(p)|\ge\varepsilon\). <span class="r">Why: negate ε–δ and use \(\delta=\frac1n\), as in 4.2.</span></li>
+<li>The points \((x_n,f(x_n))\) lie in the compact set \(G\), so a subsequence converges to some \((x,y)\in G\). <span class="r">Why: Bolzano–Weierstrass in a compact space (3.6a).</span></li>
+<li>Coordinates converge: \(x_{n_k}\to x\) and \(f(x_{n_k})\to y\). Since \(x_{n_k}\to p\), \(x=p\). <span class="r">Why: 3.4, and uniqueness of limits (3.2b).</span></li>
+<li>\((p,y)\in G\) means \(y=f(p)\). So \(f(x_{n_k})\to f(p)\), contradicting \(|f(x_{n_k})-f(p)|\)​\({}\ge\varepsilon\). <span class="r">Why: a graph has exactly one point above each \(x\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> “Compact graph” cannot be weakened to “closed graph”: on \([-1,1]\), \(f(x)=\frac1x\) for \(x\ne0\) and \(f(0)=0\) has a closed graph but is not continuous.</p>
+<p class="res"><b>Read · watch.</b> Rudin Ch 4 Exercise 6 (p. 99; this is HW9 #2) · Ross 21.4 · Lebl §7.5 · <a href="https://www.youtube.com/watch?v=yFiTqTJMCD8" target="_blank" rel="noopener" title="Francis Su, lecture 21: Continuous functions (video)">Su L21 ▶</a></p></div>
+
+<div class="prob ex" id="x-unif"><p class="q"><span class="tag">4.17–4.18 · HW9 #3, #4, #7</span><b>Uniform continuity.</b> One \(\delta\) works at every point. Lipschitz ⇒ uniformly continuous (#7); uniformly continuous maps send Cauchy sequences to Cauchy sequences (#4); uniformly continuous on a bounded set ⇒ bounded (#3); continuous on a compact set ⇒ uniformly continuous (4.18). <span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> Continuity: for each point \(p\) and each ε there is a \(\delta\), which may shrink as \(p\) moves. Uniform continuity: for each ε there is one \(\delta\) for all pairs of points. Each proof below either uses that single \(\delta\) everywhere at once or, for 4.18, finds it by contradiction.</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>Definition: for every \(\varepsilon>0\) there is \(\delta>0\) such that \(d_X(p,q)\)​\({}\lt \delta\)​\({}\Rightarrow d_Y(f(p),f(q))\)​\({}\lt \varepsilon\) for all \(p,q\in X\). <span class="r">Why: Def 4.17; “there is \(\delta\)” now comes before “for all \(p\)”.</span></li>
+<li>#7 Lipschitz, \(|f(x)-f(y)|\le K|x-y|\): take \(\delta\)​\({}=\frac{\varepsilon}{K+1}\). If \(|x-y|\lt \delta\), then \(|f(x)-f(y)|\)​\({}\le K|x-y|\)​\({}\le K\delta\)​\({}=\frac{K\varepsilon}{K+1}\)​\({}\lt \varepsilon\). <span class="r">Why: \(\delta\) mentions no point; \(K+1\) avoids dividing by 0 when \(K=0\).</span></li>
+<li>#7 \(\sin\) has \(K=1\): \(|\sin x-\sin y|\)​\({}=2\left|\cos\frac{x+y}2\right|\left|\sin\frac{x-y}2\right|\)​\({}\le|x-y|\). <span class="r">Why: sum-to-product; \(|\cos u|\le1\) and \(|\sin u|\le|u|\).</span></li>
+<li>#4 Cauchy to Cauchy: given ε, take \(\delta\) from uniform continuity, then \(N\) with \(d_X(x_n,x_m)\lt \delta\) for \(n,m\ge N\). So \(d_Y(f(x_n),f(x_m))\)​\({}\lt \varepsilon\) for \(n,m\ge N\). <span class="r">Why: the chain is ε → δ → \(N\); the Cauchy condition is used with target \(\delta\).</span></li>
+<li>#3 Bounded: take \(\varepsilon=1\) and its \(\delta\). \(E\subset[a,b]\); cut \([a,b]\) into finitely many intervals of length \(\lt \delta\) and fix a point \(x_k\in E\) in each interval that meets \(E\). Each \(x\in E\) is within \(\delta\) of some \(x_k\), so \(|f(x)|\)​\({}\le|f(x_k)|+1\)​\({}\le1+\max_k|f(x_k)|\). <span class="r">Why: \(E\) bounded gives finitely many intervals; one \(\delta\) works for every pair because \(f\) is uniformly continuous.</span></li>
+<li>4.18 (sequence proof): suppose \(f\) is continuous on compact \(X\) but not uniformly continuous. Then some \(\varepsilon>0\) has, for each \(n\), points \(x_n,y_n\) with \(d(x_n,y_n)\lt \frac1n\) but \(d(f(x_n),f(y_n))\)​\({}\ge\varepsilon\). <span class="r">Why: negate the definition and use \(\delta=\frac1n\).</span></li>
+<li>A subsequence \(x_{n_k}\to p\in X\), and then \(y_{n_k}\to p\) too. <span class="r">Why: 3.6(a); \(d(y_{n_k},p)\)​\({}\le d(y_{n_k},x_{n_k})+d(x_{n_k},p)\to0\).</span></li>
+<li>By continuity at \(p\), \(f(x_{n_k})\to f(p)\) and \(f(y_{n_k})\to f(p)\), so \(d(f(x_{n_k}),f(y_{n_k}))\to0\). This contradicts \(\ge\varepsilon\). <span class="r">Why: triangle inequality through \(f(p)\).</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Negation: there is \(\varepsilon>0\) such that for every \(\delta>0\) some \(x,y\) have \(|x-y|\lt \delta\) but \(|f(x)-f(y)|\ge\varepsilon\). Standard non-example: \(\frac1x\) on \((0,1)\); \(\frac1n\) is Cauchy but \(f(\frac1n)=n\) is not, so by #4 \(f\) is not uniformly continuous. #3 fails on unbounded sets (\(f(x)=x\) on ℝ).</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-unif">▸ Uniform continuity: one δ for every point</a> · <a class="vz" href="viz.html#v-lip">▸ Lipschitz functions and their cones</a> · Rudin Def 4.18 and Thm 4.19 (pp. 90–91), Ch 4 Exercises 8 and 11 (p. 99) · Ross 19.2, 19.4, and §19 Examples 3 and 6 (\(\frac1{x^2}\) on \((0,1)\)) · Lebl §3.4 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec172/" target="_blank" rel="noopener" title="MIT 18.100A lecture 17 notes: uniform continuity">MIT L17</a> · <a href="https://www.youtube.com/watch?v=2M6KeO3IXO4" target="_blank" rel="noopener" title="Francis Su, lecture 22: Uniform continuity (video)">Su L22 ▶</a></p></div>
+
+<div class="prob ex" id="x-ivt"><p class="q"><span class="tag">4.20 · 4.21 · HW9 #5</span><b>Intermediate value theorem and a fixed point.</b> A continuous image of a connected set is connected (4.20). If \(f\) is continuous on \([a,b]\) and \(f(a)\lt c\lt f(b)\), some \(x\in(a,b)\) has \(f(x)=c\) (4.21). Every continuous \(f:[0,1]\to[0,1]\) has a fixed point (HW9 #5). <span class="pill mk">← Mike’s arrow (4.21)</span><span class="pill hot">exam-likely</span></p>
+<p class="idea"><b>Idea.</b> \([a,b]\) is connected, continuity preserves connectedness, and a connected subset of ℝ contains every number between two of its points. For the fixed point, apply the IVT to \(g(x)=f(x)-x\), which starts \(\ge0\) and ends \(\le0\).</p>
+<details open><summary>Step by step, with reasons</summary><div class="sol"><ol class="why">
+<li>4.20: suppose \(f(E)=A\cup B\) with \(A,B\) nonempty and separated. Let \(G=E\cap f^{-1}(A)\) and \(H=E\cap f^{-1}(B)\). Then \(E=G\cup H\), and \(G,H\) are nonempty. <span class="r">Why: proof by contradiction; every point of \(E\) maps into \(A\) or \(B\).</span></li>
+<li>\(G\subset f^{-1}(\overline A)\), which is closed, so \(\overline G\subset f^{-1}(\overline A)\), i.e. \(f(\overline G)\subset\overline A\). <span class="r">Why: 4.9; the closure is the smallest closed superset (2.33c).</span></li>
+<li>\(f(H)\subset B\) and \(\overline A\cap B=\varnothing\), so \(\overline G\cap H=\varnothing\). Likewise \(G\cap\overline H=\varnothing\). So \(G,H\) are separated and \(E\) is not connected, a contradiction. <span class="r">Why: a point of \(\overline G\cap H\) would map into \(\overline A\cap B\); Def 2.49.</span></li>
+<li>4.21: \([a,b]\) is connected, so \(f([a,b])\) is connected, so it contains every number between \(f(a)\) and \(f(b)\), in particular \(c\). So \(c=f(x)\), and \(x\ne a,b\) because \(f(a)\ne c\ne f(b)\). <span class="r">Why: 2.50 (the connected subsets of ℝ are the intervals), then 4.20, then 2.50 again.</span></li>
+<li>HW9 #5: \(g(x)=f(x)-x\) is continuous on \([0,1]\), with \(g(0)=f(0)\ge0\) and \(g(1)=f(1)-1\le0\). <span class="r">Why: 4.10; \(0\le f\le1\).</span></li>
+<li>If \(g(0)=0\) or \(g(1)=0\), that endpoint is a fixed point. Otherwise \(-g(0)\lt 0\lt -g(1)\), and 4.21 applied to \(-g\) gives \(c\in(0,1)\) with \(g(c)=0\), i.e. \(f(c)=c\). <span class="r">Why: 4.21 needs the smaller value at the left end, so flip the sign.</span></li>
+</ol></div></details>
+<p class="watch"><b>Watch out.</b> Each HW9 #5 hypothesis is needed: \(x^2\) on \((0,1)\) has no fixed point there; the function equal to 1 on \([0,\frac12)\) and 0 on \([\frac12,1]\) has none; \(x+1\) does not map \([0,1]\) into itself.</p>
+<p class="res"><b>Read · watch.</b> <a class="vz" href="viz.html#v-ivt">▸ Intermediate value theorem and fixed points</a> · <a class="vz" href="viz.html#v-conn">▸ Separated sets and connectedness</a> · Rudin Thms 4.22–4.23 (p. 93) · Ross 18.2, §18 Example 1 (this fixed-point problem), 22.2–22.3 · Lebl §3.3 · <a href="https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/resources/mit18_100af20_lec163/" target="_blank" rel="noopener" title="MIT 18.100A lecture 16 notes: min/max theorem; IVT">MIT L16</a> · <a href="https://www.youtube.com/watch?v=dazO9UoKmyA" target="_blank" rel="noopener" title="Francis Su, lecture 14: Connected sets, Cantor sets (video)">Su L14 ▶</a></p></div>
+
+<p class="src foot">Proof explainers compiled 12/3/2026 from Mike’s typed and handwritten notes, his 12/3 review marks, and the official HW8/HW9 solutions. Rudin numbers and pages are for the 3rd edition.</p>
+
+</div>
+
+<script>
+(function(){
+  var all=function(o){document.querySelectorAll('details').forEach(function(d){d.open=o;});};
+  document.getElementById('openAll').addEventListener('click',function(){all(true);});
+  document.getElementById('closeAll').addEventListener('click',function(){all(false);});
+  var q=document.getElementById('quiz'), rs=document.querySelectorAll('ol.why .r');
+  function reveal(r){ r.classList.add('show'); r.removeAttribute('tabindex'); r.removeAttribute('role'); r.removeAttribute('aria-label'); }
+  q.addEventListener('click',function(){
+    var on=document.body.classList.toggle('quiz');
+    q.textContent=on?'Show all reasons':'Quiz me: hide the reasons'; q.setAttribute('aria-pressed',on?'true':'false');
+    rs.forEach(function(r){ r.classList.remove('show');
+      if(on){ r.setAttribute('tabindex','0'); r.setAttribute('role','button'); r.setAttribute('aria-label','hidden reason, press to reveal'); }
+      else { r.removeAttribute('tabindex'); r.removeAttribute('role'); r.removeAttribute('aria-label'); } });
+    if(on) all(true);
+  });
+  rs.forEach(function(r){
+    r.addEventListener('click',function(){ if(document.body.classList.contains('quiz')) reveal(r); });
+    r.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&document.body.classList.contains('quiz')){ e.preventDefault(); reveal(r); } });
+  });
+  window.addEventListener('beforeprint',function(){all(true);});
+})();
+</script>
